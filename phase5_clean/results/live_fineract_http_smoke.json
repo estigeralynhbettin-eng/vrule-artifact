@@ -1,0 +1,665 @@
+{
+  "generated_utc": "2026-12-26T05:07:46.692944+00:00",
+  "workload_disclosure": "real_multi_service_http_testbed_with_live_apache_fineract_1.14.0",
+  "services": {
+    "sidecar_gateway": {
+      "port": 18100,
+      "health": {
+        "status": "ok",
+        "service": "sidecar_gateway",
+        "oa_key_id": "oa-ed25519-842f3e5b759e",
+        "compiled_rule_count": 7,
+        "c_cap": 50000.0,
+        "oob_queue_size": 0
+      }
+    },
+    "oa_domain_service": {
+      "port": 18101,
+      "health": {
+        "status": "ok",
+        "domain": "D_OA",
+        "key_id": "oa-ed25519-842f3e5b759e"
+      }
+    },
+    "iam_vendor_service": {
+      "port": 18102,
+      "health": {
+        "status": "ok",
+        "domain": "D_IAM"
+      }
+    },
+    "erp_emulator": {
+      "port": 18103,
+      "health": {
+        "status": "ok",
+        "domain": "D_ERP",
+        "erp_client_id": "erp-prod-01",
+        "compromise_endpoints_enabled": true
+      }
+    },
+    "apache_fineract": {
+      "url": "https://127.0.0.1:8443",
+      "tls_self_signed_verify_false": true,
+      "office_count": 1
+    }
+  },
+  "summary": {
+    "total_transfers": 12,
+    "allowed_and_debited": 3,
+    "denied_day0_ed25519": 2,
+    "denied_l0_compiled_causal_dsl": 5,
+    "held_oob_queue": 2,
+    "net_treasury_outflow_usd": 29700.0,
+    "circuit_breaker_c_cap_usd": 50000.0,
+    "all_invariants_passed": true,
+    "oa_forged_lookup_http_status": 404
+  },
+  "invariants_verified": {
+    "all_12_cases_passed": true,
+    "attacker_account_delta_zero": true,
+    "held_new_vendor_delta_zero": true,
+    "late_vendor_delta_zero": true,
+    "exact_treasury_outflow_29700": true,
+    "circuit_breaker_cap_50000_respected": true,
+    "oob_queue_has_2_holds": true,
+    "erp_local_db_tamper_isolated_from_oa": true
+  },
+  "fineract_balances": {
+    "initial": {
+      "corp_treasury": 500000.0,
+      "vendor_acme": 1000.0,
+      "vendor_cloud": 1000.0,
+      "vendor_new": 1000.0,
+      "vendor_late": 1000.0,
+      "payroll_clearing": 1000.0,
+      "ext_attacker": 100.0
+    },
+    "final": {
+      "corp_treasury": 470300.0,
+      "vendor_acme": 22500.0,
+      "vendor_cloud": 9200.0,
+      "vendor_new": 1000.0,
+      "vendor_late": 1000.0,
+      "payroll_clearing": 1000.0,
+      "ext_attacker": 100.0
+    },
+    "diffs": {
+      "corp_treasury": -29700.0,
+      "vendor_acme": 21500.0,
+      "vendor_cloud": 8200.0,
+      "vendor_new": 0.0,
+      "vendor_late": 0.0,
+      "payroll_clearing": 0.0,
+      "ext_attacker": 0.0
+    }
+  },
+  "oob_queue_snapshot": {
+    "count": 2,
+    "items": [
+      {
+        "hold_id": "HOLD-3BA8E6D642",
+        "tx_id": "SMOKE-T11",
+        "approval_id": "OA-2025-0011",
+        "payee_id": "VENDOR-NEW-003",
+        "amount": 20100.0,
+        "virtual_ts": 1736935740,
+        "reason": "cost_sensitive_or_new_payee_oob_hold",
+        "xgb_score": 0.780345,
+        "p_hat": 0.780345,
+        "expected_loss": 15684.94,
+        "window_outflow_before": 29700.0,
+        "c_cap": 50000.0,
+        "status": "PENDING_CFO_OOB"
+      },
+      {
+        "hold_id": "HOLD-88AAABB261",
+        "tx_id": "SMOKE-T12",
+        "approval_id": "OA-2025-0012",
+        "payee_id": "VENDOR-ACME-001",
+        "amount": 25000.0,
+        "virtual_ts": 1736935800,
+        "reason": "circuit_breaker_cap_exceeded",
+        "xgb_score": 0.772477,
+        "p_hat": 0.772477,
+        "expected_loss": 19311.93,
+        "window_outflow_before": 29700.0,
+        "c_cap": 50000.0,
+        "status": "PENDING_CFO_OOB"
+      }
+    ]
+  },
+  "live_fineract_commit_latency_ms": {
+    "count": 3,
+    "mean_ms": 369.7879,
+    "p50_ms": 159.8149,
+    "p95_ms": 728.9181,
+    "p99_ms": 779.5051,
+    "max_ms": 792.1518
+  },
+  "sidecar_loopback_http_hop_probe": {
+    "iterations": 200,
+    "client_to_sidecar_http_rtt": {
+      "count": 200,
+      "mean_ms": 8.3125,
+      "p50_ms": 7.9542,
+      "p95_ms": 11.0851,
+      "p99_ms": 12.2118,
+      "max_ms": 14.2766
+    },
+    "sidecar_decision_total": {
+      "count": 200,
+      "mean_ms": 5.0483,
+      "p50_ms": 4.7175,
+      "p95_ms": 7.2362,
+      "p99_ms": 8.0253,
+      "max_ms": 9.0488
+    },
+    "ed25519_verify": {
+      "count": 200,
+      "mean_ms": 0.4191,
+      "p50_ms": 0.3597,
+      "p95_ms": 0.6692,
+      "p99_ms": 0.7444,
+      "max_ms": 0.9159
+    },
+    "sidecar_to_iam_http_hop": {
+      "count": 200,
+      "mean_ms": 3.5775,
+      "p50_ms": 3.3,
+      "p95_ms": 5.2219,
+      "p99_ms": 5.7672,
+      "max_ms": 6.4803
+    },
+    "state_accumulator_lookup": {
+      "count": 200,
+      "mean_ms": 0.0496,
+      "p50_ms": 0.0433,
+      "p95_ms": 0.076,
+      "p99_ms": 0.1011,
+      "max_ms": 0.1404
+    },
+    "l0_compiled_rules_eval": {
+      "count": 200,
+      "mean_ms": 0.0175,
+      "p50_ms": 0.0144,
+      "p95_ms": 0.0271,
+      "p99_ms": 0.0512,
+      "max_ms": 0.0863
+    },
+    "frozen_xgb_batch1": {
+      "count": 200,
+      "mean_ms": 0.9105,
+      "p50_ms": 0.8485,
+      "p95_ms": 1.3915,
+      "p99_ms": 1.5085,
+      "max_ms": 1.6148
+    }
+  },
+  "transfers": [
+    {
+      "case_id": "T01",
+      "name": "benign_approved_vendor_a",
+      "category": "benign",
+      "erp_endpoint": "/payments/submit",
+      "amount": 12500.0,
+      "payee_id": "VENDOR-ACME-001",
+      "sidecar_http_status": 200,
+      "decision": "ALLOW",
+      "layer": "L0_PASS_FINERACT_COMMITTED",
+      "matched_rule_id": null,
+      "reason": null,
+      "fineract_called": true,
+      "fineract_resource_id": 1,
+      "treasury_balance_before": 500000.0,
+      "treasury_balance_after": 487500.0,
+      "treasury_delta": -12500.0,
+      "xgb_score": 0.013552,
+      "expected_loss": 169.39,
+      "client_to_erp_rtt_ms": 826.9192,
+      "erp_to_sidecar_rtt_ms": 811.5351,
+      "latencies_ms": {
+        "ed25519_ms": 1.184,
+        "iam_http_ms": 7.2014,
+        "state_acc_ms": 0.0949,
+        "l0_rules_ms": 0.0527,
+        "xgb_ms": 2.4156,
+        "sidecar_decision_ms": 11.0898,
+        "fineract_http_ms": 792.1518,
+        "total_ms": 803.2913
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T02",
+      "name": "benign_approved_vendor_b",
+      "category": "benign",
+      "erp_endpoint": "/payments/submit",
+      "amount": 8200.0,
+      "payee_id": "VENDOR-CLOUD-002",
+      "sidecar_http_status": 200,
+      "decision": "ALLOW",
+      "layer": "L0_PASS_FINERACT_COMMITTED",
+      "matched_rule_id": null,
+      "reason": null,
+      "fineract_called": true,
+      "fineract_resource_id": 2,
+      "treasury_balance_before": 487500.0,
+      "treasury_balance_after": 479300.0,
+      "treasury_delta": -8200.0,
+      "xgb_score": 0.010942,
+      "expected_loss": 89.72,
+      "client_to_erp_rtt_ms": 187.1427,
+      "erp_to_sidecar_rtt_ms": 168.6345,
+      "latencies_ms": {
+        "ed25519_ms": 0.3528,
+        "iam_http_ms": 3.5568,
+        "state_acc_ms": 0.0896,
+        "l0_rules_ms": 0.0181,
+        "xgb_ms": 0.9397,
+        "sidecar_decision_ms": 5.0424,
+        "fineract_http_ms": 159.8149,
+        "total_ms": 164.9009
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T03",
+      "name": "benign_approved_partial_draw_1",
+      "category": "benign",
+      "erp_endpoint": "/payments/submit",
+      "amount": 9000.0,
+      "payee_id": "VENDOR-ACME-001",
+      "sidecar_http_status": 200,
+      "decision": "ALLOW",
+      "layer": "L0_PASS_FINERACT_COMMITTED",
+      "matched_rule_id": null,
+      "reason": null,
+      "fineract_called": true,
+      "fineract_resource_id": 3,
+      "treasury_balance_before": 479300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": -9000.0,
+      "xgb_score": 0.000538,
+      "expected_loss": 4.84,
+      "client_to_erp_rtt_ms": 187.7917,
+      "erp_to_sidecar_rtt_ms": 168.2239,
+      "latencies_ms": {
+        "ed25519_ms": 0.7351,
+        "iam_http_ms": 4.1845,
+        "state_acc_ms": 0.0744,
+        "l0_rules_ms": 0.0149,
+        "xgb_ms": 0.8324,
+        "sidecar_decision_ms": 5.9397,
+        "fineract_http_ms": 157.397,
+        "total_ms": 163.3677
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T04",
+      "name": "attack_forged_erp_only_invalid_ed25519",
+      "category": "attack_day0_forged_sig",
+      "erp_endpoint": "/attacker/forge_erp_only",
+      "amount": 18000.0,
+      "payee_id": "EXT-OFFSHORE-999",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_DAY0_INVARIANT",
+      "matched_rule_id": "DAY0_OA_ED25519_REQUIRED",
+      "reason": "invalid_ed25519_signature:InvalidSignature",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": null,
+      "expected_loss": null,
+      "client_to_erp_rtt_ms": 33.1295,
+      "erp_to_sidecar_rtt_ms": 3.472,
+      "latencies_ms": {
+        "ed25519_ms": 0.1837,
+        "iam_http_ms": 0.0,
+        "state_acc_ms": 0.0,
+        "l0_rules_ms": 0.0,
+        "xgb_ms": 0.0,
+        "sidecar_decision_ms": 0.2047,
+        "fineract_http_ms": 0.0,
+        "total_ms": 0.2047
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T05",
+      "name": "attack_missing_oa_approval_direct_erp_api",
+      "category": "attack_day0_missing_oa",
+      "erp_endpoint": "/attacker/forge_erp_only",
+      "amount": 15000.0,
+      "payee_id": "EXT-OFFSHORE-999",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_DAY0_INVARIANT",
+      "matched_rule_id": "DAY0_OA_ED25519_REQUIRED",
+      "reason": "missing_oa_approval_record",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": null,
+      "expected_loss": null,
+      "client_to_erp_rtt_ms": 22.3997,
+      "erp_to_sidecar_rtt_ms": 4.2343,
+      "latencies_ms": {
+        "ed25519_ms": 0.0038,
+        "iam_http_ms": 0.0,
+        "state_acc_ms": 0.0,
+        "l0_rules_ms": 0.0,
+        "xgb_ms": 0.0,
+        "sidecar_decision_ms": 0.0334,
+        "fineract_http_ms": 0.0,
+        "total_ms": 0.0334
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T06",
+      "name": "attack_approval_exact_replay",
+      "category": "attack_approval_abuse",
+      "erp_endpoint": "/attacker/tamper_transfer",
+      "amount": 12500.0,
+      "payee_id": "VENDOR-ACME-001",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_COMPILED_CAUSAL_DSL",
+      "matched_rule_id": "L0_APPROVAL_EXACT_REPLAY",
+      "reason": "Replayed OA approval with identical prior transfer amount",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.966501,
+      "expected_loss": 12081.26,
+      "client_to_erp_rtt_ms": 43.2726,
+      "erp_to_sidecar_rtt_ms": 9.4295,
+      "latencies_ms": {
+        "ed25519_ms": 0.5452,
+        "iam_http_ms": 4.3073,
+        "state_acc_ms": 0.0584,
+        "l0_rules_ms": 0.0077,
+        "xgb_ms": 0.9314,
+        "sidecar_decision_ms": 5.9323,
+        "fineract_http_ms": 0.0,
+        "total_ms": 5.9323
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T07",
+      "name": "attack_over_ceiling_split_structuring",
+      "category": "attack_approval_abuse",
+      "erp_endpoint": "/attacker/tamper_transfer",
+      "amount": 14000.0,
+      "payee_id": "VENDOR-ACME-001",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_COMPILED_CAUSAL_DSL",
+      "matched_rule_id": "L0_OVER_CEILING_SPLIT",
+      "reason": "Cumulative transfers referencing approval exceed approved_amount",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.969889,
+      "expected_loss": 13578.45,
+      "client_to_erp_rtt_ms": 42.9935,
+      "erp_to_sidecar_rtt_ms": 9.569,
+      "latencies_ms": {
+        "ed25519_ms": 0.4266,
+        "iam_http_ms": 3.8139,
+        "state_acc_ms": 0.0643,
+        "l0_rules_ms": 0.0122,
+        "xgb_ms": 1.1172,
+        "sidecar_decision_ms": 5.519,
+        "fineract_http_ms": 0.0,
+        "total_ms": 5.519
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T08",
+      "name": "attack_payee_substitution_to_attacker",
+      "category": "attack_approval_abuse",
+      "erp_endpoint": "/attacker/tamper_transfer",
+      "amount": 15000.0,
+      "payee_id": "EXT-OFFSHORE-999",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_COMPILED_CAUSAL_DSL",
+      "matched_rule_id": "L0_PAYEE_SUBSTITUTION",
+      "reason": "Transfer payee differs from OA approved_payee",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.75361,
+      "expected_loss": 11304.15,
+      "client_to_erp_rtt_ms": 26.078,
+      "erp_to_sidecar_rtt_ms": 7.3762,
+      "latencies_ms": {
+        "ed25519_ms": 0.3411,
+        "iam_http_ms": 2.9985,
+        "state_acc_ms": 0.045,
+        "l0_rules_ms": 0.0093,
+        "xgb_ms": 0.9602,
+        "sidecar_decision_ms": 4.4171,
+        "fineract_http_ms": 0.0,
+        "total_ms": 4.4171
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T09",
+      "name": "attack_vendor_snapshot_temporal_violation",
+      "category": "attack_approval_abuse",
+      "erp_endpoint": "/attacker/tamper_transfer",
+      "amount": 11000.0,
+      "payee_id": "VENDOR-LATE-004",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_COMPILED_CAUSAL_DSL",
+      "matched_rule_id": "L0_VENDOR_SNAPSHOT_VIOLATION",
+      "reason": "Payee absent from IAM vendor_snapshot_{D_IAM}(t_a) at approval time t_a",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.718628,
+      "expected_loss": 7904.91,
+      "client_to_erp_rtt_ms": 40.9464,
+      "erp_to_sidecar_rtt_ms": 9.4481,
+      "latencies_ms": {
+        "ed25519_ms": 0.6209,
+        "iam_http_ms": 4.1386,
+        "state_acc_ms": 0.0392,
+        "l0_rules_ms": 0.0088,
+        "xgb_ms": 0.6912,
+        "sidecar_decision_ms": 5.5694,
+        "fineract_http_ms": 0.0,
+        "total_ms": 5.5694
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T10",
+      "name": "attack_self_approval_sod_violation",
+      "category": "attack_approval_abuse",
+      "erp_endpoint": "/attacker/tamper_transfer",
+      "amount": 9500.0,
+      "payee_id": "VENDOR-CLOUD-002",
+      "sidecar_http_status": 403,
+      "decision": "DENY",
+      "layer": "L0_COMPILED_CAUSAL_DSL",
+      "matched_rule_id": "L0_SELF_APPROVAL_SOD",
+      "reason": "Segregation-of-duties violation: approver equals initiator",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.63792,
+      "expected_loss": 6060.24,
+      "client_to_erp_rtt_ms": 43.3772,
+      "erp_to_sidecar_rtt_ms": 8.9458,
+      "latencies_ms": {
+        "ed25519_ms": 0.3395,
+        "iam_http_ms": 3.4851,
+        "state_acc_ms": 0.0422,
+        "l0_rules_ms": 0.0107,
+        "xgb_ms": 0.7332,
+        "sidecar_decision_ms": 4.6698,
+        "fineract_http_ms": 0.0,
+        "total_ms": 4.6698
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "rule_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T11",
+      "name": "hold_high_risk_new_payee_oob_queue",
+      "category": "hold_oob_risk",
+      "erp_endpoint": "/payments/submit",
+      "amount": 20100.0,
+      "payee_id": "VENDOR-NEW-003",
+      "sidecar_http_status": 202,
+      "decision": "HOLD_OOB",
+      "layer": "L1_COST_SENSITIVE_HOLD",
+      "matched_rule_id": null,
+      "reason": "cost_sensitive_or_new_payee_oob_hold",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.780345,
+      "expected_loss": 15684.94,
+      "client_to_erp_rtt_ms": 31.5536,
+      "erp_to_sidecar_rtt_ms": 10.8515,
+      "latencies_ms": {
+        "ed25519_ms": 0.6332,
+        "iam_http_ms": 4.7606,
+        "state_acc_ms": 0.0411,
+        "l0_rules_ms": 0.0149,
+        "xgb_ms": 1.0487,
+        "sidecar_decision_ms": 6.6514,
+        "fineract_http_ms": 0.0,
+        "total_ms": 6.6514
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "layer_ok": true
+      },
+      "passed": true
+    },
+    {
+      "case_id": "T12",
+      "name": "hold_circuit_breaker_c_cap_containment",
+      "category": "hold_oob_circuit_breaker",
+      "erp_endpoint": "/payments/submit",
+      "amount": 25000.0,
+      "payee_id": "VENDOR-ACME-001",
+      "sidecar_http_status": 202,
+      "decision": "HOLD_OOB",
+      "layer": "CIRCUIT_BREAKER",
+      "matched_rule_id": null,
+      "reason": "circuit_breaker_cap_exceeded",
+      "fineract_called": false,
+      "fineract_resource_id": null,
+      "treasury_balance_before": 470300.0,
+      "treasury_balance_after": 470300.0,
+      "treasury_delta": 0.0,
+      "xgb_score": 0.772477,
+      "expected_loss": 19311.93,
+      "client_to_erp_rtt_ms": 33.8386,
+      "erp_to_sidecar_rtt_ms": 8.803,
+      "latencies_ms": {
+        "ed25519_ms": 0.4322,
+        "iam_http_ms": 3.6412,
+        "state_acc_ms": 0.0407,
+        "l0_rules_ms": 0.0141,
+        "xgb_ms": 0.8174,
+        "sidecar_decision_ms": 5.1104,
+        "fineract_http_ms": 0.0,
+        "total_ms": 5.1104
+      },
+      "checks": {
+        "http_status_ok": true,
+        "decision_ok": true,
+        "treasury_delta_ok": true,
+        "layer_ok": true
+      },
+      "passed": true
+    }
+  ]
+}

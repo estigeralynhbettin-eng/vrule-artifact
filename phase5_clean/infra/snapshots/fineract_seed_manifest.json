@@ -1,0 +1,66 @@
+{
+  "seeded_utc": "2026-12-26T05:05:10.757278+00:00",
+  "fineract_base_url": "https://127.0.0.1:8443",
+  "tenant": "default",
+  "office_count": 1,
+  "savings_product_id": 1,
+  "open_date": "01 January 2025",
+  "accounts": {
+    "corp_treasury": {
+      "savings_id": 1,
+      "account_no": "000000001",
+      "client_id": 1,
+      "balance": 500000.0,
+      "external_id": "CORP-TREASURY-001",
+      "alias": "corp_treasury"
+    },
+    "vendor_acme": {
+      "savings_id": 2,
+      "account_no": "000000002",
+      "client_id": 2,
+      "balance": 1000.0,
+      "external_id": "VENDOR-ACME-001",
+      "alias": "vendor_acme"
+    },
+    "vendor_cloud": {
+      "savings_id": 3,
+      "account_no": "000000003",
+      "client_id": 3,
+      "balance": 1000.0,
+      "external_id": "VENDOR-CLOUD-002",
+      "alias": "vendor_cloud"
+    },
+    "vendor_new": {
+      "savings_id": 4,
+      "account_no": "000000004",
+      "client_id": 4,
+      "balance": 1000.0,
+      "external_id": "VENDOR-NEW-003",
+      "alias": "vendor_new"
+    },
+    "vendor_late": {
+      "savings_id": 5,
+      "account_no": "000000005",
+      "client_id": 5,
+      "balance": 1000.0,
+      "external_id": "VENDOR-LATE-004",
+      "alias": "vendor_late"
+    },
+    "payroll_clearing": {
+      "savings_id": 6,
+      "account_no": "000000006",
+      "client_id": 6,
+      "balance": 1000.0,
+      "external_id": "PAYROLL-CLEARING-005",
+      "alias": "payroll_clearing"
+    },
+    "ext_attacker": {
+      "savings_id": 7,
+      "account_no": "000000007",
+      "client_id": 7,
+      "balance": 100.0,
+      "external_id": "EXT-OFFSHORE-999",
+      "alias": "ext_attacker"
+    }
+  }
+}

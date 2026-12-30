@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this artifact or code, please cite the VRULE manuscript and repository."
+title: "VRULE: A Pre-Signing Cross-Trust-Domain Payment Gate with Verified Rule Evolution for Programmatic Corporate Payments in Large Enterprises (Reproducibility Artifact)"
+type: software
+version: 1.0.0
+date-released: 2026-12-31
+license: MIT
+repository-code: "https://github.com/estigeralynhbettin-eng/vrule-artifact"
+url: "https://estigeralynhbettin-eng.github.io/vrule-artifact/"
+authors:
+  - family-names: Lv
+    given-names: Yi
+    orcid: "https://orcid.org/0009-0009-2973-620X"
+    affiliation: "School of Computer Science and Technology, Tongji University, Shanghai 201804, China"
+  - family-names: Wang
+    given-names: Cheng
+    orcid: "https://orcid.org/0000-0002-4752-0316"
+    affiliation: "School of Computer Science and Technology, Tongji University, Shanghai 201804, China"
+keywords:
+  - post-compromise containment
+  - corporate payment security
+  - pre-signing payment gate
+  - cross-trust-domain rule compilation
+  - transfer limit bounds
+  - reproducibility artifact

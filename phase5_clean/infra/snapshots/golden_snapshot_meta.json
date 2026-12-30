@@ -1,0 +1,11 @@
+{
+  "label": "golden",
+  "created_utc": "2026-12-26T05:05:11Z",
+  "fineract_image": "ec/fineract:1.14.0",
+  "tenants_dump": "golden_fineract_tenants.dump",
+  "tenants_bytes": 20060,
+  "tenants_sha256": "842b808937c73d37298a4e31875f2efc4a8ad774072085635949a97c7170c895",
+  "default_dump": "golden_fineract_default.dump",
+  "default_bytes": 1090646,
+  "default_sha256": "c9f79c269cca9aa51583307e1398c5607bf1e71844686bd83e4937082e661d4a"
+}

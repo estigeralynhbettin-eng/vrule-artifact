@@ -1,0 +1,518 @@
+{
+  "generated_utc": "2026-12-26T19:14:54.209911+00:00",
+  "runtime_sec": 1491.8,
+  "protocol_note": "Zero-leakage +1 retry using ONLY deterministic AST parser exception string + prior draft. Zero labels, zero repair/cert counterexamples, zero custom key normalizer.",
+  "deepseek_flash_20seed": {
+    "baseline_zero_retry_phase6a": {
+      "dollar_weighted_recall": {
+        "mean": 0.9841,
+        "std": 0.0141,
+        "min": 0.9511,
+        "max": 1.0
+      },
+      "money_at_risk_usd": {
+        "mean": 59734.26,
+        "std": 52074.19,
+        "min": 0.0,
+        "max": 168053.54
+      },
+      "l0_attack_offload_overall": {
+        "mean": 0.5568,
+        "std": 0.0742,
+        "min": 0.3993,
+        "max": 0.6806
+      },
+      "fpr_hard_block": {
+        "mean": 0.0039,
+        "std": 0.0064,
+        "min": 0.0,
+        "max": 0.0241
+      },
+      "wave_5_benign_fpr_hard_block": {
+        "mean": 0.0261,
+        "std": 0.0497,
+        "min": 0.0,
+        "max": 0.1894
+      },
+      "n_compiled_rules": {
+        "mean": 12.45,
+        "std": 2.8373,
+        "min": 8.0,
+        "max": 19.0
+      },
+      "l2_parse_errors": {
+        "mean": 17.25,
+        "std": 4.2162,
+        "min": 11.0,
+        "max": 26.0
+      }
+    },
+    "syntax_retry1_aggregate": {
+      "dollar_weighted_recall": {
+        "mean": 0.9848,
+        "std": 0.0135
+      },
+      "money_at_risk_usd": {
+        "mean": 56862.487,
+        "std": 49601.6281
+      },
+      "l0_attack_offload_overall": {
+        "mean": 0.5599,
+        "std": 0.0712
+      },
+      "fpr_hard_block": {
+        "mean": 0.0036,
+        "std": 0.0064
+      },
+      "wave_5_benign_fpr_hard_block": {
+        "mean": 0.0239,
+        "std": 0.0498
+      },
+      "n_compiled_rules": {
+        "mean": 12.45,
+        "std": 3.0345
+      },
+      "l2_parse_errors": {
+        "mean": 6.7,
+        "std": 3.5407
+      },
+      "l2_cert_rejections": {
+        "mean": 16.05,
+        "std": 2.6651
+      },
+      "syntax_retries_issued": {
+        "mean": 25.45,
+        "std": 3.7343
+      },
+      "syntax_retries_fixed": {
+        "mean": 18.75,
+        "std": 2.6333
+      },
+      "syntax_retry_fix_rate": {
+        "mean": 0.7452,
+        "std": 0.1114
+      }
+    },
+    "per_seed": {
+      "101": {
+        "dollar_weighted_recall": 0.9973,
+        "money_at_risk_usd": 9982.38,
+        "l0_attack_offload_overall": 0.6111,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 13,
+        "l2_parse_errors": 4,
+        "l2_cert_rejections": 15,
+        "syntax_retries_issued": 24,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.8333
+      },
+      "202": {
+        "dollar_weighted_recall": 0.9954,
+        "money_at_risk_usd": 16463.8,
+        "l0_attack_offload_overall": 0.4826,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 10,
+        "l2_parse_errors": 8,
+        "l2_cert_rejections": 18,
+        "syntax_retries_issued": 30,
+        "syntax_retries_fixed": 22,
+        "syntax_retry_fix_rate": 0.7333
+      },
+      "303": {
+        "dollar_weighted_recall": 0.9897,
+        "money_at_risk_usd": 39207.22,
+        "l0_attack_offload_overall": 0.5972,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 6,
+        "l2_parse_errors": 9,
+        "l2_cert_rejections": 14,
+        "syntax_retries_issued": 31,
+        "syntax_retries_fixed": 22,
+        "syntax_retry_fix_rate": 0.7097
+      },
+      "404": {
+        "dollar_weighted_recall": 0.971,
+        "money_at_risk_usd": 114043.6,
+        "l0_attack_offload_overall": 0.5556,
+        "fpr_hard_block": 0.0038,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 15,
+        "l2_parse_errors": 6,
+        "l2_cert_rejections": 13,
+        "syntax_retries_issued": 24,
+        "syntax_retries_fixed": 18,
+        "syntax_retry_fix_rate": 0.75
+      },
+      "505": {
+        "dollar_weighted_recall": 0.9906,
+        "money_at_risk_usd": 37861.88,
+        "l0_attack_offload_overall": 0.6285,
+        "fpr_hard_block": 0.0241,
+        "wave_5_benign_fpr_hard_block": 0.1894,
+        "n_compiled_rules": 12,
+        "l2_parse_errors": 5,
+        "l2_cert_rejections": 14,
+        "syntax_retries_issued": 24,
+        "syntax_retries_fixed": 19,
+        "syntax_retry_fix_rate": 0.7917
+      },
+      "606": {
+        "dollar_weighted_recall": 0.9906,
+        "money_at_risk_usd": 35958.72,
+        "l0_attack_offload_overall": 0.4861,
+        "fpr_hard_block": 0.0005,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 14,
+        "l2_parse_errors": 6,
+        "l2_cert_rejections": 18,
+        "syntax_retries_issued": 23,
+        "syntax_retries_fixed": 17,
+        "syntax_retry_fix_rate": 0.7391
+      },
+      "707": {
+        "dollar_weighted_recall": 0.998,
+        "money_at_risk_usd": 7584.15,
+        "l0_attack_offload_overall": 0.6806,
+        "fpr_hard_block": 0.0071,
+        "wave_5_benign_fpr_hard_block": 0.0492,
+        "n_compiled_rules": 17,
+        "l2_parse_errors": 1,
+        "l2_cert_rejections": 13,
+        "syntax_retries_issued": 21,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.9524
+      },
+      "808": {
+        "dollar_weighted_recall": 0.9817,
+        "money_at_risk_usd": 68921.92,
+        "l0_attack_offload_overall": 0.5174,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 12,
+        "l2_parse_errors": 8,
+        "l2_cert_rejections": 19,
+        "syntax_retries_issued": 23,
+        "syntax_retries_fixed": 15,
+        "syntax_retry_fix_rate": 0.6522
+      },
+      "909": {
+        "dollar_weighted_recall": 0.9649,
+        "money_at_risk_usd": 133061.56,
+        "l0_attack_offload_overall": 0.6528,
+        "fpr_hard_block": 0.0137,
+        "wave_5_benign_fpr_hard_block": 0.0985,
+        "n_compiled_rules": 16,
+        "l2_parse_errors": 3,
+        "l2_cert_rejections": 16,
+        "syntax_retries_issued": 23,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.8696
+      },
+      "1010": {
+        "dollar_weighted_recall": 0.9904,
+        "money_at_risk_usd": 33295.94,
+        "l0_attack_offload_overall": 0.3993,
+        "fpr_hard_block": 0.0128,
+        "wave_5_benign_fpr_hard_block": 0.0985,
+        "n_compiled_rules": 14,
+        "l2_parse_errors": 10,
+        "l2_cert_rejections": 23,
+        "syntax_retries_issued": 29,
+        "syntax_retries_fixed": 19,
+        "syntax_retry_fix_rate": 0.6552
+      },
+      "1111": {
+        "dollar_weighted_recall": 0.9702,
+        "money_at_risk_usd": 112910.31,
+        "l0_attack_offload_overall": 0.6493,
+        "fpr_hard_block": 0.0038,
+        "wave_5_benign_fpr_hard_block": 0.0227,
+        "n_compiled_rules": 19,
+        "l2_parse_errors": 3,
+        "l2_cert_rejections": 13,
+        "syntax_retries_issued": 23,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.8696
+      },
+      "1212": {
+        "dollar_weighted_recall": 0.9905,
+        "money_at_risk_usd": 36318.28,
+        "l0_attack_offload_overall": 0.5694,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 10,
+        "l2_parse_errors": 5,
+        "l2_cert_rejections": 16,
+        "syntax_retries_issued": 25,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.8
+      },
+      "1313": {
+        "dollar_weighted_recall": 1.0,
+        "money_at_risk_usd": 0.0,
+        "l0_attack_offload_overall": 0.4688,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 10,
+        "l2_parse_errors": 16,
+        "l2_cert_rejections": 15,
+        "syntax_retries_issued": 34,
+        "syntax_retries_fixed": 18,
+        "syntax_retry_fix_rate": 0.5294
+      },
+      "1414": {
+        "dollar_weighted_recall": 0.9886,
+        "money_at_risk_usd": 41742.86,
+        "l0_attack_offload_overall": 0.5833,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 12,
+        "l2_parse_errors": 9,
+        "l2_cert_rejections": 19,
+        "syntax_retries_issued": 23,
+        "syntax_retries_fixed": 14,
+        "syntax_retry_fix_rate": 0.6087
+      },
+      "1515": {
+        "dollar_weighted_recall": 1.0,
+        "money_at_risk_usd": 0.0,
+        "l0_attack_offload_overall": 0.6007,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 14,
+        "l2_parse_errors": 4,
+        "l2_cert_rejections": 18,
+        "syntax_retries_issued": 27,
+        "syntax_retries_fixed": 23,
+        "syntax_retry_fix_rate": 0.8519
+      },
+      "1616": {
+        "dollar_weighted_recall": 0.9678,
+        "money_at_risk_usd": 130007.04,
+        "l0_attack_offload_overall": 0.5486,
+        "fpr_hard_block": 0.0028,
+        "wave_5_benign_fpr_hard_block": 0.0189,
+        "n_compiled_rules": 12,
+        "l2_parse_errors": 6,
+        "l2_cert_rejections": 15,
+        "syntax_retries_issued": 26,
+        "syntax_retries_fixed": 20,
+        "syntax_retry_fix_rate": 0.7692
+      },
+      "1717": {
+        "dollar_weighted_recall": 0.9945,
+        "money_at_risk_usd": 21473.86,
+        "l0_attack_offload_overall": 0.6007,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 11,
+        "l2_parse_errors": 3,
+        "l2_cert_rejections": 17,
+        "syntax_retries_issued": 18,
+        "syntax_retries_fixed": 15,
+        "syntax_retry_fix_rate": 0.8333
+      },
+      "1818": {
+        "dollar_weighted_recall": 0.9511,
+        "money_at_risk_usd": 168053.54,
+        "l0_attack_offload_overall": 0.5382,
+        "fpr_hard_block": 0.0005,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 13,
+        "l2_parse_errors": 8,
+        "l2_cert_rejections": 13,
+        "syntax_retries_issued": 26,
+        "syntax_retries_fixed": 18,
+        "syntax_retry_fix_rate": 0.6923
+      },
+      "1919": {
+        "dollar_weighted_recall": 0.9859,
+        "money_at_risk_usd": 54263.05,
+        "l0_attack_offload_overall": 0.5,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 8,
+        "l2_parse_errors": 12,
+        "l2_cert_rejections": 18,
+        "syntax_retries_issued": 26,
+        "syntax_retries_fixed": 14,
+        "syntax_retry_fix_rate": 0.5385
+      },
+      "2020": {
+        "dollar_weighted_recall": 0.9784,
+        "money_at_risk_usd": 76099.63,
+        "l0_attack_offload_overall": 0.5278,
+        "fpr_hard_block": 0.0019,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 11,
+        "l2_parse_errors": 8,
+        "l2_cert_rejections": 14,
+        "syntax_retries_issued": 29,
+        "syntax_retries_fixed": 21,
+        "syntax_retry_fix_rate": 0.7241
+      }
+    }
+  },
+  "glm_5_3_5seed": {
+    "baseline_zero_retry_phase6a": {
+      "dollar_weighted_recall": {
+        "mean": 0.9817,
+        "std": 0.0094,
+        "min": 0.9698,
+        "max": 0.9959
+      },
+      "money_at_risk_usd": {
+        "mean": 70268.67,
+        "std": 36035.04,
+        "min": 14492.45,
+        "max": 112284.37
+      },
+      "l0_attack_offload_overall": {
+        "mean": 0.1229,
+        "std": 0.1196,
+        "min": 0.0694,
+        "max": 0.3368
+      },
+      "fpr_hard_block": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "wave_5_benign_fpr_hard_block": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_compiled_rules": {
+        "mean": 0.2,
+        "std": 0.4472,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "l2_parse_errors": {
+        "mean": 53.0,
+        "std": 5.6125,
+        "min": 43.0,
+        "max": 56.0
+      }
+    },
+    "syntax_retry1_aggregate": {
+      "dollar_weighted_recall": {
+        "mean": 0.984,
+        "std": 0.0072
+      },
+      "money_at_risk_usd": {
+        "mean": 61578.78,
+        "std": 28376.2527
+      },
+      "l0_attack_offload_overall": {
+        "mean": 0.2104,
+        "std": 0.1556
+      },
+      "fpr_hard_block": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "wave_5_benign_fpr_hard_block": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "n_compiled_rules": {
+        "mean": 1.8,
+        "std": 0.8367
+      },
+      "l2_parse_errors": {
+        "mean": 49.2,
+        "std": 8.7006
+      },
+      "l2_cert_rejections": {
+        "mean": 0.6,
+        "std": 1.3416
+      },
+      "syntax_retries_issued": {
+        "mean": 51.4,
+        "std": 7.5697
+      },
+      "syntax_retries_fixed": {
+        "mean": 2.2,
+        "std": 1.3038
+      },
+      "syntax_retry_fix_rate": {
+        "mean": 0.0469,
+        "std": 0.0363
+      }
+    },
+    "per_seed": {
+      "101": {
+        "dollar_weighted_recall": 0.9773,
+        "money_at_risk_usd": 84293.35,
+        "l0_attack_offload_overall": 0.2188,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 3,
+        "l2_parse_errors": 50,
+        "l2_cert_rejections": 0,
+        "syntax_retries_issued": 53,
+        "syntax_retries_fixed": 3,
+        "syntax_retry_fix_rate": 0.0566
+      },
+      "202": {
+        "dollar_weighted_recall": 0.9944,
+        "money_at_risk_usd": 20014.46,
+        "l0_attack_offload_overall": 0.1458,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 2,
+        "l2_parse_errors": 53,
+        "l2_cert_rejections": 0,
+        "syntax_retries_issued": 55,
+        "syntax_retries_fixed": 2,
+        "syntax_retry_fix_rate": 0.0364
+      },
+      "303": {
+        "dollar_weighted_recall": 0.9818,
+        "money_at_risk_usd": 69273.45,
+        "l0_attack_offload_overall": 0.1458,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 1,
+        "l2_parse_errors": 54,
+        "l2_cert_rejections": 0,
+        "syntax_retries_issued": 55,
+        "syntax_retries_fixed": 1,
+        "syntax_retry_fix_rate": 0.0182
+      },
+      "404": {
+        "dollar_weighted_recall": 0.9882,
+        "money_at_risk_usd": 46469.65,
+        "l0_attack_offload_overall": 0.4722,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 2,
+        "l2_parse_errors": 34,
+        "l2_cert_rejections": 3,
+        "syntax_retries_issued": 38,
+        "syntax_retries_fixed": 4,
+        "syntax_retry_fix_rate": 0.1053
+      },
+      "505": {
+        "dollar_weighted_recall": 0.9782,
+        "money_at_risk_usd": 87842.99,
+        "l0_attack_offload_overall": 0.0694,
+        "fpr_hard_block": 0.0,
+        "wave_5_benign_fpr_hard_block": 0.0,
+        "n_compiled_rules": 1,
+        "l2_parse_errors": 55,
+        "l2_cert_rejections": 0,
+        "syntax_retries_issued": 56,
+        "syntax_retries_fixed": 1,
+        "syntax_retry_fix_rate": 0.0179
+      }
+    }
+  }
+}

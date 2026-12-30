@@ -1,0 +1,115 @@
+{
+  "generated_utc": "2026-12-26T18:48:13.213889+00:00",
+  "runtime_sec": 110.2,
+  "blindness_audit": {
+    "rewriter_model": "gemini-4-helium",
+    "rewriter_input_keys": [
+      "id",
+      "transfer_purpose",
+      "approval_memo"
+    ],
+    "zero_label_or_kind_passed": true,
+    "zero_forbidden_cue_list_passed": true,
+    "calibration_protocol": "Identical 1-SE Platt/Temperature selector + Mondrian conformal OOB policy on seed-101 cal"
+  },
+  "n_paired_events": 600,
+  "n_focus_semantic_attacks": 82,
+  "models": {
+    "deepseek-flash": {
+      "before": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.9884,
+        "f1_at_05": 0.8829,
+        "recall_at_05": 0.8167,
+        "fpr_at_05": 0.0333,
+        "nll": 0.2014,
+        "ece": 0.0859,
+        "cascade_oob_holds_per_1k_benign": 150.0,
+        "cascade_attack_hold_recall": 1.0,
+        "focus_n": 82,
+        "focus_recall_at_05": 1.0,
+        "focus_vs_benign_auroc": 1.0
+      },
+      "after_blind_detemplated": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.9827,
+        "f1_at_05": 0.846,
+        "recall_at_05": 0.76,
+        "fpr_at_05": 0.0367,
+        "nll": 0.2436,
+        "ece": 0.0973,
+        "cascade_oob_holds_per_1k_benign": 163.33,
+        "cascade_attack_hold_recall": 0.9967,
+        "focus_n": 82,
+        "focus_recall_at_05": 1.0,
+        "focus_vs_benign_auroc": 1.0
+      }
+    },
+    "L1_tfidf_memo_only_1se_calibrated": {
+      "before": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.9314,
+        "f1_at_05": 0.1366,
+        "recall_at_05": 0.0733,
+        "fpr_at_05": 0.0,
+        "nll": 6.6539,
+        "ece": 0.4585,
+        "cascade_oob_holds_per_1k_benign": 70.0,
+        "cascade_attack_hold_recall": 0.9133,
+        "focus_n": 82,
+        "focus_recall_at_05": 0.0,
+        "focus_vs_benign_auroc": 1.0
+      },
+      "after_blind_detemplated": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.9611,
+        "f1_at_05": 0.1538,
+        "recall_at_05": 0.0833,
+        "fpr_at_05": 0.0,
+        "nll": 7.0086,
+        "ece": 0.4583,
+        "cascade_oob_holds_per_1k_benign": 300.0,
+        "cascade_attack_hold_recall": 0.9567,
+        "focus_n": 82,
+        "focus_recall_at_05": 0.0,
+        "focus_vs_benign_auroc": 0.995
+      }
+    },
+    "L1_tfidf_plus_meta_1se_calibrated": {
+      "before": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.7084,
+        "f1_at_05": 0.1707,
+        "recall_at_05": 0.0933,
+        "fpr_at_05": 0.0,
+        "nll": 3.9015,
+        "ece": 0.4463,
+        "cascade_oob_holds_per_1k_benign": 33.33,
+        "cascade_attack_hold_recall": 0.4233,
+        "focus_n": 82,
+        "focus_recall_at_05": 0.0,
+        "focus_vs_benign_auroc": 0.8834
+      },
+      "after_blind_detemplated": {
+        "n": 600,
+        "selected_calibrator_1se": "scalar_T",
+        "auroc": 0.7069,
+        "f1_at_05": 0.1707,
+        "recall_at_05": 0.0933,
+        "fpr_at_05": 0.0,
+        "nll": 3.8953,
+        "ece": 0.4469,
+        "cascade_oob_holds_per_1k_benign": 43.33,
+        "cascade_attack_hold_recall": 0.43,
+        "focus_n": 82,
+        "focus_recall_at_05": 0.0,
+        "focus_vs_benign_auroc": 0.8805
+      }
+    }
+  }
+}

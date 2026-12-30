@@ -1,0 +1,37 @@
+{
+  "title": "VRULE: A Pre-Signing Cross-Trust-Domain Payment Gate with Verified Rule Evolution for Programmatic Corporate Payments in Large Enterprises (v1.0.0 Artifact)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-31",
+  "license": "mit",
+  "access_right": "open",
+  "description": "Standalone, cross-platform reproducibility artifact for VRULE, including the zero-dependency metric and Fineract 1.14.0 ledger-conservation verifier (verify_all.py), double-click macOS/Windows launchers, a 1-click Google Colab notebook, an offline/online interactive browser verifier (docs/index.html), safe DSL rule engine, five-domain HTTP sandbox scripts, frozen result JSONs, compact V6 figure plotting script, and claim traceability matrices.",
+  "creators": [
+    {
+      "name": "Lv, Yi",
+      "affiliation": "School of Computer Science and Technology, Tongji University",
+      "orcid": "0009-0009-2973-620X"
+    },
+    {
+      "name": "Wang, Cheng",
+      "affiliation": "School of Computer Science and Technology, Tongji University",
+      "orcid": "0000-0002-4752-0316"
+    }
+  ],
+  "keywords": [
+    "post-compromise containment",
+    "corporate payment security",
+    "pre-signing payment gate",
+    "rule compilation",
+    "Apache Fineract",
+    "BPIC 2019",
+    "reproducibility artifact"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/estigeralynhbettin-eng/vrule-artifact",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

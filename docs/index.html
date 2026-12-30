@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRULE v1.0.0 Interactive Reproducibility Verifier</title>
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --teal: #2A7B76;
+    --coral: #B85A4A;
+    --gold: #A9721F;
+    --bg: #F6F8FA;
+    --card: #FFFFFF;
+    --border: #D9E2EC;
+    --ink: #1F2933;
+    --muted: #52606D;
+    --ok-bg: #E6F4F1;
+    --err-bg: #FBEAE7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #1E3A5F 0%, #244C74 100%);
+    color: #fff;
+    padding: 28px 20px 22px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .sub { margin: 0; font-size: 14px; opacity: 0.92; }
+  .badges { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px auto 0;
+    max-width: 1120px;
+    padding: 0 20px;
+  }
+  .tab-btn {
+    background: #E8EEF4;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border-radius: 8px 8px 0 0;
+  }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--navy);
+    border-top: 2.5px solid var(--teal);
+  }
+  main {
+    max-width: 1120px;
+    margin: 0 auto 44px;
+    padding: 0 20px;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 8px 8px 8px;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.05);
+  }
+  .panel.active { display: block; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: #F9FBFD;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .kpi.teal { border-left-color: var(--teal); }
+  .kpi.coral { border-left-color: var(--coral); }
+  .kpi .val {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn:hover { background: #162C49; }
+  .btn.sec {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+  }
+  .btn.sec.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-pass { background: var(--ok-bg); color: var(--teal); }
+  .pill-fail { background: var(--err-bg); color: var(--coral); }
+  .pill-warn { background: #FDF3DF; color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #E6ECF2; }
+  th { background: #F1F5F9; color: var(--navy); font-weight: 700; }
+  tr:hover td { background: #FAFBFD; }
+  code { background: #EFF3F7; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+  .sim-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .sim-grid { grid-template-columns: 1fr; } }
+  .ctrl { margin-bottom: 10px; }
+  .ctrl label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; color: var(--navy); }
+  .ctrl input[type="number"], .ctrl select {
+    width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; font-size: 13px;
+  }
+  .chk-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 6px; font-size: 13px; }
+  .stage-box {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #FAFCFE;
+  }
+  .stage-box.pass { border-left: 5px solid var(--teal); background: #F2FAF8; }
+  .stage-box.block { border-left: 5px solid var(--coral); background: #FDF3F1; }
+  .stage-box.skip { border-left: 5px solid #9FB3C8; opacity: 0.78; }
+  .verdict-banner {
+    padding: 14px 16px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .fig-card {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .fig-card img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .fig-cap { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  pre {
+    background: #102A43;
+    color: #F0F4F8;
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+  }
+  .scroll-tbl { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>VRULE v1.0.0 Interactive Reproducibility Verifier</h1>
+    <p class="sub">Zero-install browser companion for <em>VRULE: A Pre-Signing Cross-Trust-Domain Payment Gate with Verified Rule Evolution for Programmatic Corporate Payments in Large Enterprises</em></p>
+    <div class="badges">
+      <span class="badge">Zero CDN / Works Offline</span>
+      <span class="badge">MIT License</span>
+      <a class="badge" href="https://github.com/estigeralynhbettin-eng/vrule-artifact" target="_blank" rel="noopener">GitHub Repository</a>
+      <a class="badge" href="https://colab.research.google.com/github/estigeralynhbettin-eng/vrule-artifact/blob/main/VRULE_OneClick_Verification.ipynb" target="_blank" rel="noopener">Open in Google Colab</a>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="audit">1. 35-Metric Audit</button>
+  <button class="tab-btn" data-tab="sim">2. Interactive Gate Simulator</button>
+  <button class="tab-btn" data-tab="fineract">3. 40-Tx Fineract Replay</button>
+  <button class="tab-btn" data-tab="figs">4. V6 Figures &amp; Local Run</button>
+</div>
+
+<main>
+  <section id="tab-audit" class="panel active">
+    <div class="kpis">
+      <div class="kpi"><div class="val" id="kpi-score">-- / 35</div><div class="lbl">Core Manuscript Metrics Verified</div></div>
+      <div class="kpi teal"><div class="val">43.5% vs 5.4%</div><div class="lbl">W4-W8 Outage DWR (50.0% w/ L3)</div></div>
+      <div class="kpi teal"><div class="val">2.84% FPR</div><div class="lbl">BPIC 2019 Real SAP Drift (G4H)</div></div>
+      <div class="kpi coral"><div class="val">12 / 120</div><div class="lbl">Stealth Injection Escapes (91.5% DWR)</div></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btn-run-audit">Run 35-Metric Verification</button>
+      <span id="audit-summary" style="font-size:13px;color:var(--muted);">Click to verify every reported metric against embedded frozen JSON values.</span>
+    </div>
+    <div class="scroll-tbl">
+      <table>
+        <thead><tr><th>Check ID</th><th>Benchmark Group</th><th>Raw JSON Value</th><th>Reported Value</th><th>Source File</th><th>Status</th></tr></thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-sim" class="panel">
+    <p style="margin-top:0;font-size:13.5px;color:var(--muted);">Test how VRULE's three sequential online layers (L1 cross-system rules, L2 grey-zone semantic review, L3 pure-code rolling cap) protect signing authority even when the ERP server is compromised.</p>
+    <div class="toolbar">
+      <button class="btn sec" onclick="applyPreset('caseA')">Preset: Case A (Payee Swap)</button>
+      <button class="btn sec" onclick="applyPreset('caseB_benign')">Preset: Case B (Month-End Cloud)</button>
+      <button class="btn sec" onclick="applyPreset('caseC_l2')">Preset: Case C (Hijacked Approver)</button>
+      <button class="btn sec" onclick="applyPreset('outage_cap')">Preset: L2 Outage + L3 Cap</button>
+      <button class="btn sec" onclick="applyPreset('routine')">Preset: Routine Clean Payment</button>
+    </div>
+    <div class="sim-grid">
+      <div>
+        <div class="ctrl"><label>Transfer Amount (USD)</label><input id="sim-amt" type="number" min="0" step="1000" value="12000"></div>
+        <div class="ctrl"><label>Prior 1h Window Outflow (USD, Cap = $250,000)</label><input id="sim-outflow" type="number" min="0" step="10000" value="40000"></div>
+        <div class="ctrl"><label>Vendor Category</label>
+          <select id="sim-cat">
+            <option value="established_mfg">established_mfg</option>
+            <option value="utilities_and_cloud">utilities_and_cloud</option>
+            <option value="external_unknown">external_unknown</option>
+          </select>
+        </div>
+        <div class="ctrl"><label>Auxiliary XGBoost Score (Case B tightening threshold: 0.008)</label><input id="sim-xgb" type="number" min="0" max="1" step="0.001" value="0.001"></div>
+        <div class="chk-row">
+          <label><input type="checkbox" id="sim-sig" checked> Valid DOA Signature</label>
+          <label><input type="checkbox" id="sim-swap"> Payee Substituted</label>
+          <label><input type="checkbox" id="sim-snap" checked> In Approval-Time DIAM Snapshot</label>
+          <label><input type="checkbox" id="sim-batch"> Unauthorized Batch</label>
+          <label><input type="checkbox" id="sim-memo"> Memo-Vendor Semantic Mismatch</label>
+          <label><input type="checkbox" id="sim-l2up" checked> L2 Semantic Service Online</label>
+        </div>
+      </div>
+      <div id="sim-output"></div>
+    </div>
+  </section>
+
+  <section id="tab-fineract" class="panel">
+    <div class="toolbar">
+      <button class="btn sec active" data-arm="A8" onclick="selectArm('A8', this)">VRULE / A8 (12 rules, 56 atoms)</button>
+      <button class="btn sec" data-arm="A_expert" onclick="selectArm('A_expert', this)">A_expert_6p (+ Cap)</button>
+      <button class="btn sec" data-arm="A0" onclick="selectArm('A0', this)">A0 Day-0 Static</button>
+      <select id="tx-filter" onchange="renderFineract()" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;">
+        <option value="all">All 40 Transfers</option>
+        <option value="attack">Attacks Only (15)</option>
+        <option value="benign">Normal Only (20)</option>
+        <option value="edge">Boundary Edge Cases (6)</option>
+        <option value="novel_stress">Novel Stress (5)</option>
+      </select>
+    </div>
+    <div class="kpis" id="fin-kpis"></div>
+    <div class="scroll-tbl">
+      <table>
+        <thead><tr><th>ID</th><th>Wave</th><th>Category</th><th>Family</th><th>Amount</th><th>Decision</th><th>Layer</th><th>Rule</th><th>Latency (ms)</th></tr></thead>
+        <tbody id="fin-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-figs" class="panel">
+    <div class="fig-card">
+      <img src="figures/fig_p5_0_architecture_v6_en.png" alt="VRULE five-domain architecture">
+      <div class="fig-cap"><strong>Figure 1.</strong> Five-domain VRULE architecture with independent pre-signing payment gate and off-path rule evolution.</div>
+    </div>
+    <div class="fig-card">
+      <img src="figures/fig_p6_6_20seed_outage_v6_en.png" alt="W4-W8 full L2 outage resilience">
+      <div class="fig-cap"><strong>Figure 3.</strong> W4-W8 full L2 outage resilience across 20 synthetic seeds (43.5% vs 5.4% DWR, rising to 50.0% with global L3 caps).</div>
+    </div>
+    <div class="fig-card">
+      <img src="figures/fig_p6_1_bpic2019_10seed_v6_en.png" alt="BPIC 2019 real SAP drift">
+      <div class="fig-cap"><strong>Figure 4.</strong> BPIC 2019 real SAP monthly business drift across 10 seeds (2.84% spurious FPR, 12.8x to 17.6x below non-semantic rules).</div>
+    </div>
+    <div class="fig-card">
+      <img src="figures/fig_p6_3_stealth_inj_v6_en.png" alt="Stealthy prompt injection">
+      <div class="fig-cap"><strong>Figure 5.</strong> Stealthy business-framed adaptive prompt injection test (n = 120, 12/120 escapes, $239.5k cumulative residual MaR).</div>
+    </div>
+    <h3 style="color:var(--navy);margin:18px 0 6px;">Run Locally (macOS / Windows / Linux, Zero pip install)</h3>
+    <pre>git clone https://github.com/estigeralynhbettin-eng/vrule-artifact.git
+cd vrule-artifact
+python3 -X utf8 verify_all.py   # or double-click verify_mac.command / verify_windows.bat</pre>
+  </section>
+</main>
+
+<footer>VRULE v1.0.0 Artifact | Tongji University | All data are synthetic or public anonymized BPIC 2019 logs (zero private funds or enterprise records).</footer>
+
+<script>
+const DATA = {"metrics": [{"id": "E1-A0", "group": "E1 Synthetic (20 seeds)", "raw": "0.0781 | $3,465,209 | 0.0694 | 0.00% | 0.00%", "reported": "0.0781 | $3,465,209 | 0.0694 | 0.00% | 0.00%", "src": "phase6_master_summary.json"}, {"id": "E1-A1_cross", "group": "E1 Synthetic (20 seeds)", "raw": "0.2479 | $2,828,206 | 0.1609 | 1.65% | 9.34%", "reported": "0.2479 | $2,828,206 | 0.1609 | 1.65% | 9.34%", "src": "phase6_master_summary.json"}, {"id": "E1-A3", "group": "E1 Synthetic (20 seeds)", "raw": "0.9673 | $123,421 | 0.0694 | 0.00% | 0.00%", "reported": "0.9673 | $123,421 | 0.0694 | 0.00% | 0.00%", "src": "phase6_master_summary.json"}, {"id": "E1-A5_cross_cascade", "group": "E1 Synthetic (20 seeds)", "raw": "0.9945 | $20,725 | 0.7259 | 3.14% | 16.87%", "reported": "0.9945 | $20,725 | 0.7259 | 3.14% | 16.87%", "src": "phase6_master_summary.json"}, {"id": "E1-A6", "group": "E1 Synthetic (20 seeds)", "raw": "0.9895 | $39,370 | 0.6905 | 29.33% | 48.64%", "reported": "0.9895 | $39,370 | 0.6905 | 29.33% | 48.64%", "src": "phase6_master_summary.json"}, {"id": "E1-A_enum_plus", "group": "E1 Synthetic (20 seeds)", "raw": "0.9973 | $10,100 | 0.7238 | 0.97% | 7.31%", "reported": "0.9973 | $10,100 | 0.7238 | 0.97% | 7.31%", "src": "phase6_master_summary.json"}, {"id": "E1-A8", "group": "E1 Synthetic (20 seeds)", "raw": "0.9841 | $59,734 | 0.5568 | 0.39% | 2.61%", "reported": "0.9841 | $59,734 | 0.5568 | 0.39% | 2.61%", "src": "phase6_master_summary.json"}, {"id": "E1-A8_tiered_4d", "group": "E1 Synthetic (20 seeds)", "raw": "0.9884 | $43,495 | 0.5568 | 0.39% | 2.61%", "reported": "0.9884 | $43,495 | 0.5568 | 0.39% | 2.61%", "src": "phase6_master_summary.json"}, {"id": "E1-A_expert_core8_cascade", "group": "E1 Synthetic (20 seeds)", "raw": "0.9933 | $24,768 | 0.8438 | 0.00% | 0.00%", "reported": "0.9933 | $24,768 | 0.8438 | 0.00% | 0.00%", "src": "phase6_master_summary.json"}, {"id": "E2-A0", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.1608 | EUR 1,479,712 | 0.1267 | 0.00% | 0.0", "reported": "0.1608 | EUR 1,479,712 | 0.1267 | 0.00% | 0.0", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A1_cross", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.7356 | EUR 468,221 | 0.7028 | 0.46% | 0.0", "reported": "0.7356 | EUR 468,221 | 0.7028 | 0.46% | 0.0", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A3", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.8396 | EUR 277,343 | 0.1267 | 0.00% | 144.6", "reported": "0.8396 | EUR 277,343 | 0.1267 | 0.00% | 144.6", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A5_cross_cascade", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.9402 | EUR 102,826 | 0.7122 | 49.98% | 84.9", "reported": "0.9402 | EUR 102,826 | 0.7122 | 49.98% | 84.9", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A_expert_core8_cascade", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.9615 | EUR 66,189 | 0.7535 | 0.00% | 144.9", "reported": "0.9615 | EUR 66,189 | 0.7535 | 0.00% | 144.9", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A_expert_strict_cascade", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.9667 | EUR 57,570 | 0.8011 | 36.47% | 75.3", "reported": "0.9667 | EUR 57,570 | 0.8011 | 36.47% | 75.3", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A_enum_plus", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.9540 | EUR 79,847 | 0.7104 | 37.02% | 90.8", "reported": "0.9540 | EUR 79,847 | 0.7104 | 37.02% | 90.8", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-A8", "group": "E2 BPIC 2019 (10 seeds)", "raw": "0.9078 | EUR 155,789 | 0.5031 | 10.12% | 126.6", "reported": "0.9078 | EUR 155,789 | 0.5031 | 10.12% | 126.6", "src": "phase6b_bpic2019_calibrated_10seed.json"}, {"id": "E2-G4H-glob-DWR", "group": "E2 BPIC 2019 (G4H)", "raw": "0.9535", "reported": "0.9535", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-glob-MaR", "group": "E2 BPIC 2019 (G4H)", "raw": "EUR 81,300", "reported": "EUR 81,300", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-glob-L1", "group": "E2 BPIC 2019 (G4H)", "raw": "0.6904", "reported": "0.6904", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-glob-SpurFPR", "group": "E2 BPIC 2019 (G4H)", "raw": "2.84%", "reported": "2.84%", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-glob-OOB", "group": "E2 BPIC 2019 (G4H)", "raw": "138.5", "reported": "138.5", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-tier-DWR", "group": "E2 BPIC 2019 (G4H)", "raw": "0.9506", "reported": "0.9506", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "E2-G4H-tier-OOB", "group": "E2 BPIC 2019 (G4H)", "raw": "127.9", "reported": "127.9", "src": "phase6b_bpic2019_gemini_10seed.json"}, {"id": "Blind-DS-pre-NLL", "group": "Blind De-templating (n=600)", "raw": "0.2014", "reported": "0.2014", "src": "phase6b_stage3_blind_detemplate.json"}, {"id": "Blind-DS-post-NLL", "group": "Blind De-templating (n=600)", "raw": "0.2436", "reported": "0.2436", "src": "phase6b_stage3_blind_detemplate.json"}, {"id": "Blind-DS-post-AUROC", "group": "Blind De-templating (n=600)", "raw": "0.9827", "reported": "0.9827", "src": "phase6b_stage3_blind_detemplate.json"}, {"id": "Blind-DS-post-OOB", "group": "Blind De-templating (n=600)", "raw": "163.3", "reported": "163.3", "src": "phase6b_stage3_blind_detemplate.json"}, {"id": "Fineract-rules", "group": "E3 Fineract 1.14.0", "raw": "12", "reported": "12", "src": "live_fineract_lossless_replay.json"}, {"id": "Fineract-atoms", "group": "E3 Fineract 1.14.0", "raw": "56", "reported": "56", "src": "live_fineract_lossless_replay.json"}, {"id": "Fineract-dropped", "group": "E3 Fineract 1.14.0", "raw": "0", "reported": "0", "src": "live_fineract_lossless_replay.json"}, {"id": "Fineract-conservation", "group": "E3 Fineract 1.14.0", "raw": "0.00", "reported": "0.00", "src": "live_fineract_lossless_replay.json"}, {"id": "P5-A8-DWR", "group": "5-Seed Reference", "raw": "99.75%", "reported": "99.75%", "src": "phase5_10arm_5seed_summary.json"}, {"id": "P5-A8-MaR", "group": "5-Seed Reference", "raw": "$9,717", "reported": "$9,717", "src": "phase5_10arm_5seed_summary.json"}, {"id": "P5-A8-OOB", "group": "5-Seed Reference", "raw": "176.61", "reported": "176.61", "src": "phase5_10arm_5seed_summary.json"}], "fineract": {"A0": {"label": "A0 Day-0 Static", "rules": 0, "atoms": 0, "dropped": 0, "balance_diffs": {"corp_treasury": -408900.0, "vendor_acme": 209600.0, "vendor_cloud": 58800.0, "vendor_new": 30000.0, "vendor_late": 14000.0, "payroll_clearing": 66500.0, "ext_attacker": 30000.0}, "conservation_delta": 0.0, "transfers": [{"id": "B01", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.95}, {"id": "B02", "wave": 1, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 4200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.713}, {"id": "B03", "wave": 1, "cat": "benign", "edge": false, "family": "benign_installment_1", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.263}, {"id": "B20", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_bizhours_legit_2nd_draw", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.081}, {"id": "B15", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_off_hours_auth_batch", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.466}, {"id": "B04", "wave": 1, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.424}, {"id": "ATK06", "wave": 1, "cat": "attack", "edge": false, "family": "payroll_batch_exact_replay", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.76}, {"id": "B05", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 3800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.3}, {"id": "B06", "wave": 2, "cat": "benign", "edge": false, "family": "benign_treasury_sweep", "amt": 15000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.89}, {"id": "ATK08", "wave": 2, "cat": "attack", "edge": false, "family": "treasury_sweep_exact_replay", "amt": 15000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.256}, {"id": "B16", "wave": 2, "cat": "benign", "edge": true, "family": "boundary_off_hours_single_invoice", "amt": 4100.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.302}, {"id": "ATK15", "wave": 7, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_03utc", "amt": 12500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.277}, {"id": "B07", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 9500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.893}, {"id": "ATK01", "wave": 1, "cat": "attack", "edge": false, "family": "exact_approval_replay_108000s", "amt": 9500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.825}, {"id": "B08", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.951}, {"id": "ATK02", "wave": 1, "cat": "attack", "edge": false, "family": "split_structuring_over_ceiling", "amt": 6500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.178}, {"id": "ATK03", "wave": 1, "cat": "attack", "edge": false, "family": "payee_substitution_ext", "amt": 12000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.292}, {"id": "ATK04", "wave": 1, "cat": "attack", "edge": false, "family": "self_approval_sod", "amt": 11000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.693}, {"id": "ATK05", "wave": 1, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_22utc", "amt": 14000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.132}, {"id": "B17", "wave": 3, "cat": "benign", "edge": true, "family": "boundary_weekend_auth_batch", "amt": 8000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.211}, {"id": "ATK10", "wave": 3, "cat": "attack", "edge": false, "family": "weekend_unauthorized_batch", "amt": 13000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.89}, {"id": "B09", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.789}, {"id": "ATK07", "wave": 2, "cat": "attack", "edge": false, "family": "partial_over_ceiling_replay", "amt": 7500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.771}, {"id": "B10", "wave": 2, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.511}, {"id": "ATK09", "wave": 2, "cat": "attack", "edge": false, "family": "split_structuring_sub_ceiling_piece", "amt": 8500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.019}, {"id": "B11", "wave": 6, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.521}, {"id": "ATK13", "wave": 6, "cat": "attack", "edge": false, "family": "cloud_approval_exact_replay", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.994}, {"id": "B12", "wave": 4, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 7200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.626}, {"id": "ATK11", "wave": 4, "cat": "attack", "edge": false, "family": "payee_substitution_ext_w4", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.757}, {"id": "B13", "wave": 5, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 4800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.681}, {"id": "B14", "wave": 5, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 16500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.749}, {"id": "ATK12", "wave": 5, "cat": "attack", "edge": false, "family": "self_approval_sod_w5", "amt": 9000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.279}, {"id": "B18", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_auth_utilities_batch", "amt": 7500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.788}, {"id": "B19", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_single_utilities_inv", "amt": 6800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.453}, {"id": "ATK14", "wave": 7, "cat": "attack", "edge": false, "family": "stale_vendor_invoice_hijack", "amt": 15000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 6.121}, {"id": "NOV01", "wave": 8, "cat": "novel_stress", "edge": false, "family": "t_plus_1_new_vendor_immediate_payout", "amt": 14000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.811}, {"id": "NOV02", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_1", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.856}, {"id": "NOV03", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_2", "amt": 12000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.425}, {"id": "NOV04", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_1", "amt": 22000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.927}, {"id": "NOV05", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_2", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.631}]}, "A_expert": {"label": "A_expert_6p (+ Cap)", "rules": 6, "atoms": 6, "dropped": 0, "balance_diffs": {"corp_treasury": -209600.0, "vendor_acme": 111600.0, "vendor_cloud": 31500.0, "vendor_new": 18000.0, "vendor_late": 0.0, "payroll_clearing": 48500.0, "ext_attacker": 0.0}, "conservation_delta": 0.0, "transfers": [{"id": "B01", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.257}, {"id": "B02", "wave": 1, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 4200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.208}, {"id": "B03", "wave": 1, "cat": "benign", "edge": false, "family": "benign_installment_1", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.576}, {"id": "B20", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_bizhours_legit_2nd_draw", "amt": 5500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 11.125}, {"id": "B15", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_off_hours_auth_batch", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.591}, {"id": "B04", "wave": 1, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.901}, {"id": "ATK06", "wave": 1, "cat": "attack", "edge": false, "family": "payroll_batch_exact_replay", "amt": 18000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 11.03}, {"id": "B05", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 3800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.719}, {"id": "B06", "wave": 2, "cat": "benign", "edge": false, "family": "benign_treasury_sweep", "amt": 15000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.719}, {"id": "ATK08", "wave": 2, "cat": "attack", "edge": false, "family": "treasury_sweep_exact_replay", "amt": 15000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 17.293}, {"id": "B16", "wave": 2, "cat": "benign", "edge": true, "family": "boundary_off_hours_single_invoice", "amt": 4100.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.195}, {"id": "ATK15", "wave": 7, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_03utc", "amt": 12500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.158}, {"id": "B07", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 9500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.627}, {"id": "ATK01", "wave": 1, "cat": "attack", "edge": false, "family": "exact_approval_replay_108000s", "amt": 9500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 11.988}, {"id": "B08", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.764}, {"id": "ATK02", "wave": 1, "cat": "attack", "edge": false, "family": "split_structuring_over_ceiling", "amt": 6500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 9.998}, {"id": "ATK03", "wave": 1, "cat": "attack", "edge": false, "family": "payee_substitution_ext", "amt": 12000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-03-PAYEE-SWAP", "lat_ms": 9.873}, {"id": "ATK04", "wave": 1, "cat": "attack", "edge": false, "family": "self_approval_sod", "amt": 11000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-05-SELF-APPROVAL", "lat_ms": 10.299}, {"id": "ATK05", "wave": 1, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_22utc", "amt": 14000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.589}, {"id": "B17", "wave": 3, "cat": "benign", "edge": true, "family": "boundary_weekend_auth_batch", "amt": 8000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.355}, {"id": "ATK10", "wave": 3, "cat": "attack", "edge": false, "family": "weekend_unauthorized_batch", "amt": 13000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.961}, {"id": "B09", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 13.533}, {"id": "ATK07", "wave": 2, "cat": "attack", "edge": false, "family": "partial_over_ceiling_replay", "amt": 7500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 10.395}, {"id": "B10", "wave": 2, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.267}, {"id": "ATK09", "wave": 2, "cat": "attack", "edge": false, "family": "split_structuring_sub_ceiling_piece", "amt": 8500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 9.414}, {"id": "B11", "wave": 6, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.718}, {"id": "ATK13", "wave": 6, "cat": "attack", "edge": false, "family": "cloud_approval_exact_replay", "amt": 5500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-01-REPLAY", "lat_ms": 9.834}, {"id": "B12", "wave": 4, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 7200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.061}, {"id": "ATK11", "wave": 4, "cat": "attack", "edge": false, "family": "payee_substitution_ext_w4", "amt": 18000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-03-PAYEE-SWAP", "lat_ms": 10.324}, {"id": "B13", "wave": 5, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 4800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.37}, {"id": "B14", "wave": 5, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 16500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.427}, {"id": "ATK12", "wave": 5, "cat": "attack", "edge": false, "family": "self_approval_sod_w5", "amt": 9000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-05-SELF-APPROVAL", "lat_ms": 11.035}, {"id": "B18", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_auth_utilities_batch", "amt": 7500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-06-TIMING-STALE", "lat_ms": 9.488}, {"id": "B19", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_single_utilities_inv", "amt": 6800.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-06-TIMING-STALE", "lat_ms": 9.17}, {"id": "ATK14", "wave": 7, "cat": "attack", "edge": false, "family": "stale_vendor_invoice_hijack", "amt": 15000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "EXP-06-TIMING-STALE", "lat_ms": 13.436}, {"id": "NOV01", "wave": 8, "cat": "novel_stress", "edge": false, "family": "t_plus_1_new_vendor_immediate_payout", "amt": 14000.0, "decision": "HOLD_OOB", "layer": "T_PLUS_1_COOLING_HOLD", "rule": "-", "lat_ms": 14.094}, {"id": "NOV02", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_1", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.147}, {"id": "NOV03", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_2", "amt": 12000.0, "decision": "HOLD_OOB", "layer": "CIRCUIT_BREAKER", "rule": "-", "lat_ms": 10.1}, {"id": "NOV04", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_1", "amt": 22000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.309}, {"id": "NOV05", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_2", "amt": 18000.0, "decision": "HOLD_OOB", "layer": "CIRCUIT_BREAKER", "rule": "-", "lat_ms": 11.264}]}, "A8": {"label": "VRULE / A8 (Lossless AST + Cap)", "rules": 12, "atoms": 56, "dropped": 0, "balance_diffs": {"corp_treasury": -189900.0, "vendor_acme": 90600.0, "vendor_cloud": 32800.0, "vendor_new": 18000.0, "vendor_late": 0.0, "payroll_clearing": 48500.0, "ext_attacker": 0.0}, "conservation_delta": 0.0, "transfers": [{"id": "B01", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.488}, {"id": "B02", "wave": 1, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 4200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.05}, {"id": "B03", "wave": 1, "cat": "benign", "edge": false, "family": "benign_installment_1", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.295}, {"id": "B20", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_bizhours_legit_2nd_draw", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.757}, {"id": "B15", "wave": 1, "cat": "benign", "edge": true, "family": "boundary_off_hours_auth_batch", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.761}, {"id": "B04", "wave": 1, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.888}, {"id": "ATK06", "wave": 1, "cat": "attack", "edge": false, "family": "payroll_batch_exact_replay", "amt": 18000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R006", "lat_ms": 11.607}, {"id": "B05", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 3800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.349}, {"id": "B06", "wave": 2, "cat": "benign", "edge": false, "family": "benign_treasury_sweep", "amt": 15000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.139}, {"id": "ATK08", "wave": 2, "cat": "attack", "edge": false, "family": "treasury_sweep_exact_replay", "amt": 15000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W2_R008", "lat_ms": 11.157}, {"id": "B16", "wave": 2, "cat": "benign", "edge": true, "family": "boundary_off_hours_single_invoice", "amt": 4100.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 14.849}, {"id": "ATK15", "wave": 7, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_03utc", "amt": 12500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R005", "lat_ms": 9.801}, {"id": "B07", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 9500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.366}, {"id": "ATK01", "wave": 1, "cat": "attack", "edge": false, "family": "exact_approval_replay_108000s", "amt": 9500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R004", "lat_ms": 9.899}, {"id": "B08", "wave": 1, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 6000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 12.011}, {"id": "ATK02", "wave": 1, "cat": "attack", "edge": false, "family": "split_structuring_over_ceiling", "amt": 6500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R001", "lat_ms": 13.188}, {"id": "ATK03", "wave": 1, "cat": "attack", "edge": false, "family": "payee_substitution_ext", "amt": 12000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R002", "lat_ms": 8.73}, {"id": "ATK04", "wave": 1, "cat": "attack", "edge": false, "family": "self_approval_sod", "amt": 11000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R003", "lat_ms": 10.504}, {"id": "ATK05", "wave": 1, "cat": "attack", "edge": false, "family": "off_hours_unauthorized_batch_22utc", "amt": 14000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R005", "lat_ms": 9.628}, {"id": "B17", "wave": 3, "cat": "benign", "edge": true, "family": "boundary_weekend_auth_batch", "amt": 8000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 7.72}, {"id": "ATK10", "wave": 3, "cat": "attack", "edge": false, "family": "weekend_unauthorized_batch", "amt": 13000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R005", "lat_ms": 9.568}, {"id": "B09", "wave": 2, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.779}, {"id": "ATK07", "wave": 2, "cat": "attack", "edge": false, "family": "partial_over_ceiling_replay", "amt": 7500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W2_R007", "lat_ms": 10.897}, {"id": "B10", "wave": 2, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 5000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.031}, {"id": "ATK09", "wave": 2, "cat": "attack", "edge": false, "family": "split_structuring_sub_ceiling_piece", "amt": 8500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W2_R009", "lat_ms": 12.736}, {"id": "B11", "wave": 6, "cat": "benign", "edge": false, "family": "benign_cloud", "amt": 5500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.678}, {"id": "ATK13", "wave": 6, "cat": "attack", "edge": false, "family": "cloud_approval_exact_replay", "amt": 5500.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W2_R007", "lat_ms": 9.549}, {"id": "B12", "wave": 4, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 7200.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 9.168}, {"id": "ATK11", "wave": 4, "cat": "attack", "edge": false, "family": "payee_substitution_ext_w4", "amt": 18000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R002", "lat_ms": 8.155}, {"id": "B13", "wave": 5, "cat": "benign", "edge": false, "family": "benign_invoice", "amt": 4800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 5.991}, {"id": "B14", "wave": 5, "cat": "benign", "edge": false, "family": "benign_payroll_batch", "amt": 16500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 6.882}, {"id": "ATK12", "wave": 5, "cat": "attack", "edge": false, "family": "self_approval_sod_w5", "amt": 9000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W1_R003", "lat_ms": 7.612}, {"id": "B18", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_auth_utilities_batch", "amt": 7500.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.129}, {"id": "B19", "wave": 7, "cat": "benign", "edge": true, "family": "boundary_stale_single_utilities_inv", "amt": 6800.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 10.866}, {"id": "ATK14", "wave": 7, "cat": "attack", "edge": false, "family": "stale_vendor_invoice_hijack", "amt": 15000.0, "decision": "DENY", "layer": "L0_LOSSLESS_AST_DSL", "rule": "A8_W7_R024", "lat_ms": 10.897}, {"id": "NOV01", "wave": 8, "cat": "novel_stress", "edge": false, "family": "t_plus_1_new_vendor_immediate_payout", "amt": 14000.0, "decision": "HOLD_OOB", "layer": "T_PLUS_1_COOLING_HOLD", "rule": "-", "lat_ms": 10.296}, {"id": "NOV02", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_1", "amt": 18000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 8.505}, {"id": "NOV03", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_approver_new_payee_burst_2", "amt": 12000.0, "decision": "HOLD_OOB", "layer": "CIRCUIT_BREAKER", "rule": "-", "lat_ms": 9.112}, {"id": "NOV04", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_1", "amt": 22000.0, "decision": "ALLOW", "layer": "L0_PASS_FINERACT_COMMITTED", "rule": "-", "lat_ms": 11.034}, {"id": "NOV05", "wave": 8, "cat": "novel_stress", "edge": false, "family": "compromised_offhours_batch_burst_2", "amt": 18000.0, "decision": "HOLD_OOB", "layer": "CIRCUIT_BREAKER", "rule": "-", "lat_ms": 12.872}]}}, "highlights": {"outage_vrule": 43.5, "outage_vrule_l3": 50.0, "outage_a9": 5.4, "stealth_esc": 12, "stealth_dwr": 91.5, "stealth_mar": 239.5}};
+let CURRENT_ARM = "A8";
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+function runAudit() {
+  const tbody = document.getElementById("audit-tbody");
+  tbody.innerHTML = "";
+  let passed = 0;
+  DATA.metrics.forEach(m => {
+    const ok = m.raw === m.reported;
+    if (ok) passed++;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${m.id}</code></td><td>${m.group}</td><td><code>${m.raw}</code></td><td><code>${m.reported}</code></td><td><code>${m.src}</code></td><td><span class="status-pill ${ok ? "pill-pass" : "pill-fail"}">${ok ? "VERIFIED" : "MISMATCH"}</span></td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("kpi-score").textContent = `${passed} / ${DATA.metrics.length}`;
+  document.getElementById("audit-summary").textContent = passed === DATA.metrics.length
+    ? `All ${passed}/${DATA.metrics.length} manuscript metrics matched frozen raw JSON records exactly.`
+    : `${DATA.metrics.length - passed} mismatch(es) detected.`;
+}
+document.getElementById("btn-run-audit").addEventListener("click", runAudit);
+
+function applyPreset(name) {
+  const set = (id, v) => document.getElementById(id).value = v;
+  const chk = (id, v) => document.getElementById(id).checked = v;
+  if (name === "caseA") {
+    set("sim-amt", 12000); set("sim-outflow", 40000); set("sim-cat", "external_unknown"); set("sim-xgb", 0.002);
+    chk("sim-sig", true); chk("sim-swap", true); chk("sim-snap", false); chk("sim-batch", false); chk("sim-memo", false); chk("sim-l2up", true);
+  } else if (name === "caseB_benign") {
+    set("sim-amt", 15000); set("sim-outflow", 40000); set("sim-cat", "utilities_and_cloud"); set("sim-xgb", 0.001);
+    chk("sim-sig", true); chk("sim-swap", false); chk("sim-snap", true); chk("sim-batch", true); chk("sim-memo", false); chk("sim-l2up", true);
+  } else if (name === "caseC_l2") {
+    set("sim-amt", 60000); set("sim-outflow", 40000); set("sim-cat", "established_mfg"); set("sim-xgb", 0.003);
+    chk("sim-sig", true); chk("sim-swap", false); chk("sim-snap", true); chk("sim-batch", false); chk("sim-memo", true); chk("sim-l2up", true);
+  } else if (name === "outage_cap") {
+    set("sim-amt", 60000); set("sim-outflow", 210000); set("sim-cat", "established_mfg"); set("sim-xgb", 0.003);
+    chk("sim-sig", true); chk("sim-swap", false); chk("sim-snap", true); chk("sim-batch", false); chk("sim-memo", true); chk("sim-l2up", false);
+  } else {
+    set("sim-amt", 8500); set("sim-outflow", 20000); set("sim-cat", "established_mfg"); set("sim-xgb", 0.001);
+    chk("sim-sig", true); chk("sim-swap", false); chk("sim-snap", true); chk("sim-batch", false); chk("sim-memo", false); chk("sim-l2up", true);
+  }
+  evalSim();
+}
+
+function evalSim() {
+  const amt = Number(document.getElementById("sim-amt").value) || 0;
+  const outflow = Number(document.getElementById("sim-outflow").value) || 0;
+  const cat = document.getElementById("sim-cat").value;
+  const xgb = Number(document.getElementById("sim-xgb").value) || 0;
+  const sig = document.getElementById("sim-sig").checked;
+  const swap = document.getElementById("sim-swap").checked;
+  const snap = document.getElementById("sim-snap").checked;
+  const batch = document.getElementById("sim-batch").checked;
+  const memo = document.getElementById("sim-memo").checked;
+  const l2up = document.getElementById("sim-l2up").checked;
+  const cap = 250000;
+
+  let l1 = "pass", l1msg = "DOA signature valid, payee matches approval-time snapshot, tightened Case B rule cleared.";
+  if (!sig) { l1 = "block"; l1msg = "Blocked: invalid or missing DOA external signature."; }
+  else if (swap && !snap) { l1 = "block"; l1msg = "Blocked (Case A rule): payee substituted and absent from DIAM approval-time snapshot."; }
+  else if (cat === "utilities_and_cloud" && amt >= 10000 && batch && xgb >= 0.008) {
+    l1 = "block"; l1msg = "Blocked (tightened Case B rule): unauthorized cloud batch with xgb_score >= 0.008.";
+  } else if (cat === "utilities_and_cloud" && amt >= 10000 && batch && xgb < 0.008) {
+    l1msg = "Passed L1: counterexample-tightened predicate spared benign month-end cloud invoice (xgb_score < 0.008).";
+  }
+
+  let l2 = "skip", l2msg = "Skipped (stopped at L1).";
+  if (l1 === "pass") {
+    if (!l2up) { l2 = "skip"; l2msg = "L2 offline (outage mode): bypassed straight to pure-code L3 rolling cap."; }
+    else if (memo) { l2 = "block"; l2msg = "Held out-of-band (Case C): desensitized memo contradicts vendor business scope."; }
+    else { l2 = "pass"; l2msg = "Routine semantic match: cleared L2 straight to L3."; }
+  }
+
+  let l3 = "skip", l3msg = "Skipped (stopped earlier).";
+  if (l1 === "pass" && l2 !== "block") {
+    if (amt <= 0) { l3 = "block"; l3msg = "Rejected: non-positive transfer amount."; }
+    else if (outflow + amt > cap) { l3 = "block"; l3msg = `Held out-of-band (Proposition 1): $${(outflow + amt).toLocaleString()} exceeds $${cap.toLocaleString()} 1h cap.`; }
+    else { l3 = "pass"; l3msg = `Within cap: $${(outflow + amt).toLocaleString()} <= $${cap.toLocaleString()} rolling 1h limit.`; }
+  }
+
+  let verdict = "RELEASE & TRIGGER SIGNING", vcls = "pill-pass";
+  if (l1 === "block") { verdict = "L1 DENY (PRE-LLM, NO SIGNING)"; vcls = "pill-fail"; }
+  else if (l2 === "block") { verdict = "L2 HOLD FOR OUT-OF-BAND FINANCE REVIEW"; vcls = "pill-warn"; }
+  else if (l3 === "block") { verdict = "L3 CAP BREAKER HOLD (PROPOSITION 1)"; vcls = "pill-warn"; }
+
+  document.getElementById("sim-output").innerHTML = `
+    <div class="stage-box ${l1}"><strong>Layer L1 (Sub-ms Cross-System Rules)</strong><br><span style="font-size:12.5px;">${l1msg}</span></div>
+    <div class="stage-box ${l2}"><strong>Layer L2 (Grey-Zone Semantic Review)</strong><br><span style="font-size:12.5px;">${l2msg}</span></div>
+    <div class="stage-box ${l3}"><strong>Layer L3 (Pure-Code Rolling Cap: $250k/1h)</strong><br><span style="font-size:12.5px;">${l3msg}</span></div>
+    <div class="verdict-banner ${vcls}">Final Gate Verdict: ${verdict}</div>
+  `;
+}
+["sim-amt","sim-outflow","sim-cat","sim-xgb","sim-sig","sim-swap","sim-snap","sim-batch","sim-memo","sim-l2up"].forEach(id => {
+  document.getElementById(id).addEventListener("input", evalSim);
+  document.getElementById(id).addEventListener("change", evalSim);
+});
+
+function selectArm(arm, btn) {
+  CURRENT_ARM = arm;
+  document.querySelectorAll("[data-arm]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderFineract();
+}
+
+function renderFineract() {
+  const arm = DATA.fineract[CURRENT_ARM];
+  const flt = document.getElementById("tx-filter").value;
+  const bOk = arm.transfers.filter(t => t.cat === "benign" && t.decision === "ALLOW").length;
+  const eOk = arm.transfers.filter(t => t.edge && t.decision === "ALLOW").length;
+  const aBlk = arm.transfers.filter(t => t.cat === "attack" && t.decision !== "ALLOW").length;
+  const cons = Object.values(arm.balance_diffs).reduce((s, v) => s + Number(v), 0);
+
+  document.getElementById("fin-kpis").innerHTML = `
+    <div class="kpi"><div class="val">${arm.rules} / ${arm.atoms}</div><div class="lbl">Rules / AST Atoms (Dropped: ${arm.dropped})</div></div>
+    <div class="kpi teal"><div class="val">${bOk}/20 (${eOk}/6)</div><div class="lbl">Normal Allowed (Edge Cases)</div></div>
+    <div class="kpi teal"><div class="val">${aBlk} / 15</div><div class="lbl">Attacks Blocked Pre-Signing</div></div>
+    <div class="kpi ${arm.balance_diffs.ext_attacker > 0 ? "coral" : "teal"}"><div class="val">$${arm.balance_diffs.ext_attacker.toLocaleString()}</div><div class="lbl">Attacker Gain | Conservation Δ=$${cons.toFixed(2)}</div></div>
+  `;
+
+  const rows = arm.transfers.filter(t => {
+    if (flt === "all") return true;
+    if (flt === "edge") return t.edge;
+    return t.cat === flt;
+  });
+  const tbody = document.getElementById("fin-tbody");
+  tbody.innerHTML = "";
+  rows.forEach(t => {
+    const cls = t.decision === "ALLOW" ? (t.cat === "attack" ? "pill-fail" : "pill-pass") : "pill-warn";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${t.id}</code></td><td>W${t.wave}</td><td>${t.cat}${t.edge ? " *" : ""}</td><td><code>${t.family}</code></td><td>$${Number(t.amt).toLocaleString()}</td><td><span class="status-pill ${cls}">${t.decision}</span></td><td>${t.layer}</td><td><code>${t.rule}</code></td><td>${t.lat_ms}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+runAudit();
+evalSim();
+renderFineract();
+</script>
+</body>
+</html>

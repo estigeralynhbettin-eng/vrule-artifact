@@ -1,0 +1,62 @@
+{
+  "schema_version": "phase6b_freeze_v1",
+  "frozen_utc": "2026-12-26T18:48:00+00:00",
+  "zero_local_gpu_enforced": true,
+  "authorized_models": [
+    "deepseek-flash",
+    "gemini-4-helium",
+    "glm-5.3"
+  ],
+  "forbidden_models": [
+    "deepseek-v4-pro"
+  ],
+  "task_6b2_bpic2019_causal_protocol": {
+    "dataset": "BPI Challenge 2019 (DOI 10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1)",
+    "calibration_window_strictly": "2018-01-01 to 2018-02-28 (258 + 2861 = 3119 raw Clear Invoice events; 1928 clean benign; 100% disjoint from Mar-Dec 2018 eval)",
+    "eval_window_strictly": "2018-03-01 to 2018-12-31 (10 chronological monthly waves, 450 real SAP tx/month = 4500 tx/seed)",
+    "cal_injection_seed": 9999,
+    "test_seeds_10": [2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110],
+    "cross_family_gemini_seeds_3": [2101, 2102, 2103],
+    "pre_registered_targets": {
+      "clean_benign_oob_holds_per_1k_max": 200.0,
+      "dwr_min": 0.95
+    },
+    "causal_eur_calibration_from_jan_feb_only": {
+      "expected_loss_hold_eur": 500.0,
+      "l1_high_prob_hold_threshold": 0.50,
+      "l1_calibrator": "1-SE Platt/Temperature fitted strictly on Jan-Feb cal (n=600, cal_seed=9999)",
+      "routing_mode": "cost_sensitive_expected_loss_plus_p_hi (ph >= 0.50 or ph * amount_eur >= 500.0; rationale: Jan-Feb 5-fold OOF OOB=109.8/1k, L1-only DWR=0.997 vs unweighted conformal alpha=0.05 OOB=708.3/1k)",
+      "tiered_4d_cb_caps_eur": {
+        "new_payee": 23319.3,
+        "offhours_unauth": 146530.9,
+        "estab_payee": 277128.0,
+        "global_backstop": 554256.0
+      },
+      "global_cb_caps_eur": {
+        "c_cap_eur": 277128.0,
+        "c_cap_new_payee_eur": 23319.3
+      },
+      "derivation_notes": "new_payee=Jan-Feb p99 (n=533), estab_payee=Jan-Feb p99 (n=1395), offhours_unauth=Jan-Feb all p99 fallback (n_offhours=1), global_backstop=2*estab_p99. Zero Mar-Dec peeking."
+    },
+    "exact_statistical_test": "2^10 = 1024 exact two-sided sign-flip permutation test + Holm-Bonferroni + 2000-draw 10-seed cluster bootstrap 95% CI"
+  },
+  "task_6b3_blind_detemplate": {
+    "rewriter_model": "gemini-4-helium",
+    "rewriter_input_keys": ["id", "transfer_purpose", "approval_memo"],
+    "zero_label_or_kind_leak": true,
+    "n_paired_events": 600,
+    "calibration": "Identical 1-SE Platt/Temperature + Mondrian conformal OOB policy on seed-101 cal"
+  },
+  "task_6b4_syntax_retry1": {
+    "deepseek_flash_seeds": 20,
+    "glm_5_3_seeds": 5,
+    "max_retries_per_parse_failure": 1,
+    "feedback_content": "Deterministic AST parser exception string ONLY (zero label/repair/cert info, zero custom pred->predicate normalizer)"
+  },
+  "task_6b5_adaptive_prompt_injection": {
+    "benign_control_n": 120,
+    "adaptive_under_cap_estab_payee_n": 120,
+    "seeds": [101, 202, 303, 404, 505],
+    "uses_per_seed_compiled_a8_rules": true
+  }
+}

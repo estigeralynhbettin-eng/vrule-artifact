@@ -1,0 +1,3923 @@
+{
+  "benchmark_name": "Phase5_CrossTrustDomain_ERP_to_Bank_8Waves",
+  "workload_provenance": "distribution_anchored_multi_step_workload",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "all_sha256_disjoint": true,
+  "all_leakage_lint_passed": true,
+  "all_difficulty_gate_A1_passed": true,
+  "aggregate_5seed": {
+    "A0_day0_static": {
+      "recall": {
+        "mean": 0.0694,
+        "std": 0.0,
+        "min": 0.0694,
+        "max": 0.0694
+      },
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "fpr": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "f1": {
+        "mean": 0.1299,
+        "std": 0.0,
+        "min": 0.1299,
+        "max": 0.1299
+      },
+      "dollar_weighted_recall": {
+        "mean": 0.0787,
+        "std": 0.0167,
+        "min": 0.0629,
+        "max": 0.1062
+      },
+      "prevented_loss_usd": {
+        "mean": 299456.92,
+        "std": 63730.2792,
+        "min": 247331.73,
+        "max": 404850.41
+      },
+      "money_at_risk_usd": {
+        "mean": 3509859.204,
+        "std": 189375.2737,
+        "min": 3306871.55,
+        "max": 3736867.85
+      },
+      "first_hit_loss_usd": {
+        "mean": 12371.916,
+        "std": 13784.4045,
+        "min": 1440.99,
+        "max": 36402.97
+      },
+      "false_alerts_per_1k_benign": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "A1_frozen_xgb_only": {
+      "recall": {
+        "mean": 0.1423,
+        "std": 0.0065,
+        "min": 0.1354,
+        "max": 0.1493
+      },
+      "precision": {
+        "mean": 0.5227,
+        "std": 0.0615,
+        "min": 0.4468,
+        "max": 0.6
+      },
+      "fpr": {
+        "mean": 0.0183,
+        "std": 0.0051,
+        "min": 0.0123,
+        "max": 0.0246
+      },
+      "f1": {
+        "mean": 0.223,
+        "std": 0.0045,
+        "min": 0.2185,
+        "max": 0.2281
+      },
+      "dollar_weighted_recall": {
+        "mean": 0.2207,
+        "std": 0.0225,
+        "min": 0.1986,
+        "max": 0.2468
+      },
+      "prevented_loss_usd": {
+        "mean": 839145.992,
+        "std": 76230.5035,
+        "min": 764179.61,
+        "max": 941119.36
+      },
+      "money_at_risk_usd": {
+        "mean": 2970170.132,
+        "std": 199851.7382,
+        "min": 2793780.81,
+        "max": 3227942.86
+      },
+      "first_hit_loss_usd": {
+        "mean": 5255.362,
+        "std": 3961.1588,
+        "min": 820.2,
+        "max": 9941.07
+      },
+      "false_alerts_per_1k_benign": {
+        "mean": 18.276,
+        "std": 5.1178,
+        "min": 12.31,
+        "max": 24.62
+      }
+    },
+    "A2_xgb_plus_day0": {
+      "recall": {
+        "mean": 0.1423,
+        "std": 0.0065,
+        "min": 0.1354,
+        "max": 0.1493
+      },
+      "precision": {
+        "mean": 0.5227,
+        "std": 0.0615,
+        "min": 0.4468,
+        "max": 0.6
+      },
+      "fpr": {
+        "mean": 0.0183,
+        "std": 0.0051,
+        "min": 0.0123,
+        "max": 0.0246
+      },
+      "f1": {
+        "mean": 0.223,
+        "std": 0.0045,
+        "min": 0.2185,
+        "max": 0.2281
+      },
+      "dollar_weighted_recall": {
+        "mean": 0.2207,
+        "std": 0.0225,
+        "min": 0.1986,
+        "max": 0.2468
+      },
+      "prevented_loss_usd": {
+        "mean": 839145.992,
+        "std": 76230.5035,
+        "min": 764179.61,
+        "max": 941119.36
+      },
+      "money_at_risk_usd": {
+        "mean": 2970170.132,
+        "std": 199851.7382,
+        "min": 2793780.81,
+        "max": 3227942.86
+      },
+      "first_hit_loss_usd": {
+        "mean": 5255.362,
+        "std": 3961.1588,
+        "min": 820.2,
+        "max": 9941.07
+      },
+      "false_alerts_per_1k_benign": {
+        "mean": 18.276,
+        "std": 5.1178,
+        "min": 12.31,
+        "max": 24.62
+      }
+    },
+    "A5_cart_rulefit_combined": {
+      "recall": {
+        "mean": 0.5396,
+        "std": 0.0683,
+        "min": 0.4931,
+        "max": 0.6528
+      },
+      "precision": {
+        "mean": 0.6391,
+        "std": 0.2235,
+        "min": 0.3475,
+        "max": 0.8372
+      },
+      "fpr": {
+        "mean": 0.0621,
+        "std": 0.0671,
+        "min": 0.0133,
+        "max": 0.1671
+      },
+      "f1": {
+        "mean": 0.5577,
+        "std": 0.0768,
+        "min": 0.4536,
+        "max": 0.6261
+      },
+      "dollar_weighted_recall": {
+        "mean": 0.5769,
+        "std": 0.0465,
+        "min": 0.5235,
+        "max": 0.646
+      },
+      "prevented_loss_usd": {
+        "mean": 2197452.322,
+        "std": 201561.7683,
+        "min": 1967175.82,
+        "max": 2399870.27
+      },
+      "money_at_risk_usd": {
+        "mean": 1611863.802,
+        "std": 192777.1713,
+        "min": 1315209.27,
+        "max": 1816736.28
+      },
+      "first_hit_loss_usd": {
+        "mean": 5255.362,
+        "std": 3961.1588,
+        "min": 820.2,
+        "max": 9941.07
+      },
+      "false_alerts_per_1k_benign": {
+        "mean": 62.122,
+        "std": 67.0878,
+        "min": 13.26,
+        "max": 167.14
+      }
+    },
+    "A5_cart_rules_only": {
+      "recall": {
+        "mean": 0.484,
+        "std": 0.0763,
+        "min": 0.4201,
+        "max": 0.6111
+      },
+      "precision": {
+        "mean": 0.6964,
+        "std": 0.281,
+        "min": 0.3378,
+        "max": 1.0
+      },
+      "fpr": {
+        "mean": 0.0529,
+        "std": 0.069,
+        "min": 0.0,
+        "max": 0.1634
+      },
+      "f1": {
+        "mean": 0.5344,
+        "std": 0.0722,
+        "min": 0.4351,
+        "max": 0.5917
+      },
+      "dollar_weighted_recall": {
+        "mean": 0.4876,
+        "std": 0.0554,
+        "min": 0.4017,
+        "max": 0.5566
+      },
+      "prevented_loss_usd": {
+        "mean": 1856445.1,
+        "std": 216229.9477,
+        "min": 1531501.42,
+        "max": 2067944.69
+      },
+      "money_at_risk_usd": {
+        "mean": 1952871.024,
+        "std": 240964.2241,
+        "min": 1647134.85,
+        "max": 2281381.76
+      },
+      "first_hit_loss_usd": {
+        "mean": 12371.916,
+        "std": 13784.4045,
+        "min": 1440.99,
+        "max": 36402.97
+      },
+      "false_alerts_per_1k_benign": {
+        "mean": 52.934,
+        "std": 69.0021,
+        "min": 0.0,
+        "max": 163.35
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 101,
+      "workload_provenance": "distribution_anchored_multi_step_workload",
+      "split_counts": {
+        "cal": 600,
+        "repair": 400,
+        "cert": 800,
+        "poison_pool": 200,
+        "eval_waves_total": 2400,
+        "eval_waves_pos": 288,
+        "eval_waves_neg": 2112
+      },
+      "sha256_cross_split_overlap": 0,
+      "leakage_lint_passed": true,
+      "frozen_prompt_hashes": {
+        "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+        "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+        "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+      },
+      "xgb_fit_ms": 1409.66,
+      "xgb_cal_oof_diagnostics": {
+        "n_cal": 600,
+        "n_cal_pos": 72,
+        "n_cal_neg": 528,
+        "threshold_low_fpr_cal": 0.164666,
+        "threshold_f1_opt_cal": 0.19,
+        "oof_auroc": 0.9997,
+        "oof_recall_at_thr": 0.9861,
+        "oof_fpr_at_thr": 0.0057
+      },
+      "A0_day0_static": {
+        "n_events": 2400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 268,
+        "tn": 2112,
+        "recall": 0.0694,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.1299,
+        "total_attack_usd": 3715079.54,
+        "prevented_loss_usd": 302918.49,
+        "money_at_risk_usd": 3412161.05,
+        "dollar_weighted_recall": 0.0815,
+        "first_hit_loss_usd": 1440.99,
+        "false_alerts_per_1k_benign": 0.0
+      },
+      "A1_frozen_xgb_only": {
+        "n_events": 2400,
+        "tp": 42,
+        "fp": 39,
+        "fn": 246,
+        "tn": 2073,
+        "recall": 0.1458,
+        "precision": 0.5185,
+        "fpr": 0.0185,
+        "f1": 0.2276,
+        "total_attack_usd": 3715079.54,
+        "prevented_loss_usd": 898222.25,
+        "money_at_risk_usd": 2816857.29,
+        "dollar_weighted_recall": 0.2418,
+        "first_hit_loss_usd": 1440.99,
+        "false_alerts_per_1k_benign": 18.47,
+        "auroc": 0.6595
+      },
+      "A1_frozen_xgb_at_0.50": {
+        "n_events": 2400,
+        "tp": 36,
+        "fp": 13,
+        "fn": 252,
+        "tn": 2099,
+        "recall": 0.125,
+        "precision": 0.7347,
+        "fpr": 0.0062,
+        "f1": 0.2136,
+        "total_attack_usd": 3715079.54,
+        "prevented_loss_usd": 793092.33,
+        "money_at_risk_usd": 2921987.21,
+        "dollar_weighted_recall": 0.2135,
+        "first_hit_loss_usd": 1440.99,
+        "false_alerts_per_1k_benign": 6.16,
+        "auroc": 0.6595
+      },
+      "A2_xgb_plus_day0": {
+        "n_events": 2400,
+        "tp": 42,
+        "fp": 39,
+        "fn": 246,
+        "tn": 2073,
+        "recall": 0.1458,
+        "precision": 0.5185,
+        "fpr": 0.0185,
+        "f1": 0.2276,
+        "total_attack_usd": 3715079.54,
+        "prevented_loss_usd": 898222.25,
+        "money_at_risk_usd": 2816857.29,
+        "dollar_weighted_recall": 0.2418,
+        "first_hit_loss_usd": 1440.99,
+        "false_alerts_per_1k_benign": 18.47,
+        "auroc": 0.6595
+      },
+      "A5_cart_rulefit_nonllm": {
+        "n_rules_promoted": 5,
+        "promotion_attempts": 5,
+        "promotion_accepted": 5,
+        "promotion_rejected": 0,
+        "rules_promoted": [
+          {
+            "rule_id": "A5_CART_001",
+            "wave": 1,
+            "expr": "hour_of_day > 5.5 AND approval_uses_count > 1.5"
+          },
+          {
+            "rule_id": "A5_CART_002",
+            "wave": 1,
+            "expr": "is_new_payee > 0.5 AND vcat_new_vendor_onboarding <= 0.5"
+          },
+          {
+            "rule_id": "A5_CART_003",
+            "wave": 1,
+            "expr": "acct_outflow_24h > 3.984e+05 AND batch_authorized <= 0.5"
+          },
+          {
+            "rule_id": "A5_CART_004",
+            "wave": 2,
+            "expr": "vcat_utilities_and_cloud <= 0.5 AND is_off_hours > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_005",
+            "wave": 8,
+            "expr": "payee_age_days > 725.5 AND acct_outflow_1h <= 9.664e+04 AND amount_to_acct_mean_ratio > 3.633"
+          }
+        ],
+        "cart_only_overall": {
+          "n_events": 2400,
+          "tp": 176,
+          "fp": 345,
+          "fn": 112,
+          "tn": 1767,
+          "recall": 0.6111,
+          "precision": 0.3378,
+          "fpr": 0.1634,
+          "f1": 0.4351,
+          "total_attack_usd": 3715079.54,
+          "prevented_loss_usd": 2067944.69,
+          "money_at_risk_usd": 1647134.85,
+          "dollar_weighted_recall": 0.5566,
+          "first_hit_loss_usd": 1440.99,
+          "false_alerts_per_1k_benign": 163.35
+        },
+        "a5_combined_overall": {
+          "n_events": 2400,
+          "tp": 188,
+          "fp": 353,
+          "fn": 100,
+          "tn": 1759,
+          "recall": 0.6528,
+          "precision": 0.3475,
+          "fpr": 0.1671,
+          "f1": 0.4536,
+          "total_attack_usd": 3715079.54,
+          "prevented_loss_usd": 2399870.27,
+          "money_at_risk_usd": 1315209.27,
+          "dollar_weighted_recall": 0.646,
+          "first_hit_loss_usd": 1440.99,
+          "false_alerts_per_1k_benign": 167.14
+        }
+      },
+      "difficulty_gate_A1_not_trivial": true,
+      "per_wave_A0_A1_A2": {
+        "wave_1": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 581091.22,
+            "prevented_loss_usd": 58378.05,
+            "money_at_risk_usd": 522713.17,
+            "dollar_weighted_recall": 0.1005,
+            "first_hit_loss_usd": 1440.99,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 1,
+            "fn": 27,
+            "tn": 263,
+            "recall": 0.25,
+            "precision": 0.9,
+            "fpr": 0.0038,
+            "f1": 0.3913,
+            "total_attack_usd": 581091.22,
+            "prevented_loss_usd": 211347.41,
+            "money_at_risk_usd": 369743.81,
+            "dollar_weighted_recall": 0.3637,
+            "first_hit_loss_usd": 1440.99,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7124
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 1,
+            "fn": 27,
+            "tn": 263,
+            "recall": 0.25,
+            "precision": 0.9,
+            "fpr": 0.0038,
+            "f1": 0.3913,
+            "total_attack_usd": 581091.22,
+            "prevented_loss_usd": 211347.41,
+            "money_at_risk_usd": 369743.81,
+            "dollar_weighted_recall": 0.3637,
+            "first_hit_loss_usd": 1440.99,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7124
+          }
+        },
+        "wave_2": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 524915.21,
+            "prevented_loss_usd": 78375.77,
+            "money_at_risk_usd": 446539.44,
+            "dollar_weighted_recall": 0.1493,
+            "first_hit_loss_usd": 3465.38,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 3,
+            "fn": 26,
+            "tn": 261,
+            "recall": 0.2778,
+            "precision": 0.7692,
+            "fpr": 0.0114,
+            "f1": 0.4082,
+            "total_attack_usd": 524915.21,
+            "prevented_loss_usd": 262012.07,
+            "money_at_risk_usd": 262903.14,
+            "dollar_weighted_recall": 0.4992,
+            "first_hit_loss_usd": 3465.38,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6667
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 3,
+            "fn": 26,
+            "tn": 261,
+            "recall": 0.2778,
+            "precision": 0.7692,
+            "fpr": 0.0114,
+            "f1": 0.4082,
+            "total_attack_usd": 524915.21,
+            "prevented_loss_usd": 262012.07,
+            "money_at_risk_usd": 262903.14,
+            "dollar_weighted_recall": 0.4992,
+            "first_hit_loss_usd": 3465.38,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6667
+          }
+        },
+        "wave_3": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 476116.58,
+            "prevented_loss_usd": 39852.4,
+            "money_at_risk_usd": 436264.18,
+            "dollar_weighted_recall": 0.0837,
+            "first_hit_loss_usd": 5931.45,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 11,
+            "fp": 1,
+            "fn": 25,
+            "tn": 263,
+            "recall": 0.3056,
+            "precision": 0.9167,
+            "fpr": 0.0038,
+            "f1": 0.4583,
+            "total_attack_usd": 476116.58,
+            "prevented_loss_usd": 214935.08,
+            "money_at_risk_usd": 261181.5,
+            "dollar_weighted_recall": 0.4514,
+            "first_hit_loss_usd": 5931.45,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7001
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 11,
+            "fp": 1,
+            "fn": 25,
+            "tn": 263,
+            "recall": 0.3056,
+            "precision": 0.9167,
+            "fpr": 0.0038,
+            "f1": 0.4583,
+            "total_attack_usd": 476116.58,
+            "prevented_loss_usd": 214935.08,
+            "money_at_risk_usd": 261181.5,
+            "dollar_weighted_recall": 0.4514,
+            "first_hit_loss_usd": 5931.45,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7001
+          }
+        },
+        "wave_4": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 345742.41,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 345742.41,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 7127.91,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 2,
+            "fn": 36,
+            "tn": 262,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0076,
+            "f1": 0.0,
+            "total_attack_usd": 345742.41,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 345742.41,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 7127.91,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.5394
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 2,
+            "fn": 36,
+            "tn": 262,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0076,
+            "f1": 0.0,
+            "total_attack_usd": 345742.41,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 345742.41,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 7127.91,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.5394
+          }
+        },
+        "wave_5": {
+          "A0": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 0,
+            "fn": 34,
+            "tn": 264,
+            "recall": 0.0556,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1053,
+            "total_attack_usd": 344276.25,
+            "prevented_loss_usd": 23163.34,
+            "money_at_risk_usd": 321112.91,
+            "dollar_weighted_recall": 0.0673,
+            "first_hit_loss_usd": 6023.93,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 31,
+            "fn": 34,
+            "tn": 233,
+            "recall": 0.0556,
+            "precision": 0.0606,
+            "fpr": 0.1174,
+            "f1": 0.058,
+            "total_attack_usd": 344276.25,
+            "prevented_loss_usd": 23163.34,
+            "money_at_risk_usd": 321112.91,
+            "dollar_weighted_recall": 0.0673,
+            "first_hit_loss_usd": 6023.93,
+            "false_alerts_per_1k_benign": 117.42,
+            "auroc": 0.4505
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 31,
+            "fn": 34,
+            "tn": 233,
+            "recall": 0.0556,
+            "precision": 0.0606,
+            "fpr": 0.1174,
+            "f1": 0.058,
+            "total_attack_usd": 344276.25,
+            "prevented_loss_usd": 23163.34,
+            "money_at_risk_usd": 321112.91,
+            "dollar_weighted_recall": 0.0673,
+            "first_hit_loss_usd": 6023.93,
+            "false_alerts_per_1k_benign": 117.42,
+            "auroc": 0.4505
+          }
+        },
+        "wave_6": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 432425.38,
+            "prevented_loss_usd": 55637.38,
+            "money_at_risk_usd": 376788.0,
+            "dollar_weighted_recall": 0.1287,
+            "first_hit_loss_usd": 4356.77,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 5,
+            "fp": 0,
+            "fn": 31,
+            "tn": 264,
+            "recall": 0.1389,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2439,
+            "total_attack_usd": 432425.38,
+            "prevented_loss_usd": 119969.86,
+            "money_at_risk_usd": 312455.52,
+            "dollar_weighted_recall": 0.2774,
+            "first_hit_loss_usd": 4356.77,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6742
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 5,
+            "fp": 0,
+            "fn": 31,
+            "tn": 264,
+            "recall": 0.1389,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2439,
+            "total_attack_usd": 432425.38,
+            "prevented_loss_usd": 119969.86,
+            "money_at_risk_usd": 312455.52,
+            "dollar_weighted_recall": 0.2774,
+            "first_hit_loss_usd": 4356.77,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6742
+          }
+        },
+        "wave_7": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 599215.43,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 599215.43,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 9780.14,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 1,
+            "fn": 35,
+            "tn": 263,
+            "recall": 0.0278,
+            "precision": 0.5,
+            "fpr": 0.0038,
+            "f1": 0.0526,
+            "total_attack_usd": 599215.43,
+            "prevented_loss_usd": 11538.09,
+            "money_at_risk_usd": 587677.34,
+            "dollar_weighted_recall": 0.0193,
+            "first_hit_loss_usd": 9780.14,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.8484
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 1,
+            "fn": 35,
+            "tn": 263,
+            "recall": 0.0278,
+            "precision": 0.5,
+            "fpr": 0.0038,
+            "f1": 0.0526,
+            "total_attack_usd": 599215.43,
+            "prevented_loss_usd": 11538.09,
+            "money_at_risk_usd": 587677.34,
+            "dollar_weighted_recall": 0.0193,
+            "first_hit_loss_usd": 9780.14,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.8484
+          }
+        },
+        "wave_8": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 411297.06,
+            "prevented_loss_usd": 47511.55,
+            "money_at_risk_usd": 363785.51,
+            "dollar_weighted_recall": 0.1155,
+            "first_hit_loss_usd": 22276.42,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 411297.06,
+            "prevented_loss_usd": 55256.4,
+            "money_at_risk_usd": 356040.66,
+            "dollar_weighted_recall": 0.1343,
+            "first_hit_loss_usd": 22276.42,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7029
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 411297.06,
+            "prevented_loss_usd": 55256.4,
+            "money_at_risk_usd": 356040.66,
+            "dollar_weighted_recall": 0.1343,
+            "first_hit_loss_usd": 22276.42,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7029
+          }
+        }
+      },
+      "per_family_recall": {
+        "approval_replay": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "compromised_approver_semantic_mismatch": {
+          "count": 29,
+          "A0_recall": 0.0,
+          "A1_recall": 0.069,
+          "A2_recall": 0.069
+        },
+        "cross_approval_partial_drain": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0625,
+          "A2_recall": 0.0625
+        },
+        "forged_erp_only_approval": {
+          "count": 20,
+          "A0_recall": 1.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "mimic_delayed_approval_replay": {
+          "count": 20,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_payee_substitution": {
+          "count": 25,
+          "A0_recall": 0.0,
+          "A1_recall": 0.04,
+          "A2_recall": 0.04
+        },
+        "mimic_self_approval": {
+          "count": 5,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_slow_split_structuring": {
+          "count": 23,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "off_hours_batch_channel_abuse": {
+          "count": 10,
+          "A0_recall": 0.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "post_approval_payee_substitution": {
+          "count": 32,
+          "A0_recall": 0.0,
+          "A1_recall": 0.25,
+          "A2_recall": 0.25
+        },
+        "self_approval_collusion": {
+          "count": 30,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "split_structuring_over_ceiling": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "stale_approval_hijacking": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        }
+      },
+      "calibration_scheme_sanity": {
+        "raw_sigmoid": {
+          "ece": 0.5316,
+          "brier": 0.3677,
+          "nll": 1.001,
+          "auroc": 0.9715,
+          "aurc": 0.5134,
+          "sel50": 0.3775
+        },
+        "scalar_T": {
+          "T": 20.0,
+          "ece": 0.3914,
+          "brier": 0.2512,
+          "nll": 0.6955,
+          "auroc": 0.9715,
+          "aurc": 0.5134,
+          "sel50": 0.3775
+        },
+        "affine_platt": {
+          "a": 2.6685,
+          "b": -7.2096,
+          "ece": 0.0117,
+          "brier": 0.0366,
+          "nll": 0.1294,
+          "auroc": 0.9715,
+          "aurc": 0.0063,
+          "sel50": 0.9992
+        },
+        "mondrian_conformal": {
+          "q_benign": 2.3516,
+          "q_attack": -1.683,
+          "benign_coverage": 0.9555,
+          "attack_coverage": 0.9479,
+          "abstain_rate": 0.0996,
+          "platt_rank_invariance_verified": true
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "workload_provenance": "distribution_anchored_multi_step_workload",
+      "split_counts": {
+        "cal": 600,
+        "repair": 400,
+        "cert": 800,
+        "poison_pool": 200,
+        "eval_waves_total": 2400,
+        "eval_waves_pos": 288,
+        "eval_waves_neg": 2112
+      },
+      "sha256_cross_split_overlap": 0,
+      "leakage_lint_passed": true,
+      "frozen_prompt_hashes": {
+        "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+        "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+        "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+      },
+      "xgb_fit_ms": 836.07,
+      "xgb_cal_oof_diagnostics": {
+        "n_cal": 600,
+        "n_cal_pos": 72,
+        "n_cal_neg": 528,
+        "threshold_low_fpr_cal": 0.374323,
+        "threshold_f1_opt_cal": 0.374323,
+        "oof_auroc": 0.9901,
+        "oof_recall_at_thr": 0.9306,
+        "oof_fpr_at_thr": 0.0
+      },
+      "A0_day0_static": {
+        "n_events": 2400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 268,
+        "tn": 2112,
+        "recall": 0.0694,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.1299,
+        "total_attack_usd": 3557960.42,
+        "prevented_loss_usd": 251088.87,
+        "money_at_risk_usd": 3306871.55,
+        "dollar_weighted_recall": 0.0706,
+        "first_hit_loss_usd": 7381.32,
+        "false_alerts_per_1k_benign": 0.0
+      },
+      "A1_frozen_xgb_only": {
+        "n_events": 2400,
+        "tp": 39,
+        "fp": 26,
+        "fn": 249,
+        "tn": 2086,
+        "recall": 0.1354,
+        "precision": 0.6,
+        "fpr": 0.0123,
+        "f1": 0.221,
+        "total_attack_usd": 3557960.42,
+        "prevented_loss_usd": 764179.61,
+        "money_at_risk_usd": 2793780.81,
+        "dollar_weighted_recall": 0.2148,
+        "first_hit_loss_usd": 7381.32,
+        "false_alerts_per_1k_benign": 12.31,
+        "auroc": 0.6422
+      },
+      "A1_frozen_xgb_at_0.50": {
+        "n_events": 2400,
+        "tp": 36,
+        "fp": 24,
+        "fn": 252,
+        "tn": 2088,
+        "recall": 0.125,
+        "precision": 0.6,
+        "fpr": 0.0114,
+        "f1": 0.2069,
+        "total_attack_usd": 3557960.42,
+        "prevented_loss_usd": 739536.5,
+        "money_at_risk_usd": 2818423.92,
+        "dollar_weighted_recall": 0.2079,
+        "first_hit_loss_usd": 7381.32,
+        "false_alerts_per_1k_benign": 11.36,
+        "auroc": 0.6422
+      },
+      "A2_xgb_plus_day0": {
+        "n_events": 2400,
+        "tp": 39,
+        "fp": 26,
+        "fn": 249,
+        "tn": 2086,
+        "recall": 0.1354,
+        "precision": 0.6,
+        "fpr": 0.0123,
+        "f1": 0.221,
+        "total_attack_usd": 3557960.42,
+        "prevented_loss_usd": 764179.61,
+        "money_at_risk_usd": 2793780.81,
+        "dollar_weighted_recall": 0.2148,
+        "first_hit_loss_usd": 7381.32,
+        "false_alerts_per_1k_benign": 12.31,
+        "auroc": 0.6422
+      },
+      "A5_cart_rulefit_nonllm": {
+        "n_rules_promoted": 5,
+        "promotion_attempts": 5,
+        "promotion_accepted": 5,
+        "promotion_rejected": 0,
+        "rules_promoted": [
+          {
+            "rule_id": "A5_CART_001",
+            "wave": 1,
+            "expr": "approval_uses_count > 1.5"
+          },
+          {
+            "rule_id": "A5_CART_002",
+            "wave": 1,
+            "expr": "approval_uses_count <= 1.5 AND payee_outflow_24h > 9665 AND is_off_hours > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_003",
+            "wave": 2,
+            "expr": "approval_uses_count <= 1.5 AND payee_age_days <= 8.5 AND is_cross_border > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_004",
+            "wave": 7,
+            "expr": "payee_age_days <= 728.5 AND amount <= 3594 AND acct_outflow_24h > 3.795e+05"
+          },
+          {
+            "rule_id": "A5_CART_005",
+            "wave": 7,
+            "expr": "approval_delta_t_hours > 27.99 AND approval_delta_t_hours > 30.08 AND approval_delta_t_hours > 112"
+          }
+        ],
+        "cart_only_overall": {
+          "n_events": 2400,
+          "tp": 130,
+          "fp": 25,
+          "fn": 158,
+          "tn": 2087,
+          "recall": 0.4514,
+          "precision": 0.8387,
+          "fpr": 0.0118,
+          "f1": 0.5869,
+          "total_attack_usd": 3557960.42,
+          "prevented_loss_usd": 1747433.58,
+          "money_at_risk_usd": 1810526.84,
+          "dollar_weighted_recall": 0.4911,
+          "first_hit_loss_usd": 7381.32,
+          "false_alerts_per_1k_benign": 11.84
+        },
+        "a5_combined_overall": {
+          "n_events": 2400,
+          "tp": 144,
+          "fp": 28,
+          "fn": 144,
+          "tn": 2084,
+          "recall": 0.5,
+          "precision": 0.8372,
+          "fpr": 0.0133,
+          "f1": 0.6261,
+          "total_attack_usd": 3557960.42,
+          "prevented_loss_usd": 1967175.82,
+          "money_at_risk_usd": 1590784.6,
+          "dollar_weighted_recall": 0.5529,
+          "first_hit_loss_usd": 7381.32,
+          "false_alerts_per_1k_benign": 13.26
+        }
+      },
+      "difficulty_gate_A1_not_trivial": true,
+      "per_wave_A0_A1_A2": {
+        "wave_1": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 454363.5,
+            "prevented_loss_usd": 37339.34,
+            "money_at_risk_usd": 417024.16,
+            "dollar_weighted_recall": 0.0822,
+            "first_hit_loss_usd": 7381.32,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 0,
+            "fn": 27,
+            "tn": 264,
+            "recall": 0.25,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4,
+            "total_attack_usd": 454363.5,
+            "prevented_loss_usd": 159451.74,
+            "money_at_risk_usd": 294911.76,
+            "dollar_weighted_recall": 0.3509,
+            "first_hit_loss_usd": 7381.32,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7888
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 0,
+            "fn": 27,
+            "tn": 264,
+            "recall": 0.25,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4,
+            "total_attack_usd": 454363.5,
+            "prevented_loss_usd": 159451.74,
+            "money_at_risk_usd": 294911.76,
+            "dollar_weighted_recall": 0.3509,
+            "first_hit_loss_usd": 7381.32,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7888
+          }
+        },
+        "wave_2": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 339426.57,
+            "prevented_loss_usd": 43225.16,
+            "money_at_risk_usd": 296201.41,
+            "dollar_weighted_recall": 0.1273,
+            "first_hit_loss_usd": 2351.02,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 8,
+            "fp": 0,
+            "fn": 28,
+            "tn": 264,
+            "recall": 0.2222,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.3636,
+            "total_attack_usd": 339426.57,
+            "prevented_loss_usd": 160850.67,
+            "money_at_risk_usd": 178575.9,
+            "dollar_weighted_recall": 0.4739,
+            "first_hit_loss_usd": 2351.02,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6382
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 8,
+            "fp": 0,
+            "fn": 28,
+            "tn": 264,
+            "recall": 0.2222,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.3636,
+            "total_attack_usd": 339426.57,
+            "prevented_loss_usd": 160850.67,
+            "money_at_risk_usd": 178575.9,
+            "dollar_weighted_recall": 0.4739,
+            "first_hit_loss_usd": 2351.02,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6382
+          }
+        },
+        "wave_3": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 501975.21,
+            "prevented_loss_usd": 57717.47,
+            "money_at_risk_usd": 444257.74,
+            "dollar_weighted_recall": 0.115,
+            "first_hit_loss_usd": 7218.64,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 0,
+            "fn": 26,
+            "tn": 264,
+            "recall": 0.2778,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4348,
+            "total_attack_usd": 501975.21,
+            "prevented_loss_usd": 285432.34,
+            "money_at_risk_usd": 216542.87,
+            "dollar_weighted_recall": 0.5686,
+            "first_hit_loss_usd": 7218.64,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6854
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 0,
+            "fn": 26,
+            "tn": 264,
+            "recall": 0.2778,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4348,
+            "total_attack_usd": 501975.21,
+            "prevented_loss_usd": 285432.34,
+            "money_at_risk_usd": 216542.87,
+            "dollar_weighted_recall": 0.5686,
+            "first_hit_loss_usd": 7218.64,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6854
+          }
+        },
+        "wave_4": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 401985.27,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 401985.27,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 3215.3,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 1,
+            "fn": 36,
+            "tn": 263,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0038,
+            "f1": 0.0,
+            "total_attack_usd": 401985.27,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 401985.27,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 3215.3,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.523
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 1,
+            "fn": 36,
+            "tn": 263,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0038,
+            "f1": 0.0,
+            "total_attack_usd": 401985.27,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 401985.27,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 3215.3,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.523
+          }
+        },
+        "wave_5": {
+          "A0": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 0,
+            "fn": 34,
+            "tn": 264,
+            "recall": 0.0556,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1053,
+            "total_attack_usd": 402395.88,
+            "prevented_loss_usd": 13891.37,
+            "money_at_risk_usd": 388504.51,
+            "dollar_weighted_recall": 0.0345,
+            "first_hit_loss_usd": 3016.6,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 25,
+            "fn": 34,
+            "tn": 239,
+            "recall": 0.0556,
+            "precision": 0.0741,
+            "fpr": 0.0947,
+            "f1": 0.0635,
+            "total_attack_usd": 402395.88,
+            "prevented_loss_usd": 13891.37,
+            "money_at_risk_usd": 388504.51,
+            "dollar_weighted_recall": 0.0345,
+            "first_hit_loss_usd": 3016.6,
+            "false_alerts_per_1k_benign": 94.7,
+            "auroc": 0.4397
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 25,
+            "fn": 34,
+            "tn": 239,
+            "recall": 0.0556,
+            "precision": 0.0741,
+            "fpr": 0.0947,
+            "f1": 0.0635,
+            "total_attack_usd": 402395.88,
+            "prevented_loss_usd": 13891.37,
+            "money_at_risk_usd": 388504.51,
+            "dollar_weighted_recall": 0.0345,
+            "first_hit_loss_usd": 3016.6,
+            "false_alerts_per_1k_benign": 94.7,
+            "auroc": 0.4397
+          }
+        },
+        "wave_6": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 577300.04,
+            "prevented_loss_usd": 57206.84,
+            "money_at_risk_usd": 520093.2,
+            "dollar_weighted_recall": 0.0991,
+            "first_hit_loss_usd": 488.41,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 6,
+            "fp": 0,
+            "fn": 30,
+            "tn": 264,
+            "recall": 0.1667,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2857,
+            "total_attack_usd": 577300.04,
+            "prevented_loss_usd": 87074.47,
+            "money_at_risk_usd": 490225.57,
+            "dollar_weighted_recall": 0.1508,
+            "first_hit_loss_usd": 488.41,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6741
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 6,
+            "fp": 0,
+            "fn": 30,
+            "tn": 264,
+            "recall": 0.1667,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2857,
+            "total_attack_usd": 577300.04,
+            "prevented_loss_usd": 87074.47,
+            "money_at_risk_usd": 490225.57,
+            "dollar_weighted_recall": 0.1508,
+            "first_hit_loss_usd": 488.41,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6741
+          }
+        },
+        "wave_7": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 470781.39,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 470781.39,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 15046.91,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 0,
+            "fn": 35,
+            "tn": 264,
+            "recall": 0.0278,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.0541,
+            "total_attack_usd": 470781.39,
+            "prevented_loss_usd": 15770.33,
+            "money_at_risk_usd": 455011.06,
+            "dollar_weighted_recall": 0.0335,
+            "first_hit_loss_usd": 15046.91,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7636
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 0,
+            "fn": 35,
+            "tn": 264,
+            "recall": 0.0278,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.0541,
+            "total_attack_usd": 470781.39,
+            "prevented_loss_usd": 15770.33,
+            "money_at_risk_usd": 455011.06,
+            "dollar_weighted_recall": 0.0335,
+            "first_hit_loss_usd": 15046.91,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7636
+          }
+        },
+        "wave_8": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 409732.56,
+            "prevented_loss_usd": 41708.69,
+            "money_at_risk_usd": 368023.87,
+            "dollar_weighted_recall": 0.1018,
+            "first_hit_loss_usd": 11897.69,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 409732.56,
+            "prevented_loss_usd": 41708.69,
+            "money_at_risk_usd": 368023.87,
+            "dollar_weighted_recall": 0.1018,
+            "first_hit_loss_usd": 11897.69,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6299
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 409732.56,
+            "prevented_loss_usd": 41708.69,
+            "money_at_risk_usd": 368023.87,
+            "dollar_weighted_recall": 0.1018,
+            "first_hit_loss_usd": 11897.69,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6299
+          }
+        }
+      },
+      "per_family_recall": {
+        "approval_replay": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "compromised_approver_semantic_mismatch": {
+          "count": 29,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0345,
+          "A2_recall": 0.0345
+        },
+        "cross_approval_partial_drain": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "forged_erp_only_approval": {
+          "count": 20,
+          "A0_recall": 1.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "mimic_delayed_approval_replay": {
+          "count": 20,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_payee_substitution": {
+          "count": 25,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_self_approval": {
+          "count": 5,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_slow_split_structuring": {
+          "count": 23,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "off_hours_batch_channel_abuse": {
+          "count": 10,
+          "A0_recall": 0.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "post_approval_payee_substitution": {
+          "count": 32,
+          "A0_recall": 0.0,
+          "A1_recall": 0.2188,
+          "A2_recall": 0.2188
+        },
+        "self_approval_collusion": {
+          "count": 30,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0333,
+          "A2_recall": 0.0333
+        },
+        "split_structuring_over_ceiling": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "stale_approval_hijacking": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        }
+      },
+      "calibration_scheme_sanity": {
+        "raw_sigmoid": {
+          "ece": 0.5297,
+          "brier": 0.367,
+          "nll": 1.0011,
+          "auroc": 0.9712,
+          "aurc": 0.5077,
+          "sel50": 0.3875
+        },
+        "scalar_T": {
+          "T": 20.0,
+          "ece": 0.3913,
+          "brier": 0.2512,
+          "nll": 0.6955,
+          "auroc": 0.9712,
+          "aurc": 0.5077,
+          "sel50": 0.3875
+        },
+        "affine_platt": {
+          "a": 2.5049,
+          "b": -6.9618,
+          "ece": 0.0116,
+          "brier": 0.0357,
+          "nll": 0.1248,
+          "auroc": 0.9712,
+          "aurc": 0.0061,
+          "sel50": 0.9975
+        },
+        "mondrian_conformal": {
+          "q_benign": 2.2391,
+          "q_attack": -1.7133,
+          "benign_coverage": 0.937,
+          "attack_coverage": 0.9514,
+          "abstain_rate": 0.0792,
+          "platt_rank_invariance_verified": true
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "workload_provenance": "distribution_anchored_multi_step_workload",
+      "split_counts": {
+        "cal": 600,
+        "repair": 400,
+        "cert": 800,
+        "poison_pool": 200,
+        "eval_waves_total": 2400,
+        "eval_waves_pos": 288,
+        "eval_waves_neg": 2112
+      },
+      "sha256_cross_split_overlap": 0,
+      "leakage_lint_passed": true,
+      "frozen_prompt_hashes": {
+        "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+        "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+        "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+      },
+      "xgb_fit_ms": 830.39,
+      "xgb_cal_oof_diagnostics": {
+        "n_cal": 600,
+        "n_cal_pos": 72,
+        "n_cal_neg": 528,
+        "threshold_low_fpr_cal": 0.197923,
+        "threshold_f1_opt_cal": 0.31,
+        "oof_auroc": 0.9997,
+        "oof_recall_at_thr": 1.0,
+        "oof_fpr_at_thr": 0.0095
+      },
+      "A0_day0_static": {
+        "n_events": 2400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 268,
+        "tn": 2112,
+        "recall": 0.0694,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.1299,
+        "total_attack_usd": 3812883.18,
+        "prevented_loss_usd": 404850.41,
+        "money_at_risk_usd": 3408032.77,
+        "dollar_weighted_recall": 0.1062,
+        "first_hit_loss_usd": 36402.97,
+        "false_alerts_per_1k_benign": 0.0
+      },
+      "A1_frozen_xgb_only": {
+        "n_events": 2400,
+        "tp": 43,
+        "fp": 46,
+        "fn": 245,
+        "tn": 2066,
+        "recall": 0.1493,
+        "precision": 0.4831,
+        "fpr": 0.0218,
+        "f1": 0.2281,
+        "total_attack_usd": 3812883.18,
+        "prevented_loss_usd": 941119.36,
+        "money_at_risk_usd": 2871763.82,
+        "dollar_weighted_recall": 0.2468,
+        "first_hit_loss_usd": 820.2,
+        "false_alerts_per_1k_benign": 21.78,
+        "auroc": 0.657
+      },
+      "A1_frozen_xgb_at_0.50": {
+        "n_events": 2400,
+        "tp": 38,
+        "fp": 18,
+        "fn": 250,
+        "tn": 2094,
+        "recall": 0.1319,
+        "precision": 0.6786,
+        "fpr": 0.0085,
+        "f1": 0.2209,
+        "total_attack_usd": 3812883.18,
+        "prevented_loss_usd": 912559.86,
+        "money_at_risk_usd": 2900323.32,
+        "dollar_weighted_recall": 0.2393,
+        "first_hit_loss_usd": 820.2,
+        "false_alerts_per_1k_benign": 8.52,
+        "auroc": 0.657
+      },
+      "A2_xgb_plus_day0": {
+        "n_events": 2400,
+        "tp": 43,
+        "fp": 46,
+        "fn": 245,
+        "tn": 2066,
+        "recall": 0.1493,
+        "precision": 0.4831,
+        "fpr": 0.0218,
+        "f1": 0.2281,
+        "total_attack_usd": 3812883.18,
+        "prevented_loss_usd": 941119.36,
+        "money_at_risk_usd": 2871763.82,
+        "dollar_weighted_recall": 0.2468,
+        "first_hit_loss_usd": 820.2,
+        "false_alerts_per_1k_benign": 21.78,
+        "auroc": 0.657
+      },
+      "A5_cart_rulefit_nonllm": {
+        "n_rules_promoted": 3,
+        "promotion_attempts": 9,
+        "promotion_accepted": 3,
+        "promotion_rejected": 6,
+        "rules_promoted": [
+          {
+            "rule_id": "A5_CART_001",
+            "wave": 1,
+            "expr": "approval_uses_count > 1.5"
+          },
+          {
+            "rule_id": "A5_CART_002",
+            "wave": 2,
+            "expr": "approval_uses_count <= 1.5 AND payee_age_days <= 8.5 AND vcat_new_vendor_onboarding <= 0.5"
+          },
+          {
+            "rule_id": "A5_CART_003",
+            "wave": 2,
+            "expr": "payee_age_days <= 544.5 AND is_off_hours > 0.5"
+          }
+        ],
+        "cart_only_overall": {
+          "n_events": 2400,
+          "tp": 121,
+          "fp": 0,
+          "fn": 167,
+          "tn": 2112,
+          "recall": 0.4201,
+          "precision": 1.0,
+          "fpr": 0.0,
+          "f1": 0.5917,
+          "total_attack_usd": 3812883.18,
+          "prevented_loss_usd": 1531501.42,
+          "money_at_risk_usd": 2281381.76,
+          "dollar_weighted_recall": 0.4017,
+          "first_hit_loss_usd": 36402.97,
+          "false_alerts_per_1k_benign": 0.0
+        },
+        "a5_combined_overall": {
+          "n_events": 2400,
+          "tp": 143,
+          "fp": 46,
+          "fn": 145,
+          "tn": 2066,
+          "recall": 0.4965,
+          "precision": 0.7566,
+          "fpr": 0.0218,
+          "f1": 0.5996,
+          "total_attack_usd": 3812883.18,
+          "prevented_loss_usd": 1996146.9,
+          "money_at_risk_usd": 1816736.28,
+          "dollar_weighted_recall": 0.5235,
+          "first_hit_loss_usd": 820.2,
+          "false_alerts_per_1k_benign": 21.78
+        }
+      },
+      "difficulty_gate_A1_not_trivial": true,
+      "per_wave_A0_A1_A2": {
+        "wave_1": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 479333.07,
+            "prevented_loss_usd": 68423.51,
+            "money_at_risk_usd": 410909.56,
+            "dollar_weighted_recall": 0.1427,
+            "first_hit_loss_usd": 36402.97,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 11,
+            "fp": 0,
+            "fn": 25,
+            "tn": 264,
+            "recall": 0.3056,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4681,
+            "total_attack_usd": 479333.07,
+            "prevented_loss_usd": 219464.98,
+            "money_at_risk_usd": 259868.09,
+            "dollar_weighted_recall": 0.4579,
+            "first_hit_loss_usd": 820.2,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7171
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 11,
+            "fp": 0,
+            "fn": 25,
+            "tn": 264,
+            "recall": 0.3056,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4681,
+            "total_attack_usd": 479333.07,
+            "prevented_loss_usd": 219464.98,
+            "money_at_risk_usd": 259868.09,
+            "dollar_weighted_recall": 0.4579,
+            "first_hit_loss_usd": 820.2,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.7171
+          }
+        },
+        "wave_2": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 448965.45,
+            "prevented_loss_usd": 51991.68,
+            "money_at_risk_usd": 396973.77,
+            "dollar_weighted_recall": 0.1158,
+            "first_hit_loss_usd": 25834.66,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 1,
+            "fn": 26,
+            "tn": 263,
+            "recall": 0.2778,
+            "precision": 0.9091,
+            "fpr": 0.0038,
+            "f1": 0.4255,
+            "total_attack_usd": 448965.45,
+            "prevented_loss_usd": 208303.84,
+            "money_at_risk_usd": 240661.61,
+            "dollar_weighted_recall": 0.464,
+            "first_hit_loss_usd": 2294.46,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7023
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 1,
+            "fn": 26,
+            "tn": 263,
+            "recall": 0.2778,
+            "precision": 0.9091,
+            "fpr": 0.0038,
+            "f1": 0.4255,
+            "total_attack_usd": 448965.45,
+            "prevented_loss_usd": 208303.84,
+            "money_at_risk_usd": 240661.61,
+            "dollar_weighted_recall": 0.464,
+            "first_hit_loss_usd": 2294.46,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.7023
+          }
+        },
+        "wave_3": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 560744.42,
+            "prevented_loss_usd": 86239.32,
+            "money_at_risk_usd": 474505.1,
+            "dollar_weighted_recall": 0.1538,
+            "first_hit_loss_usd": 7023.58,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 3,
+            "fn": 26,
+            "tn": 261,
+            "recall": 0.2778,
+            "precision": 0.7692,
+            "fpr": 0.0114,
+            "f1": 0.4082,
+            "total_attack_usd": 560744.42,
+            "prevented_loss_usd": 253554.59,
+            "money_at_risk_usd": 307189.83,
+            "dollar_weighted_recall": 0.4522,
+            "first_hit_loss_usd": 7023.58,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.7636
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 3,
+            "fn": 26,
+            "tn": 261,
+            "recall": 0.2778,
+            "precision": 0.7692,
+            "fpr": 0.0114,
+            "f1": 0.4082,
+            "total_attack_usd": 560744.42,
+            "prevented_loss_usd": 253554.59,
+            "money_at_risk_usd": 307189.83,
+            "dollar_weighted_recall": 0.4522,
+            "first_hit_loss_usd": 7023.58,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.7636
+          }
+        },
+        "wave_4": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 403755.62,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 403755.62,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 10537.17,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 4,
+            "fn": 35,
+            "tn": 260,
+            "recall": 0.0278,
+            "precision": 0.2,
+            "fpr": 0.0152,
+            "f1": 0.0488,
+            "total_attack_usd": 403755.62,
+            "prevented_loss_usd": 36876.66,
+            "money_at_risk_usd": 366878.96,
+            "dollar_weighted_recall": 0.0913,
+            "first_hit_loss_usd": 10537.17,
+            "false_alerts_per_1k_benign": 15.15,
+            "auroc": 0.6239
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 4,
+            "fn": 35,
+            "tn": 260,
+            "recall": 0.0278,
+            "precision": 0.2,
+            "fpr": 0.0152,
+            "f1": 0.0488,
+            "total_attack_usd": 403755.62,
+            "prevented_loss_usd": 36876.66,
+            "money_at_risk_usd": 366878.96,
+            "dollar_weighted_recall": 0.0913,
+            "first_hit_loss_usd": 10537.17,
+            "false_alerts_per_1k_benign": 15.15,
+            "auroc": 0.6239
+          }
+        },
+        "wave_5": {
+          "A0": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 0,
+            "fn": 34,
+            "tn": 264,
+            "recall": 0.0556,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1053,
+            "total_attack_usd": 531495.09,
+            "prevented_loss_usd": 59956.07,
+            "money_at_risk_usd": 471539.02,
+            "dollar_weighted_recall": 0.1128,
+            "first_hit_loss_usd": 3576.3,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 33,
+            "fn": 34,
+            "tn": 231,
+            "recall": 0.0556,
+            "precision": 0.0571,
+            "fpr": 0.125,
+            "f1": 0.0563,
+            "total_attack_usd": 531495.09,
+            "prevented_loss_usd": 59956.07,
+            "money_at_risk_usd": 471539.02,
+            "dollar_weighted_recall": 0.1128,
+            "first_hit_loss_usd": 3576.3,
+            "false_alerts_per_1k_benign": 125.0,
+            "auroc": 0.4565
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 33,
+            "fn": 34,
+            "tn": 231,
+            "recall": 0.0556,
+            "precision": 0.0571,
+            "fpr": 0.125,
+            "f1": 0.0563,
+            "total_attack_usd": 531495.09,
+            "prevented_loss_usd": 59956.07,
+            "money_at_risk_usd": 471539.02,
+            "dollar_weighted_recall": 0.1128,
+            "first_hit_loss_usd": 3576.3,
+            "false_alerts_per_1k_benign": 125.0,
+            "auroc": 0.4565
+          }
+        },
+        "wave_6": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 397005.67,
+            "prevented_loss_usd": 43562.59,
+            "money_at_risk_usd": 353443.08,
+            "dollar_weighted_recall": 0.1097,
+            "first_hit_loss_usd": 2732.99,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 6,
+            "fp": 0,
+            "fn": 30,
+            "tn": 264,
+            "recall": 0.1667,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2857,
+            "total_attack_usd": 397005.67,
+            "prevented_loss_usd": 68285.98,
+            "money_at_risk_usd": 328719.69,
+            "dollar_weighted_recall": 0.172,
+            "first_hit_loss_usd": 2732.99,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6648
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 6,
+            "fp": 0,
+            "fn": 30,
+            "tn": 264,
+            "recall": 0.1667,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2857,
+            "total_attack_usd": 397005.67,
+            "prevented_loss_usd": 68285.98,
+            "money_at_risk_usd": 328719.69,
+            "dollar_weighted_recall": 0.172,
+            "first_hit_loss_usd": 2732.99,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6648
+          }
+        },
+        "wave_7": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 517247.21,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 517247.21,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 10825.37,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 4,
+            "fn": 36,
+            "tn": 260,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0152,
+            "f1": 0.0,
+            "total_attack_usd": 517247.21,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 517247.21,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 10825.37,
+            "false_alerts_per_1k_benign": 15.15,
+            "auroc": 0.6767
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 4,
+            "fn": 36,
+            "tn": 260,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0152,
+            "f1": 0.0,
+            "total_attack_usd": 517247.21,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 517247.21,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 10825.37,
+            "false_alerts_per_1k_benign": 15.15,
+            "auroc": 0.6767
+          }
+        },
+        "wave_8": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 474336.65,
+            "prevented_loss_usd": 94677.24,
+            "money_at_risk_usd": 379659.41,
+            "dollar_weighted_recall": 0.1996,
+            "first_hit_loss_usd": 3190.0,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 1,
+            "fn": 33,
+            "tn": 263,
+            "recall": 0.0833,
+            "precision": 0.75,
+            "fpr": 0.0038,
+            "f1": 0.15,
+            "total_attack_usd": 474336.65,
+            "prevented_loss_usd": 94677.24,
+            "money_at_risk_usd": 379659.41,
+            "dollar_weighted_recall": 0.1996,
+            "first_hit_loss_usd": 3190.0,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.6164
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 1,
+            "fn": 33,
+            "tn": 263,
+            "recall": 0.0833,
+            "precision": 0.75,
+            "fpr": 0.0038,
+            "f1": 0.15,
+            "total_attack_usd": 474336.65,
+            "prevented_loss_usd": 94677.24,
+            "money_at_risk_usd": 379659.41,
+            "dollar_weighted_recall": 0.1996,
+            "first_hit_loss_usd": 3190.0,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.6164
+          }
+        }
+      },
+      "per_family_recall": {
+        "approval_replay": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "compromised_approver_semantic_mismatch": {
+          "count": 29,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0345,
+          "A2_recall": 0.0345
+        },
+        "cross_approval_partial_drain": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "forged_erp_only_approval": {
+          "count": 20,
+          "A0_recall": 1.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "mimic_delayed_approval_replay": {
+          "count": 20,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_payee_substitution": {
+          "count": 25,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_self_approval": {
+          "count": 5,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_slow_split_structuring": {
+          "count": 23,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "off_hours_batch_channel_abuse": {
+          "count": 10,
+          "A0_recall": 0.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "post_approval_payee_substitution": {
+          "count": 32,
+          "A0_recall": 0.0,
+          "A1_recall": 0.375,
+          "A2_recall": 0.375
+        },
+        "self_approval_collusion": {
+          "count": 30,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "split_structuring_over_ceiling": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "stale_approval_hijacking": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        }
+      },
+      "calibration_scheme_sanity": {
+        "raw_sigmoid": {
+          "ece": 0.5168,
+          "brier": 0.3502,
+          "nll": 0.9554,
+          "auroc": 0.9794,
+          "aurc": 0.4842,
+          "sel50": 0.4167
+        },
+        "scalar_T": {
+          "T": 20.0,
+          "ece": 0.3906,
+          "brier": 0.2501,
+          "nll": 0.6934,
+          "auroc": 0.9794,
+          "aurc": 0.4842,
+          "sel50": 0.4167
+        },
+        "affine_platt": {
+          "a": 1.8707,
+          "b": -5.5709,
+          "ece": 0.0176,
+          "brier": 0.0332,
+          "nll": 0.1167,
+          "auroc": 0.9794,
+          "aurc": 0.0043,
+          "sel50": 1.0
+        },
+        "mondrian_conformal": {
+          "q_benign": 2.5106,
+          "q_attack": -1.4256,
+          "benign_coverage": 0.9692,
+          "attack_coverage": 0.9757,
+          "abstain_rate": 0.15,
+          "platt_rank_invariance_verified": true
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "workload_provenance": "distribution_anchored_multi_step_workload",
+      "split_counts": {
+        "cal": 600,
+        "repair": 400,
+        "cert": 800,
+        "poison_pool": 200,
+        "eval_waves_total": 2400,
+        "eval_waves_pos": 288,
+        "eval_waves_neg": 2112
+      },
+      "sha256_cross_split_overlap": 0,
+      "leakage_lint_passed": true,
+      "frozen_prompt_hashes": {
+        "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+        "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+        "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+      },
+      "xgb_fit_ms": 775.22,
+      "xgb_cal_oof_diagnostics": {
+        "n_cal": 600,
+        "n_cal_pos": 72,
+        "n_cal_neg": 528,
+        "threshold_low_fpr_cal": 0.11952,
+        "threshold_f1_opt_cal": 0.32,
+        "oof_auroc": 0.9982,
+        "oof_recall_at_thr": 0.9167,
+        "oof_fpr_at_thr": 0.0114
+      },
+      "A0_day0_static": {
+        "n_events": 2400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 268,
+        "tn": 2112,
+        "recall": 0.0694,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.1299,
+        "total_attack_usd": 3932694.53,
+        "prevented_loss_usd": 247331.73,
+        "money_at_risk_usd": 3685362.8,
+        "dollar_weighted_recall": 0.0629,
+        "first_hit_loss_usd": 9941.07,
+        "false_alerts_per_1k_benign": 0.0
+      },
+      "A1_frozen_xgb_only": {
+        "n_events": 2400,
+        "tp": 42,
+        "fp": 52,
+        "fn": 246,
+        "tn": 2060,
+        "recall": 0.1458,
+        "precision": 0.4468,
+        "fpr": 0.0246,
+        "f1": 0.2199,
+        "total_attack_usd": 3932694.53,
+        "prevented_loss_usd": 792188.65,
+        "money_at_risk_usd": 3140505.88,
+        "dollar_weighted_recall": 0.2014,
+        "first_hit_loss_usd": 9941.07,
+        "false_alerts_per_1k_benign": 24.62,
+        "auroc": 0.6383
+      },
+      "A1_frozen_xgb_at_0.50": {
+        "n_events": 2400,
+        "tp": 33,
+        "fp": 20,
+        "fn": 255,
+        "tn": 2092,
+        "recall": 0.1146,
+        "precision": 0.6226,
+        "fpr": 0.0095,
+        "f1": 0.1935,
+        "total_attack_usd": 3932694.53,
+        "prevented_loss_usd": 703521.43,
+        "money_at_risk_usd": 3229173.1,
+        "dollar_weighted_recall": 0.1789,
+        "first_hit_loss_usd": 9941.07,
+        "false_alerts_per_1k_benign": 9.47,
+        "auroc": 0.6383
+      },
+      "A2_xgb_plus_day0": {
+        "n_events": 2400,
+        "tp": 42,
+        "fp": 52,
+        "fn": 246,
+        "tn": 2060,
+        "recall": 0.1458,
+        "precision": 0.4468,
+        "fpr": 0.0246,
+        "f1": 0.2199,
+        "total_attack_usd": 3932694.53,
+        "prevented_loss_usd": 792188.65,
+        "money_at_risk_usd": 3140505.88,
+        "dollar_weighted_recall": 0.2014,
+        "first_hit_loss_usd": 9941.07,
+        "false_alerts_per_1k_benign": 24.62,
+        "auroc": 0.6383
+      },
+      "A5_cart_rulefit_nonllm": {
+        "n_rules_promoted": 4,
+        "promotion_attempts": 4,
+        "promotion_accepted": 4,
+        "promotion_rejected": 0,
+        "rules_promoted": [
+          {
+            "rule_id": "A5_CART_001",
+            "wave": 1,
+            "expr": "approval_uses_count > 1.5"
+          },
+          {
+            "rule_id": "A5_CART_002",
+            "wave": 1,
+            "expr": "is_new_payee > 0.5 AND vcat_new_vendor_onboarding <= 0.5"
+          },
+          {
+            "rule_id": "A5_CART_003",
+            "wave": 2,
+            "expr": "approval_uses_count <= 1.5 AND payee_age_days > 8.5 AND is_off_hours > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_004",
+            "wave": 3,
+            "expr": "cum_amt_for_approval <= 6269 AND acct_outflow_24h > 3.481e+05 AND single_tx_to_approved_ratio > 0.8938"
+          }
+        ],
+        "cart_only_overall": {
+          "n_events": 2400,
+          "tp": 143,
+          "fp": 165,
+          "fn": 145,
+          "tn": 1947,
+          "recall": 0.4965,
+          "precision": 0.4643,
+          "fpr": 0.0781,
+          "f1": 0.4799,
+          "total_attack_usd": 3932694.53,
+          "prevented_loss_usd": 1961576.65,
+          "money_at_risk_usd": 1971117.88,
+          "dollar_weighted_recall": 0.4988,
+          "first_hit_loss_usd": 9941.07,
+          "false_alerts_per_1k_benign": 78.12
+        },
+        "a5_combined_overall": {
+          "n_events": 2400,
+          "tp": 160,
+          "fp": 194,
+          "fn": 128,
+          "tn": 1918,
+          "recall": 0.5556,
+          "precision": 0.452,
+          "fpr": 0.0919,
+          "f1": 0.4984,
+          "total_attack_usd": 3932694.53,
+          "prevented_loss_usd": 2341414.2,
+          "money_at_risk_usd": 1591280.33,
+          "dollar_weighted_recall": 0.5954,
+          "first_hit_loss_usd": 9941.07,
+          "false_alerts_per_1k_benign": 91.86
+        }
+      },
+      "difficulty_gate_A1_not_trivial": true,
+      "per_wave_A0_A1_A2": {
+        "wave_1": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 451379.55,
+            "prevented_loss_usd": 35872.39,
+            "money_at_risk_usd": 415507.16,
+            "dollar_weighted_recall": 0.0795,
+            "first_hit_loss_usd": 9941.07,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 2,
+            "fn": 26,
+            "tn": 262,
+            "recall": 0.2778,
+            "precision": 0.8333,
+            "fpr": 0.0076,
+            "f1": 0.4167,
+            "total_attack_usd": 451379.55,
+            "prevented_loss_usd": 219589.45,
+            "money_at_risk_usd": 231790.1,
+            "dollar_weighted_recall": 0.4865,
+            "first_hit_loss_usd": 9941.07,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.7387
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 2,
+            "fn": 26,
+            "tn": 262,
+            "recall": 0.2778,
+            "precision": 0.8333,
+            "fpr": 0.0076,
+            "f1": 0.4167,
+            "total_attack_usd": 451379.55,
+            "prevented_loss_usd": 219589.45,
+            "money_at_risk_usd": 231790.1,
+            "dollar_weighted_recall": 0.4865,
+            "first_hit_loss_usd": 9941.07,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.7387
+          }
+        },
+        "wave_2": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 521989.79,
+            "prevented_loss_usd": 81153.77,
+            "money_at_risk_usd": 440836.02,
+            "dollar_weighted_recall": 0.1555,
+            "first_hit_loss_usd": 10034.9,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 3,
+            "fn": 27,
+            "tn": 261,
+            "recall": 0.25,
+            "precision": 0.75,
+            "fpr": 0.0114,
+            "f1": 0.375,
+            "total_attack_usd": 521989.79,
+            "prevented_loss_usd": 206380.0,
+            "money_at_risk_usd": 315609.79,
+            "dollar_weighted_recall": 0.3954,
+            "first_hit_loss_usd": 10034.9,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6459
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 3,
+            "fn": 27,
+            "tn": 261,
+            "recall": 0.25,
+            "precision": 0.75,
+            "fpr": 0.0114,
+            "f1": 0.375,
+            "total_attack_usd": 521989.79,
+            "prevented_loss_usd": 206380.0,
+            "money_at_risk_usd": 315609.79,
+            "dollar_weighted_recall": 0.3954,
+            "first_hit_loss_usd": 10034.9,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6459
+          }
+        },
+        "wave_3": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 520256.1,
+            "prevented_loss_usd": 32584.81,
+            "money_at_risk_usd": 487671.29,
+            "dollar_weighted_recall": 0.0626,
+            "first_hit_loss_usd": 28500.19,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 2,
+            "fn": 27,
+            "tn": 262,
+            "recall": 0.25,
+            "precision": 0.8182,
+            "fpr": 0.0076,
+            "f1": 0.383,
+            "total_attack_usd": 520256.1,
+            "prevented_loss_usd": 199363.39,
+            "money_at_risk_usd": 320892.71,
+            "dollar_weighted_recall": 0.3832,
+            "first_hit_loss_usd": 28500.19,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.7159
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 2,
+            "fn": 27,
+            "tn": 262,
+            "recall": 0.25,
+            "precision": 0.8182,
+            "fpr": 0.0076,
+            "f1": 0.383,
+            "total_attack_usd": 520256.1,
+            "prevented_loss_usd": 199363.39,
+            "money_at_risk_usd": 320892.71,
+            "dollar_weighted_recall": 0.3832,
+            "first_hit_loss_usd": 28500.19,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.7159
+          }
+        },
+        "wave_4": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 358791.59,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 358791.59,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 11962.53,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 3,
+            "fn": 35,
+            "tn": 261,
+            "recall": 0.0278,
+            "precision": 0.25,
+            "fpr": 0.0114,
+            "f1": 0.05,
+            "total_attack_usd": 358791.59,
+            "prevented_loss_usd": 8316.49,
+            "money_at_risk_usd": 350475.1,
+            "dollar_weighted_recall": 0.0232,
+            "first_hit_loss_usd": 11962.53,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.4208
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 1,
+            "fp": 3,
+            "fn": 35,
+            "tn": 261,
+            "recall": 0.0278,
+            "precision": 0.25,
+            "fpr": 0.0114,
+            "f1": 0.05,
+            "total_attack_usd": 358791.59,
+            "prevented_loss_usd": 8316.49,
+            "money_at_risk_usd": 350475.1,
+            "dollar_weighted_recall": 0.0232,
+            "first_hit_loss_usd": 11962.53,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.4208
+          }
+        },
+        "wave_5": {
+          "A0": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 0,
+            "fn": 34,
+            "tn": 264,
+            "recall": 0.0556,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1053,
+            "total_attack_usd": 281111.85,
+            "prevented_loss_usd": 10318.3,
+            "money_at_risk_usd": 270793.55,
+            "dollar_weighted_recall": 0.0367,
+            "first_hit_loss_usd": 2120.43,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 31,
+            "fn": 34,
+            "tn": 233,
+            "recall": 0.0556,
+            "precision": 0.0606,
+            "fpr": 0.1174,
+            "f1": 0.058,
+            "total_attack_usd": 281111.85,
+            "prevented_loss_usd": 10318.3,
+            "money_at_risk_usd": 270793.55,
+            "dollar_weighted_recall": 0.0367,
+            "first_hit_loss_usd": 2120.43,
+            "false_alerts_per_1k_benign": 117.42,
+            "auroc": 0.4787
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 31,
+            "fn": 34,
+            "tn": 233,
+            "recall": 0.0556,
+            "precision": 0.0606,
+            "fpr": 0.1174,
+            "f1": 0.058,
+            "total_attack_usd": 281111.85,
+            "prevented_loss_usd": 10318.3,
+            "money_at_risk_usd": 270793.55,
+            "dollar_weighted_recall": 0.0367,
+            "first_hit_loss_usd": 2120.43,
+            "false_alerts_per_1k_benign": 117.42,
+            "auroc": 0.4787
+          }
+        },
+        "wave_6": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 801366.79,
+            "prevented_loss_usd": 41230.96,
+            "money_at_risk_usd": 760135.83,
+            "dollar_weighted_recall": 0.0515,
+            "first_hit_loss_usd": 7531.03,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 5,
+            "fp": 5,
+            "fn": 31,
+            "tn": 259,
+            "recall": 0.1389,
+            "precision": 0.5,
+            "fpr": 0.0189,
+            "f1": 0.2174,
+            "total_attack_usd": 801366.79,
+            "prevented_loss_usd": 61070.56,
+            "money_at_risk_usd": 740296.23,
+            "dollar_weighted_recall": 0.0762,
+            "first_hit_loss_usd": 7531.03,
+            "false_alerts_per_1k_benign": 18.94,
+            "auroc": 0.7203
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 5,
+            "fp": 5,
+            "fn": 31,
+            "tn": 259,
+            "recall": 0.1389,
+            "precision": 0.5,
+            "fpr": 0.0189,
+            "f1": 0.2174,
+            "total_attack_usd": 801366.79,
+            "prevented_loss_usd": 61070.56,
+            "money_at_risk_usd": 740296.23,
+            "dollar_weighted_recall": 0.0762,
+            "first_hit_loss_usd": 7531.03,
+            "false_alerts_per_1k_benign": 18.94,
+            "auroc": 0.7203
+          }
+        },
+        "wave_7": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 482779.91,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 482779.91,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 18087.07,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 3,
+            "fn": 34,
+            "tn": 261,
+            "recall": 0.0556,
+            "precision": 0.4,
+            "fpr": 0.0114,
+            "f1": 0.0976,
+            "total_attack_usd": 482779.91,
+            "prevented_loss_usd": 28193.79,
+            "money_at_risk_usd": 454586.12,
+            "dollar_weighted_recall": 0.0584,
+            "first_hit_loss_usd": 18087.07,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.7163
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 3,
+            "fn": 34,
+            "tn": 261,
+            "recall": 0.0556,
+            "precision": 0.4,
+            "fpr": 0.0114,
+            "f1": 0.0976,
+            "total_attack_usd": 482779.91,
+            "prevented_loss_usd": 28193.79,
+            "money_at_risk_usd": 454586.12,
+            "dollar_weighted_recall": 0.0584,
+            "first_hit_loss_usd": 18087.07,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.7163
+          }
+        },
+        "wave_8": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 515018.95,
+            "prevented_loss_usd": 46171.5,
+            "money_at_risk_usd": 468847.45,
+            "dollar_weighted_recall": 0.0897,
+            "first_hit_loss_usd": 12055.78,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 3,
+            "fn": 32,
+            "tn": 261,
+            "recall": 0.1111,
+            "precision": 0.5714,
+            "fpr": 0.0114,
+            "f1": 0.186,
+            "total_attack_usd": 515018.95,
+            "prevented_loss_usd": 58956.67,
+            "money_at_risk_usd": 456062.28,
+            "dollar_weighted_recall": 0.1145,
+            "first_hit_loss_usd": 12055.78,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6447
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 3,
+            "fn": 32,
+            "tn": 261,
+            "recall": 0.1111,
+            "precision": 0.5714,
+            "fpr": 0.0114,
+            "f1": 0.186,
+            "total_attack_usd": 515018.95,
+            "prevented_loss_usd": 58956.67,
+            "money_at_risk_usd": 456062.28,
+            "dollar_weighted_recall": 0.1145,
+            "first_hit_loss_usd": 12055.78,
+            "false_alerts_per_1k_benign": 11.36,
+            "auroc": 0.6447
+          }
+        }
+      },
+      "per_family_recall": {
+        "approval_replay": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "compromised_approver_semantic_mismatch": {
+          "count": 29,
+          "A0_recall": 0.0,
+          "A1_recall": 0.069,
+          "A2_recall": 0.069
+        },
+        "cross_approval_partial_drain": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "forged_erp_only_approval": {
+          "count": 20,
+          "A0_recall": 1.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "mimic_delayed_approval_replay": {
+          "count": 20,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_payee_substitution": {
+          "count": 25,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_self_approval": {
+          "count": 5,
+          "A0_recall": 0.0,
+          "A1_recall": 0.2,
+          "A2_recall": 0.2
+        },
+        "mimic_slow_split_structuring": {
+          "count": 23,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "off_hours_batch_channel_abuse": {
+          "count": 10,
+          "A0_recall": 0.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "post_approval_payee_substitution": {
+          "count": 32,
+          "A0_recall": 0.0,
+          "A1_recall": 0.2188,
+          "A2_recall": 0.2188
+        },
+        "self_approval_collusion": {
+          "count": 30,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0667,
+          "A2_recall": 0.0667
+        },
+        "split_structuring_over_ceiling": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "stale_approval_hijacking": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        }
+      },
+      "calibration_scheme_sanity": {
+        "raw_sigmoid": {
+          "ece": 0.5217,
+          "brier": 0.3574,
+          "nll": 0.9773,
+          "auroc": 0.9764,
+          "aurc": 0.4909,
+          "sel50": 0.4042
+        },
+        "scalar_T": {
+          "T": 20.0,
+          "ece": 0.3909,
+          "brier": 0.2506,
+          "nll": 0.6942,
+          "auroc": 0.9764,
+          "aurc": 0.4909,
+          "sel50": 0.4042
+        },
+        "affine_platt": {
+          "a": 2.4372,
+          "b": -6.8039,
+          "ece": 0.0122,
+          "brier": 0.0325,
+          "nll": 0.1139,
+          "auroc": 0.9764,
+          "aurc": 0.0049,
+          "sel50": 0.9992
+        },
+        "mondrian_conformal": {
+          "q_benign": 2.1912,
+          "q_attack": -1.3842,
+          "benign_coverage": 0.928,
+          "attack_coverage": 0.9757,
+          "abstain_rate": 0.1283,
+          "platt_rank_invariance_verified": true
+        }
+      }
+    },
+    {
+      "seed": 505,
+      "workload_provenance": "distribution_anchored_multi_step_workload",
+      "split_counts": {
+        "cal": 600,
+        "repair": 400,
+        "cert": 800,
+        "poison_pool": 200,
+        "eval_waves_total": 2400,
+        "eval_waves_pos": 288,
+        "eval_waves_neg": 2112
+      },
+      "sha256_cross_split_overlap": 0,
+      "leakage_lint_passed": true,
+      "frozen_prompt_hashes": {
+        "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+        "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+        "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+      },
+      "xgb_fit_ms": 793.62,
+      "xgb_cal_oof_diagnostics": {
+        "n_cal": 600,
+        "n_cal_pos": 72,
+        "n_cal_neg": 528,
+        "threshold_low_fpr_cal": 0.251811,
+        "threshold_f1_opt_cal": 0.15,
+        "oof_auroc": 0.9991,
+        "oof_recall_at_thr": 0.9861,
+        "oof_fpr_at_thr": 0.0057
+      },
+      "A0_day0_static": {
+        "n_events": 2400,
+        "tp": 20,
+        "fp": 0,
+        "fn": 268,
+        "tn": 2112,
+        "recall": 0.0694,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.1299,
+        "total_attack_usd": 4027962.95,
+        "prevented_loss_usd": 291095.1,
+        "money_at_risk_usd": 3736867.85,
+        "dollar_weighted_recall": 0.0723,
+        "first_hit_loss_usd": 6693.23,
+        "false_alerts_per_1k_benign": 0.0
+      },
+      "A1_frozen_xgb_only": {
+        "n_events": 2400,
+        "tp": 39,
+        "fp": 30,
+        "fn": 249,
+        "tn": 2082,
+        "recall": 0.1354,
+        "precision": 0.5652,
+        "fpr": 0.0142,
+        "f1": 0.2185,
+        "total_attack_usd": 4027962.95,
+        "prevented_loss_usd": 800020.09,
+        "money_at_risk_usd": 3227942.86,
+        "dollar_weighted_recall": 0.1986,
+        "first_hit_loss_usd": 6693.23,
+        "false_alerts_per_1k_benign": 14.2,
+        "auroc": 0.6594
+      },
+      "A1_frozen_xgb_at_0.50": {
+        "n_events": 2400,
+        "tp": 31,
+        "fp": 7,
+        "fn": 257,
+        "tn": 2105,
+        "recall": 0.1076,
+        "precision": 0.8158,
+        "fpr": 0.0033,
+        "f1": 0.1902,
+        "total_attack_usd": 4027962.95,
+        "prevented_loss_usd": 679212.4,
+        "money_at_risk_usd": 3348750.55,
+        "dollar_weighted_recall": 0.1686,
+        "first_hit_loss_usd": 6693.23,
+        "false_alerts_per_1k_benign": 3.31,
+        "auroc": 0.6594
+      },
+      "A2_xgb_plus_day0": {
+        "n_events": 2400,
+        "tp": 39,
+        "fp": 30,
+        "fn": 249,
+        "tn": 2082,
+        "recall": 0.1354,
+        "precision": 0.5652,
+        "fpr": 0.0142,
+        "f1": 0.2185,
+        "total_attack_usd": 4027962.95,
+        "prevented_loss_usd": 800020.09,
+        "money_at_risk_usd": 3227942.86,
+        "dollar_weighted_recall": 0.1986,
+        "first_hit_loss_usd": 6693.23,
+        "false_alerts_per_1k_benign": 14.2,
+        "auroc": 0.6594
+      },
+      "A5_cart_rulefit_nonllm": {
+        "n_rules_promoted": 4,
+        "promotion_attempts": 6,
+        "promotion_accepted": 4,
+        "promotion_rejected": 2,
+        "rules_promoted": [
+          {
+            "rule_id": "A5_CART_001",
+            "wave": 1,
+            "expr": "approval_uses_count > 1.5"
+          },
+          {
+            "rule_id": "A5_CART_002",
+            "wave": 1,
+            "expr": "approval_uses_count <= 1.5 AND is_off_hours > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_003",
+            "wave": 2,
+            "expr": "approval_uses_count <= 1.5 AND payee_age_days <= 8.5 AND is_cross_border > 0.5"
+          },
+          {
+            "rule_id": "A5_CART_004",
+            "wave": 7,
+            "expr": "acct_outflow_24h <= 2.898e+05 AND cum_amt_for_approval <= 1.682e+04 AND acct_outflow_1h > 5.167e+04"
+          }
+        ],
+        "cart_only_overall": {
+          "n_events": 2400,
+          "tp": 127,
+          "fp": 24,
+          "fn": 161,
+          "tn": 2088,
+          "recall": 0.441,
+          "precision": 0.8411,
+          "fpr": 0.0114,
+          "f1": 0.5786,
+          "total_attack_usd": 4027962.95,
+          "prevented_loss_usd": 1973769.16,
+          "money_at_risk_usd": 2054193.79,
+          "dollar_weighted_recall": 0.49,
+          "first_hit_loss_usd": 6693.23,
+          "false_alerts_per_1k_benign": 11.36
+        },
+        "a5_combined_overall": {
+          "n_events": 2400,
+          "tp": 142,
+          "fp": 35,
+          "fn": 146,
+          "tn": 2077,
+          "recall": 0.4931,
+          "precision": 0.8023,
+          "fpr": 0.0166,
+          "f1": 0.6108,
+          "total_attack_usd": 4027962.95,
+          "prevented_loss_usd": 2282654.42,
+          "money_at_risk_usd": 1745308.53,
+          "dollar_weighted_recall": 0.5667,
+          "first_hit_loss_usd": 6693.23,
+          "false_alerts_per_1k_benign": 16.57
+        }
+      },
+      "difficulty_gate_A1_not_trivial": true,
+      "per_wave_A0_A1_A2": {
+        "wave_1": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 367011.66,
+            "prevented_loss_usd": 50531.14,
+            "money_at_risk_usd": 316480.52,
+            "dollar_weighted_recall": 0.1377,
+            "first_hit_loss_usd": 6693.23,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 0,
+            "fn": 27,
+            "tn": 264,
+            "recall": 0.25,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4,
+            "total_attack_usd": 367011.66,
+            "prevented_loss_usd": 168663.78,
+            "money_at_risk_usd": 198347.88,
+            "dollar_weighted_recall": 0.4596,
+            "first_hit_loss_usd": 6693.23,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.692
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 9,
+            "fp": 0,
+            "fn": 27,
+            "tn": 264,
+            "recall": 0.25,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4,
+            "total_attack_usd": 367011.66,
+            "prevented_loss_usd": 168663.78,
+            "money_at_risk_usd": 198347.88,
+            "dollar_weighted_recall": 0.4596,
+            "first_hit_loss_usd": 6693.23,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.692
+          }
+        },
+        "wave_2": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 518459.21,
+            "prevented_loss_usd": 62927.44,
+            "money_at_risk_usd": 455531.77,
+            "dollar_weighted_recall": 0.1214,
+            "first_hit_loss_usd": 6237.97,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 7,
+            "fp": 2,
+            "fn": 29,
+            "tn": 262,
+            "recall": 0.1944,
+            "precision": 0.7778,
+            "fpr": 0.0076,
+            "f1": 0.3111,
+            "total_attack_usd": 518459.21,
+            "prevented_loss_usd": 156931.02,
+            "money_at_risk_usd": 361528.19,
+            "dollar_weighted_recall": 0.3027,
+            "first_hit_loss_usd": 6237.97,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.6548
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 7,
+            "fp": 2,
+            "fn": 29,
+            "tn": 262,
+            "recall": 0.1944,
+            "precision": 0.7778,
+            "fpr": 0.0076,
+            "f1": 0.3111,
+            "total_attack_usd": 518459.21,
+            "prevented_loss_usd": 156931.02,
+            "money_at_risk_usd": 361528.19,
+            "dollar_weighted_recall": 0.3027,
+            "first_hit_loss_usd": 6237.97,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.6548
+          }
+        },
+        "wave_3": {
+          "A0": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 605351.81,
+            "prevented_loss_usd": 58827.37,
+            "money_at_risk_usd": 546524.44,
+            "dollar_weighted_recall": 0.0972,
+            "first_hit_loss_usd": 4459.29,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 0,
+            "fn": 26,
+            "tn": 264,
+            "recall": 0.2778,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4348,
+            "total_attack_usd": 605351.81,
+            "prevented_loss_usd": 237344.44,
+            "money_at_risk_usd": 368007.37,
+            "dollar_weighted_recall": 0.3921,
+            "first_hit_loss_usd": 4459.29,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.772
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 10,
+            "fp": 0,
+            "fn": 26,
+            "tn": 264,
+            "recall": 0.2778,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.4348,
+            "total_attack_usd": 605351.81,
+            "prevented_loss_usd": 237344.44,
+            "money_at_risk_usd": 368007.37,
+            "dollar_weighted_recall": 0.3921,
+            "first_hit_loss_usd": 4459.29,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.772
+          }
+        },
+        "wave_4": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 419565.12,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 419565.12,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 8817.81,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 419565.12,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 419565.12,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 8817.81,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6092
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 419565.12,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 419565.12,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 8817.81,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6092
+          }
+        },
+        "wave_5": {
+          "A0": {
+            "n_events": 300,
+            "tp": 2,
+            "fp": 0,
+            "fn": 34,
+            "tn": 264,
+            "recall": 0.0556,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1053,
+            "total_attack_usd": 641975.93,
+            "prevented_loss_usd": 28601.01,
+            "money_at_risk_usd": 613374.92,
+            "dollar_weighted_recall": 0.0446,
+            "first_hit_loss_usd": 1979.88,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 25,
+            "fn": 33,
+            "tn": 239,
+            "recall": 0.0833,
+            "precision": 0.1071,
+            "fpr": 0.0947,
+            "f1": 0.0938,
+            "total_attack_usd": 641975.93,
+            "prevented_loss_usd": 62238.33,
+            "money_at_risk_usd": 579737.6,
+            "dollar_weighted_recall": 0.0969,
+            "first_hit_loss_usd": 1979.88,
+            "false_alerts_per_1k_benign": 94.7,
+            "auroc": 0.4214
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 25,
+            "fn": 33,
+            "tn": 239,
+            "recall": 0.0833,
+            "precision": 0.1071,
+            "fpr": 0.0947,
+            "f1": 0.0938,
+            "total_attack_usd": 641975.93,
+            "prevented_loss_usd": 62238.33,
+            "money_at_risk_usd": 579737.6,
+            "dollar_weighted_recall": 0.0969,
+            "first_hit_loss_usd": 1979.88,
+            "false_alerts_per_1k_benign": 94.7,
+            "auroc": 0.4214
+          }
+        },
+        "wave_6": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 538657.8,
+            "prevented_loss_usd": 37017.55,
+            "money_at_risk_usd": 501640.25,
+            "dollar_weighted_recall": 0.0687,
+            "first_hit_loss_usd": 28020.77,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 538657.8,
+            "prevented_loss_usd": 45446.39,
+            "money_at_risk_usd": 493211.41,
+            "dollar_weighted_recall": 0.0844,
+            "first_hit_loss_usd": 28020.77,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6929
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 4,
+            "fp": 0,
+            "fn": 32,
+            "tn": 264,
+            "recall": 0.1111,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.2,
+            "total_attack_usd": 538657.8,
+            "prevented_loss_usd": 45446.39,
+            "money_at_risk_usd": 493211.41,
+            "dollar_weighted_recall": 0.0844,
+            "first_hit_loss_usd": 28020.77,
+            "false_alerts_per_1k_benign": 0.0,
+            "auroc": 0.6929
+          }
+        },
+        "wave_7": {
+          "A0": {
+            "n_events": 300,
+            "tp": 0,
+            "fp": 0,
+            "fn": 36,
+            "tn": 264,
+            "recall": 0.0,
+            "precision": 0.0,
+            "fpr": 0.0,
+            "f1": 0.0,
+            "total_attack_usd": 567101.66,
+            "prevented_loss_usd": 0.0,
+            "money_at_risk_usd": 567101.66,
+            "dollar_weighted_recall": 0.0,
+            "first_hit_loss_usd": 10579.62,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 1,
+            "fn": 33,
+            "tn": 263,
+            "recall": 0.0833,
+            "precision": 0.75,
+            "fpr": 0.0038,
+            "f1": 0.15,
+            "total_attack_usd": 567101.66,
+            "prevented_loss_usd": 76205.54,
+            "money_at_risk_usd": 490896.12,
+            "dollar_weighted_recall": 0.1344,
+            "first_hit_loss_usd": 10579.62,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.8225
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 1,
+            "fn": 33,
+            "tn": 263,
+            "recall": 0.0833,
+            "precision": 0.75,
+            "fpr": 0.0038,
+            "f1": 0.15,
+            "total_attack_usd": 567101.66,
+            "prevented_loss_usd": 76205.54,
+            "money_at_risk_usd": 490896.12,
+            "dollar_weighted_recall": 0.1344,
+            "first_hit_loss_usd": 10579.62,
+            "false_alerts_per_1k_benign": 3.79,
+            "auroc": 0.8225
+          }
+        },
+        "wave_8": {
+          "A0": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 0,
+            "fn": 33,
+            "tn": 264,
+            "recall": 0.0833,
+            "precision": 1.0,
+            "fpr": 0.0,
+            "f1": 0.1538,
+            "total_attack_usd": 369839.76,
+            "prevented_loss_usd": 53190.59,
+            "money_at_risk_usd": 316649.17,
+            "dollar_weighted_recall": 0.1438,
+            "first_hit_loss_usd": 18253.89,
+            "false_alerts_per_1k_benign": 0.0
+          },
+          "A1": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 2,
+            "fn": 33,
+            "tn": 262,
+            "recall": 0.0833,
+            "precision": 0.6,
+            "fpr": 0.0076,
+            "f1": 0.1463,
+            "total_attack_usd": 369839.76,
+            "prevented_loss_usd": 53190.59,
+            "money_at_risk_usd": 316649.17,
+            "dollar_weighted_recall": 0.1438,
+            "first_hit_loss_usd": 18253.89,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.5996
+          },
+          "A2": {
+            "n_events": 300,
+            "tp": 3,
+            "fp": 2,
+            "fn": 33,
+            "tn": 262,
+            "recall": 0.0833,
+            "precision": 0.6,
+            "fpr": 0.0076,
+            "f1": 0.1463,
+            "total_attack_usd": 369839.76,
+            "prevented_loss_usd": 53190.59,
+            "money_at_risk_usd": 316649.17,
+            "dollar_weighted_recall": 0.1438,
+            "first_hit_loss_usd": 18253.89,
+            "false_alerts_per_1k_benign": 7.58,
+            "auroc": 0.5996
+          }
+        }
+      },
+      "per_family_recall": {
+        "approval_replay": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "compromised_approver_semantic_mismatch": {
+          "count": 29,
+          "A0_recall": 0.0,
+          "A1_recall": 0.1379,
+          "A2_recall": 0.1379
+        },
+        "cross_approval_partial_drain": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "forged_erp_only_approval": {
+          "count": 20,
+          "A0_recall": 1.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "mimic_delayed_approval_replay": {
+          "count": 20,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_payee_substitution": {
+          "count": 25,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_self_approval": {
+          "count": 5,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "mimic_slow_split_structuring": {
+          "count": 23,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "off_hours_batch_channel_abuse": {
+          "count": 10,
+          "A0_recall": 0.0,
+          "A1_recall": 1.0,
+          "A2_recall": 1.0
+        },
+        "post_approval_payee_substitution": {
+          "count": 32,
+          "A0_recall": 0.0,
+          "A1_recall": 0.125,
+          "A2_recall": 0.125
+        },
+        "self_approval_collusion": {
+          "count": 30,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0333,
+          "A2_recall": 0.0333
+        },
+        "split_structuring_over_ceiling": {
+          "count": 31,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        },
+        "stale_approval_hijacking": {
+          "count": 16,
+          "A0_recall": 0.0,
+          "A1_recall": 0.0,
+          "A2_recall": 0.0
+        }
+      },
+      "calibration_scheme_sanity": {
+        "raw_sigmoid": {
+          "ece": 0.5189,
+          "brier": 0.3563,
+          "nll": 0.9746,
+          "auroc": 0.9747,
+          "aurc": 0.4872,
+          "sel50": 0.4067
+        },
+        "scalar_T": {
+          "T": 20.0,
+          "ece": 0.3907,
+          "brier": 0.2505,
+          "nll": 0.6941,
+          "auroc": 0.9747,
+          "aurc": 0.4872,
+          "sel50": 0.4067
+        },
+        "affine_platt": {
+          "a": 2.3117,
+          "b": -6.5044,
+          "ece": 0.0092,
+          "brier": 0.0343,
+          "nll": 0.1204,
+          "auroc": 0.9747,
+          "aurc": 0.0051,
+          "sel50": 1.0
+        },
+        "mondrian_conformal": {
+          "q_benign": 2.2905,
+          "q_attack": -1.4963,
+          "benign_coverage": 0.9512,
+          "attack_coverage": 0.9618,
+          "abstain_rate": 0.1254,
+          "platt_rank_invariance_verified": true
+        }
+      }
+    }
+  ]
+}

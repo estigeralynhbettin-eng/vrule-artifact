@@ -1,0 +1,194 @@
+{
+  "schema_version": "phase6_scale_v1",
+  "generated_utc": "2026-12-26T17:44:21.941621+00:00",
+  "git_head": "86b487e64a3c34ed689a610ac29d9d5b90559410",
+  "zero_local_gpu_enforced": true,
+  "frozen_prompt_hashes_verified": true,
+  "frozen_prompt_hashes": {
+    "L1_SYSTEM_ONE_TRIAGE": "350dc69513a6f2d873c5fd759ff93f6c20c5029c9e6c7d467a367a01cabc3e49",
+    "L2_RULE_DISTILLATION": "dfeff8e64ed35d7771746debe9da600990c4b0de62df4d85d758f8c4cc36b4f0",
+    "L2_CEGIS_REPAIR": "3c27d07ca81db269c439e4f64be509adc18a53eb2f4d57a8a34b204e117c6e27"
+  },
+  "pre_registered_seeds_20": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313,
+    1414,
+    1515,
+    1616,
+    1717,
+    1818,
+    1919,
+    2020
+  ],
+  "reused_l1_cache_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "new_l1_seeds": [
+    606,
+    707,
+    808,
+    909,
+    1010,
+    1111,
+    1212,
+    1313,
+    1414,
+    1515,
+    1616,
+    1717,
+    1818,
+    1919,
+    2020
+  ],
+  "cross_family_l2_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "locked_models": {
+    "l1_primary": {
+      "provider": "deepseek",
+      "model_id": "deepseek-flash",
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "thinking_mode": "disabled",
+      "temperature": 1.0,
+      "max_tokens": 1,
+      "logprobs": true,
+      "top_logprobs": 5
+    },
+    "l2_primary": {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "thinking_mode": "disabled",
+      "reasoning_effort": null,
+      "temperature": 0.0,
+      "max_tokens": 4096,
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+    },
+    "l2_cross_family_gemini": {
+      "provider": "gemini",
+      "model_id": "gemini-4-helium",
+      "returned_model": "gemini-helium",
+      "thinking_mode": "LOW",
+      "max_tokens": 4096,
+      "available": true
+    },
+    "l2_cross_family_glm": {
+      "provider": "glm",
+      "model_id": "glm-5.3",
+      "available": true,
+      "returned_model": "glm-5.3",
+      "thinking_mode": "enabled",
+      "reasoning_effort": "low",
+      "max_tokens": 8192,
+      "note": "glm-5.3 is an always-thinking model (HTTP 400 if thinking=disabled); uses reasoning_effort=low and max_tokens=8192."
+    }
+  },
+  "protocol_hyperparameters": {
+    "eps_rule_standard": 0.005,
+    "eps_set_standard": 0.01,
+    "eps_rule_enum_plus": 0.004,
+    "eps_set_enum_plus": 0.008,
+    "alpha_cert": 0.05,
+    "cegis_k": 2,
+    "qt_tau_cool": 2,
+    "qt_theta_quar": 0.02,
+    "qt_theta_repromote": 0.005,
+    "oob_delay_sec": 300.0,
+    "reconcile_delay_sec": 86400.0,
+    "eta_0_baseline": 0.01,
+    "eta_w3_poison": 0.15,
+    "expected_loss_hold_usd": 5000.0,
+    "global_cb_cap_usd": 250000.0,
+    "global_cb_new_payee_usd": 50000.0,
+    "tiered_cb_caps_usd": {
+      "new_payee": 25000.0,
+      "offhours_unauth": 35000.0,
+      "estab_payee": 250000.0,
+      "global_backstop": 600000.0
+    },
+    "aci_a8_asym": {
+      "gamma_benign": 0.002,
+      "gamma_attack": 0.01,
+      "alpha_min": 0.01,
+      "alpha_max": 0.08
+    }
+  },
+  "l2_smoke_summary": {
+    "config_A_disabled": {
+      "json_valid_rate": 1.0,
+      "ast_valid_rate": 0.8,
+      "length_truncations": 0,
+      "empty_outputs": 0,
+      "mean_wall_ms": 780.6,
+      "completion_tokens_total": 1551,
+      "reasoning_tokens_total": 0
+    },
+    "config_B_enabled_low": {
+      "json_valid_rate": 0.9,
+      "ast_valid_rate": 0.9,
+      "length_truncations": 1,
+      "empty_outputs": 1,
+      "mean_wall_ms": 6477.1,
+      "completion_tokens_total": 16217,
+      "reasoning_tokens_total": 15132
+    }
+  },
+  "bpic2019_dataset": {
+    "ok": true,
+    "file_name": "BPI_Challenge_2019.xes",
+    "file_size_bytes": 728558522,
+    "expected_size_bytes": 728558522,
+    "sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+    "download_url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+    "download_mode": "already_cached",
+    "article_id": "12715853",
+    "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+    "license": "CC BY 4.0",
+    "available_files": [
+      {
+        "id": 24072995,
+        "name": "BPI_Challenge_2019.xes",
+        "size": 728558522,
+        "download_url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+        "supplied_md5": "4eb909242351193a61e1c15b9c3cc814"
+      }
+    ]
+  },
+  "models_probe_summary": {
+    "deepseek": {
+      "ok": true,
+      "route": "direct",
+      "n_models": 2
+    },
+    "gemini": {
+      "ok": true,
+      "route": "system_proxy",
+      "n_models": 50
+    },
+    "glm": {
+      "ok": true,
+      "route": "direct",
+      "n_models": 13
+    }
+  }
+}
