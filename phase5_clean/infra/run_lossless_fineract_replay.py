@@ -910,6 +910,7 @@ def main() -> int:
                     "--fineract-user", args.fineract_user,
                     "--fineract-password", args.fineract_password,
                     "--fineract-tenant", args.fineract_tenant,
+                    "--insecure-sandbox-tls",
                 ]
             )
         )

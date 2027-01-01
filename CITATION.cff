@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this artifact or code, please cite the VRULE manuscript and repository."
 title: "VRULE: A Pre-Signing Cross-Trust-Domain Payment Gate with Verified Rule Evolution for Programmatic Corporate Payments in Large Enterprises (Reproducibility Artifact)"
 type: software
-version: 1.0.0
-date-released: 2026-12-31
+version: 1.1.0
+date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/estigeralynhbettin-eng/vrule-artifact"
 url: "https://estigeralynhbettin-eng.github.io/vrule-artifact/"

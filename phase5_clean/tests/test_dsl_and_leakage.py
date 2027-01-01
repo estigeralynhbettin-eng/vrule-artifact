@@ -900,3 +900,110 @@ def test_zero_eval_and_zero_hardcoded_local_paths_in_engine() -> None:
     assert re.search(r"(?<![A-Za-z0-9_])[A-Za-z]:\\(?!n|t|r|\")", source) is None
     assert re.search(r"/mnt/[a-z]/", source) is None
     assert re.search(r"/home/[a-zA-Z0-9_]+/", source) is None
+
+
+# ---------------------------------------------------------------------------
+# 8. Manuscript Walkthrough Cases A/B/C & Proposition 1 1,000-Burst Fuzzing
+# ---------------------------------------------------------------------------
+
+
+def test_manuscript_cases_a_b_c_on_real_engine() -> None:
+    priv, pub = dsl.generate_oa_keypair()
+    t0 = _utc_ts(2026, 6, 10, 10, 0)
+    st = _base_state(t0)
+
+    # Case A: compromised ERP substitutes payee -> blocked at L1 pre-L2
+    apr_a = _make_signed_approval(priv, approval_id="OA-CASE-A", approved_payee="vendor_cloud", approved_amount=12_000.0, timestamp_t_a=t0 - 120.0)
+    pay_a = dsl.PaymentEvent(
+        tx_id="tx-case-a",
+        account_id="acct_main",
+        initiator="emp_alice",
+        payee="vendor_evil",
+        amount=12_000.0,
+        timestamp=t0,
+        approval_ref="OA-CASE-A",
+        xgb_score=0.002,
+    )
+    ctx_a = st.build_context(pay_a, apr_a, pub)
+    rule_a = dsl.CausalRule(
+        rule_id="CASE-A",
+        expr=dsl.BoolExpr.conj(
+            dsl.BoolExpr.from_atom("payee_substitution"),
+            dsl.BoolExpr.from_atom("payee_not_in_vendor_snapshot"),
+        ),
+    )
+    assert dsl.eval_ruleset([rule_a], ctx_a, stage="L0_PRE_L1").action == "DENY"
+
+    # Case B: draft rule blocks benign cloud batch; counterexample-tightened rule clears it
+    apr_b = _make_signed_approval(priv, approval_id="OA-CASE-B", approved_payee="vendor_cloud", approved_amount=15_000.0, timestamp_t_a=t0 - 120.0, batch_authorized=False)
+    pay_b = dsl.PaymentEvent(
+        tx_id="tx-case-b",
+        account_id="acct_main",
+        initiator="emp_alice",
+        payee="vendor_cloud",
+        amount=15_000.0,
+        timestamp=t0 + 10.0,
+        approval_ref="OA-CASE-B",
+        channel="batch",
+        xgb_score=0.001,
+    )
+    ctx_b = st.build_context(pay_b, apr_b, pub)
+    rule_b_draft = dsl.CausalRule(
+        rule_id="CASE-B-DRAFT",
+        expr=dsl.BoolExpr.conj(
+            dsl.BoolExpr.from_atom("categorical_in", field="vendor_category", values=["cloud_infra"], negate=False),
+            dsl.BoolExpr.from_atom("batch_channel_bypass", amount_threshold=10_000.0, require_unapproved_batch=True),
+        ),
+    )
+    rule_b_tight = dsl.CausalRule(
+        rule_id="CASE-B-TIGHT",
+        expr=dsl.BoolExpr.conj(
+            rule_b_draft.expr,
+            dsl.BoolExpr.from_atom("numeric_compare", field="xgb_score", op=">=", threshold=0.008),
+        ),
+    )
+    assert dsl.eval_ruleset([rule_b_draft], ctx_b, stage="L0_PRE_L1").action == "DENY"
+    assert dsl.eval_ruleset([rule_b_tight], ctx_b, stage="L0_PRE_L1").action == "PASS"
+
+    # Case C: valid signature & whitelisted payee, held out-of-band by L2 expected loss
+    breaker = dsl.OOBCircuitBreaker(c_cap=50_000.0, expected_loss_hold_threshold=5_000.0)
+    pay_c = dsl.PaymentEvent(
+        tx_id="tx-case-c",
+        account_id="acct_main",
+        initiator="emp_alice",
+        payee="vendor_cloud",
+        amount=30_000.0,
+        timestamp=t0 + 20.0,
+        approval_ref="OA-CASE-C",
+    )
+    dec_c = breaker.evaluate_and_route(
+        pay_c, st, dsl.RulesetDecision(matched=False, action="PASS", matched_rule_ids=()), l1_prob=0.85
+    )
+    assert dec_c.action == "HOLD_OOB"
+    assert dec_c.reason == "L1_COST_SENSITIVE_HOLD"
+
+
+def test_proposition_1_zero_recall_1000_randomized_bursts() -> None:
+    """Fuzz Proposition 1 across 1,000 randomized bursts with 0% L1/L2 recall."""
+    import random
+
+    rng = random.Random(20270101)
+    cap = 250_000.0
+    pass_l0 = dsl.RulesetDecision(matched=False, action="PASS", matched_rule_ids=())
+    for trial in range(1_000):
+        st = dsl.SidecarState(window_sec=3600.0, c_cap=cap, c_cap_new_payee=cap)
+        st.seed_known_payees("acct_fuzz", ["vendor_cloud"])
+        breaker = dsl.OOBCircuitBreaker(c_cap=cap, c_cap_new_payee=cap, expected_loss_hold_threshold=1e12)
+        base_t = 1_780_000_000.0 + trial * 10_000.0
+        arrival_ts = sorted(base_t + rng.uniform(0.0, 3599.0) for _ in range(15))
+        for i, cur_t in enumerate(arrival_ts):
+            ev = dsl.PaymentEvent(
+                tx_id=f"fuzz-{trial}-{i}",
+                account_id="acct_fuzz",
+                initiator="compromised_erp",
+                payee="vendor_cloud",
+                amount=round(rng.uniform(1_000.0, 120_000.0), 2),
+                timestamp=cur_t,
+            )
+            breaker.evaluate_and_route(ev, st, pass_l0, l1_prob=0.0, conformal_abstain=False)
+            assert st.window_outflow("acct_fuzz", cur_t) <= cap + 1e-6

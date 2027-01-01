@@ -155,6 +155,7 @@ def main() -> int:
                     "0.70",
                     "--new-payee-hold-amount",
                     "20000.0",
+                    "--insecure-sandbox-tls",
                 ],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,

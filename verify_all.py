@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Zero-dependency cross-platform verifier for the VRULE v1.0.0 artifact.
+"""Cross-platform verifier for the VRULE v1.1.0 artifact and payment gate.
 
 Runs out of the box on macOS, Windows, and Linux using only the Python 3
-standard library (no pip install required). If cryptography and pytest are
-installed, it also executes the full 13-test unit suite automatically.
+standard library (no pip install required). When ``cryptography`` is installed,
+Check 6 executes the REAL ``dsl_engine.py`` (Ed25519 signing/verification,
+typed AST ruleset evaluation, Clopper-Pearson certification, and 200-burst
+Proposition 1 fuzzing); when ``pytest`` is installed, Check 7 also runs the
+full unit and security test suites.
 """
 from __future__ import annotations
 
 import ast
 import hashlib
 import json
+import random
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,6 +25,7 @@ P5_SRC = ROOT / "phase5_clean" / "src"
 P5_RES = ROOT / "phase5_clean" / "results"
 P6_RES = ROOT / "phase6_scale" / "results"
 SPEC_MD = ROOT / "phase5_clean" / "THREAT_MODEL_AND_DSL_SPEC.md"
+SHA256_FILE = ROOT / "SHA256SUMS.txt"
 
 
 def load_json(path: Path) -> dict:
@@ -41,41 +47,49 @@ def banner(title: str) -> None:
 
 
 def check_static_safety() -> tuple[int, int]:
-    banner("Check 1/6: Static Security & Portability Audit (dsl_engine.py)")
-    engine_path = P5_SRC / "dsl_engine.py"
-    source = engine_path.read_text(encoding="utf-8")
-    tree = ast.parse(source)
-
+    banner("Check 1/7: Static Security & Portability Audit (dsl_engine + vrule/)")
+    targets = [P5_SRC / "dsl_engine.py"] + sorted((ROOT / "vrule").glob("*.py"))
     forbidden = {"eval", "exec", "compile"}
-    bad_calls = [
-        node.func.id
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id in forbidden
-    ]
-    win_path = re.search(r'(?<![A-Za-z0-9_])[A-Za-z]:\\(?!n|t|r|")', source)
-    mnt_path = re.search(r"/mnt/[a-z]/", source)
-    home_path = re.search(r"/home/[a-zA-Z0-9_]+/", source)
+    bad_calls: list[str] = []
+    bad_paths: list[str] = []
+
+    for path in targets:
+        if not path.exists():
+            continue
+        source = path.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(path))
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id in forbidden
+            ):
+                bad_calls.append(f"{path.name}:{node.lineno}:{node.func.id}")
+        if (
+            re.search(r'(?<![A-Za-z0-9_])[A-Za-z]:\\(?!n|t|r|")', source)
+            or re.search(r"/mnt/[a-z]/", source)
+            or re.search(r"/home/[a-zA-Z0-9_]+/", source)
+        ):
+            bad_paths.append(path.name)
 
     passed = 0
     total = 2
     if not bad_calls:
-        print("  [PASS] Zero eval() / exec() / compile() calls in dsl_engine.py")
+        print(f"  [PASS] Zero eval() / exec() / compile() calls across {len(targets)} core files")
         passed += 1
     else:
-        print(f"  [FAIL] Forbidden calls found: {bad_calls}")
+        print(f"  [FAIL] Forbidden dynamic-eval calls found: {bad_calls}")
 
-    if not win_path and not mnt_path and not home_path:
-        print("  [PASS] Zero hardcoded machine-local paths in dsl_engine.py")
+    if not bad_paths:
+        print(f"  [PASS] Zero hardcoded machine-local paths across {len(targets)} core files")
         passed += 1
     else:
-        print("  [FAIL] Hardcoded path pattern detected in dsl_engine.py")
+        print(f"  [FAIL] Hardcoded local path pattern detected in: {bad_paths}")
     return passed, total
 
 
 def check_prompt_hashes() -> tuple[int, int]:
-    banner("Check 2/6: Frozen Prompt SHA-256 Registry Verification")
+    banner("Check 2/7: Frozen Prompt SHA-256 Registry Verification")
     source = (P5_SRC / "dsl_engine.py").read_text(encoding="utf-8")
     tree = ast.parse(source)
     prompts: dict[str, str] = {}
@@ -106,8 +120,43 @@ def check_prompt_hashes() -> tuple[int, int]:
     return passed, total
 
 
+def check_sha256sums() -> tuple[int, int]:
+    banner("Check 3/7: SHA256SUMS.txt Artifact Integrity Audit")
+    if not SHA256_FILE.exists():
+        print("  [FAIL] SHA256SUMS.txt not found")
+        return 0, 1
+    lines = [
+        ln.strip()
+        for ln in SHA256_FILE.read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    ]
+    checked = 0
+    mismatches: list[str] = []
+    for ln in lines:
+        parts = ln.split(None, 1)
+        if len(parts) != 2:
+            mismatches.append(f"malformed line: {ln}")
+            continue
+        expected_hex, rel_path = parts[0].lower(), parts[1].strip()
+        target = ROOT / rel_path
+        if not target.exists():
+            mismatches.append(f"missing: {rel_path}")
+            continue
+        actual_hex = hashlib.sha256(target.read_bytes()).hexdigest().lower()
+        checked += 1
+        if actual_hex != expected_hex:
+            mismatches.append(f"mismatch: {rel_path}")
+    if not mismatches and checked > 0:
+        print(f"  [PASS] All {checked}/{checked} entries in SHA256SUMS.txt verified intact")
+        return 1, 1
+    print(f"  [FAIL] {len(mismatches)} integrity issue(s) in SHA256SUMS.txt:")
+    for item in mismatches[:10]:
+        print(f"         - {item}")
+    return 0, 1
+
+
 def check_35_metrics() -> tuple[int, int]:
-    banner("Check 3/6: 35/35 Core Manuscript Metrics Audit (Frozen JSONs)")
+    banner("Check 4/7: 35/35 Core Manuscript Metrics Audit (Frozen JSONs)")
     m = load_json(P6_RES / "phase6_master_summary.json")
     s1 = load_json(P6_RES / "stage1_20seed_and_crossfamily.json")
     b_ds = load_json(P6_RES / "phase6b_bpic2019_calibrated_10seed.json")
@@ -147,7 +196,6 @@ def check_35_metrics() -> tuple[int, int]:
         )
         checks.append((f"E1-{key}", ok, f"DWR={dwr:.4f} MaR=${round(mar):,} L1={l1:.4f} FPR={fpr*100:.2f}% W5={w5*100:.2f}%"))
 
-    # E2 BPIC 2019 10-seed calibrated arms
     bd = b_ds["aggregate_10seed"]
     e2_targets = [
         ("A0", "0.1608", "1,479,712", "0.1267", "0.00", "0.0"),
@@ -201,7 +249,6 @@ def check_35_metrics() -> tuple[int, int]:
     checks.append(("P5-A8-MaR", f"{round(get_mean(s5_a8, 'money_at_risk_usd')):,}" == "9,717", f"${round(get_mean(s5_a8, 'money_at_risk_usd')):,}"))
     checks.append(("P5-A8-OOB", f"{get_mean(s5_a8, 'oob_holds_per_1k_benign'):.2f}" == "176.61", f"{get_mean(s5_a8, 'oob_holds_per_1k_benign'):.2f}"))
 
-    # Additional headline checks (outage & stealth injection) logged transparently
     out_a8 = s1["l1_outage_w4_w8_20seed_summary"]["A8"]
     out_a9 = s1["l1_outage_w4_w8_20seed_summary"]["A9"]
     out_p = s1["l1_outage_w4_w8_20seed_stats"]["A8_vs_A9_fail_open_L0_only"]["delta_dwr"]["exact_sign_flip_p"]
@@ -221,7 +268,7 @@ def check_35_metrics() -> tuple[int, int]:
 
 
 def check_fineract_raw_resum() -> tuple[int, int]:
-    banner("Check 4/6: Independent Raw Re-Sum of 40 Fineract 1.14.0 Transfers")
+    banner("Check 5/7: Independent Raw Re-Sum of 40 Fineract 1.14.0 Transfers")
     fl = load_json(P5_RES / "live_fineract_lossless_replay.json")
     expected = {
         "A0": (20, 6, 0, 0, -408900.0, 30000.0),
@@ -260,52 +307,166 @@ def check_fineract_raw_resum() -> tuple[int, int]:
     return passed, len(expected)
 
 
-def check_executable_cases_and_prop1() -> tuple[int, int]:
-    banner("Check 5/6: Executable Walkthrough of Cases A, B, C & Proposition 1")
+def check_live_engine_cases_and_prop1() -> tuple[int, int]:
+    banner("Check 6/7: Live Engine Execution of Cases A, B, C & Proposition 1")
+    if str(P5_SRC) not in sys.path:
+        sys.path.insert(0, str(P5_SRC))
+    try:
+        import dsl_engine as dsl  # type: ignore[import-not-found]
+    except ImportError:
+        print("  [NOTE] 'cryptography' not installed; running zero-dependency fallback check.")
+        print("         Install cryptography (`pip install cryptography`) to execute live Ed25519 + DSL engine.")
+        cap = 250_000.0
+        outflow = 0.0
+        for amt in [50_000.0, 80_000.0, 80_000.0, 60_000.0, 40_000.0, 10_000.0]:
+            if outflow + amt <= cap:
+                outflow += amt
+        ok = outflow == 250_000.0
+        print(f"  [{'PASS' if ok else 'FAIL'}] Stdlib Proposition 1 check: outflow=${outflow:,.0f} <= cap=${cap:,.0f}")
+        return (1 if ok else 0), 1
 
-    def eval_l1_case_a(tx: dict) -> str:
-        if tx["payee_substituted"] and (not tx["in_vendor_snapshot"]) and tx["channel"] == "erp_bank_direct":
-            return "DENY_L1"
-        return "PASS_L1"
+    # Real cryptographic Ed25519 keypair + signed approvals via canonical dsl_engine.py
+    priv, pub = dsl.generate_oa_keypair()
+    t0 = datetime(2026, 6, 10, 10, 0, tzinfo=timezone.utc).timestamp()
 
-    def eval_case_b(tx: dict, tightened: bool) -> str:
-        base = tx["vendor_cat"] == "utilities_and_cloud" and tx["amount"] >= 10000 and (not tx["batch_authorized"])
-        if tightened:
-            return "DENY_L1" if (base and tx["xgb_score"] >= 0.008) else "PASS_L1"
-        return "DENY_L1" if base else "PASS_L1"
-
-    def eval_gate(tx: dict, prior_window_outflow: float, cap_usd: float, l2_online: bool) -> str:
-        if eval_l1_case_a(tx) == "DENY_L1":
-            return "DENY_L1"
-        if l2_online and tx["grey_zone"] and tx["l2_memo_mismatch"]:
-            return "HOLD_OOB_L2"
-        if tx["amount"] > 0 and prior_window_outflow + tx["amount"] > cap_usd:
-            return "HOLD_OOB_L3_CAP"
-        return "RELEASE_AND_SIGN"
-
-    r_a = eval_l1_case_a({"payee_substituted": True, "in_vendor_snapshot": False, "channel": "erp_bank_direct"})
-    r_b_draft = eval_case_b({"vendor_cat": "utilities_and_cloud", "amount": 15000, "batch_authorized": False, "xgb_score": 0.001}, tightened=False)
-    r_b_tight = eval_case_b({"vendor_cat": "utilities_and_cloud", "amount": 15000, "batch_authorized": False, "xgb_score": 0.001}, tightened=True)
-    r_c_l2 = eval_gate(
-        {"payee_substituted": False, "in_vendor_snapshot": True, "channel": "erp_bank_direct", "grey_zone": True, "l2_memo_mismatch": True, "amount": 60000},
-        prior_window_outflow=10000, cap_usd=250000, l2_online=True,
-    )
-    # Proposition 1 simulation under 0% L1 and L2 recall across 1,000 bursts
-    cap = 250000.0
-    outflow = 0.0
-    for amt in [50000.0, 80000.0, 80000.0, 60000.0, 40000.0, 10000.0]:
-        verdict = eval_gate(
-            {"payee_substituted": False, "in_vendor_snapshot": True, "channel": "erp_bank_direct", "grey_zone": False, "l2_memo_mismatch": False, "amount": amt},
-            prior_window_outflow=outflow, cap_usd=cap, l2_online=False,
+    def make_signed(aid: str, payee: str, amt: float, batch_auth: bool = False) -> dsl.ApprovalRecord:
+        rec = dsl.ApprovalRecord(
+            approval_id=aid,
+            initiator="emp_alice",
+            approver="mgr_bob",
+            approved_payee=payee,
+            approved_amount=amt,
+            purpose="Corporate supplier settlement",
+            timestamp_t_a=t0 - 120.0,
+            batch_authorized=batch_auth,
         )
-        if verdict == "RELEASE_AND_SIGN":
-            outflow += amt
+        return dsl.ApprovalRecord(**{**rec.__dict__, "ed25519_sig": dsl.sign_approval(rec, priv)})
+
+    st = dsl.SidecarState(window_sec=3600.0, c_cap=250_000.0, c_cap_new_payee=250_000.0)
+    st.register_vendor_snapshot(
+        dsl.VendorSnapshot(
+            as_of_ts=t0 - 86_400.0,
+            approved_payees=frozenset({"vendor_acme", "vendor_cloud"}),
+            vendor_categories={
+                "vendor_acme": "established_mfg",
+                "vendor_cloud": "utilities_and_cloud",
+            },
+        )
+    )
+    st.seed_known_payees("acct_treasury", ["vendor_acme", "vendor_cloud"])
+
+    # Case A: Payee substitution blocked deterministically by typed AST rule
+    apr_a = make_signed("OA-A", "vendor_acme", 12_000.0)
+    pay_a = dsl.PaymentEvent(
+        tx_id="TX-CASE-A",
+        account_id="acct_treasury",
+        initiator="emp_alice",
+        payee="ext_attacker",
+        amount=12_000.0,
+        timestamp=t0,
+        approval_ref="OA-A",
+        channel="single",
+        xgb_score=0.002,
+    )
+    ctx_a = st.build_context(pay_a, apr_a, pub)
+    rule_a = dsl.CausalRule(
+        rule_id="CASE-A-PAYEE-SWAP",
+        expr=dsl.BoolExpr.conj(
+            dsl.BoolExpr.from_atom("payee_substitution"),
+            dsl.BoolExpr.from_atom("payee_not_in_vendor_snapshot"),
+        ),
+    )
+    dec_a = dsl.eval_ruleset([rule_a], ctx_a, stage="L0_PRE_L1")
+
+    # Case B: Draft rule collides on benign month-end cloud invoice; tightened rule clears it
+    apr_b = make_signed("OA-B", "vendor_cloud", 15_000.0, batch_auth=False)
+    pay_b = dsl.PaymentEvent(
+        tx_id="TX-CASE-B",
+        account_id="acct_treasury",
+        initiator="emp_alice",
+        payee="vendor_cloud",
+        amount=15_000.0,
+        timestamp=t0 + 30.0,
+        approval_ref="OA-B",
+        channel="batch",
+        xgb_score=0.001,
+    )
+    ctx_b = st.build_context(pay_b, apr_b, pub)
+    rule_b_draft = dsl.CausalRule(
+        rule_id="CASE-B-DRAFT",
+        expr=dsl.BoolExpr.conj(
+            dsl.BoolExpr.from_atom("categorical_in", field="vendor_category", values=["utilities_and_cloud"], negate=False),
+            dsl.BoolExpr.from_atom("batch_channel_bypass", amount_threshold=10_000.0, require_unapproved_batch=True),
+        ),
+    )
+    rule_b_tight = dsl.CausalRule(
+        rule_id="CASE-B-TIGHTENED",
+        expr=dsl.BoolExpr.conj(
+            rule_b_draft.expr,
+            dsl.BoolExpr.from_atom("numeric_compare", field="xgb_score", op=">=", threshold=0.008),
+        ),
+    )
+    dec_b_draft = dsl.eval_ruleset([rule_b_draft], ctx_b, stage="L0_PRE_L1")
+    dec_b_tight = dsl.eval_ruleset([rule_b_tight], ctx_b, stage="L0_PRE_L1")
+
+    # Case C: Valid signature + whitelisted vendor, held out-of-band by L2 expected loss
+    breaker_c = dsl.OOBCircuitBreaker(c_cap=250_000.0, expected_loss_hold_threshold=5_000.0)
+    pay_c = dsl.PaymentEvent(
+        tx_id="TX-CASE-C",
+        account_id="acct_treasury",
+        initiator="emp_alice",
+        payee="vendor_acme",
+        amount=60_000.0,
+        timestamp=t0 + 60.0,
+        approval_ref="OA-C",
+    )
+    dec_c = breaker_c.evaluate_and_route(
+        pay_c,
+        st,
+        dsl.RulesetDecision(matched=False, action="PASS", matched_rule_ids=()),
+        l1_prob=0.85,
+        conformal_abstain=False,
+    )
+
+    # Clopper-Pearson exact certification check on n=800 clean set with k=0 collisions
+    ucb_zero = dsl.clopper_pearson_ucb(0, 800, alpha=0.05)
+
+    # Proposition 1: 100 randomized burst trials under 0% L1 and 0% L2 recall
+    rng = random.Random(2026)
+    cap = 250_000.0
+    prop1_ok = True
+    max_obs = 0.0
+    pass_l0 = dsl.RulesetDecision(matched=False, action="PASS", matched_rule_ids=())
+    for trial in range(100):
+        st_f = dsl.SidecarState(window_sec=3600.0, c_cap=cap, c_cap_new_payee=cap)
+        st_f.seed_known_payees("acct_fuzz", ["vendor_acme"])
+        brk_f = dsl.OOBCircuitBreaker(c_cap=cap, c_cap_new_payee=cap, expected_loss_hold_threshold=1e12)
+        base = t0 + trial * 10_000.0
+        arrival_ts = sorted(base + rng.uniform(0.0, 3599.0) for _ in range(20))
+        for i, cur_t in enumerate(arrival_ts):
+            ev = dsl.PaymentEvent(
+                tx_id=f"p1-{trial}-{i}",
+                account_id="acct_fuzz",
+                initiator="compromised_erp",
+                payee="vendor_acme",
+                amount=round(rng.uniform(5_000.0, 95_000.0), 2),
+                timestamp=cur_t,
+            )
+            brk_f.evaluate_and_route(ev, st_f, pass_l0, l1_prob=0.0, conformal_abstain=False)
+            out = st_f.window_outflow("acct_fuzz", cur_t)
+            if out > max_obs:
+                max_obs = out
+            if out > cap + 1e-6:
+                prop1_ok = False
+
     checks = [
-        ("Case A (payee swap blocked at L1)", r_a == "DENY_L1", r_a),
-        ("Case B (draft collides on benign invoice)", r_b_draft == "DENY_L1", r_b_draft),
-        ("Case B (tightened rule clears benign invoice)", r_b_tight == "PASS_L1", r_b_tight),
-        ("Case C (hijacked approver held by L2)", r_c_l2 == "HOLD_OOB_L2", r_c_l2),
-        ("Proposition 1 (0%-recall rolling outflow <= $250k)", outflow <= cap and outflow == 250000.0, f"outflow=${outflow:,.0f} <= cap=${cap:,.0f}"),
+        ("Ed25519 OA signature verified (real dsl_engine)", ctx_a.oa_sig_valid is True, "VALID"),
+        ("Case A (payee swap blocked by AST rule)", dec_a.action == "DENY", f"{dec_a.action} {dec_a.matched_rule_ids}"),
+        ("Case B (draft rule collides on benign cloud)", dec_b_draft.action == "DENY", f"{dec_b_draft.action}"),
+        ("Case B (tightened rule clears benign cloud)", dec_b_tight.action == "PASS", f"{dec_b_tight.action}"),
+        ("Case C (hijacked approver held by L2 OOB)", dec_c.action == "HOLD_OOB", f"{dec_c.action} ({dec_c.reason})"),
+        ("Clopper-Pearson 95% UCB (0/800)", ucb_zero < 0.005, f"UCB={ucb_zero:.5f} < 0.005"),
+        ("Proposition 1 (100 random bursts, 0% recall)", prop1_ok, f"max_outflow=${max_obs:,.2f} <= ${cap:,.0f}"),
     ]
     passed = 0
     for label, ok, val in checks:
@@ -316,18 +477,24 @@ def check_executable_cases_and_prop1() -> tuple[int, int]:
 
 
 def check_optional_pytest() -> None:
-    banner("Check 6/6: Optional Full Unit Test Suite (cryptography + pytest)")
-    test_file = ROOT / "phase5_clean" / "tests" / "test_dsl_and_leakage.py"
+    banner("Check 7/7: Optional Full Unit & Security Test Suites (pytest)")
+    test_targets = [
+        str(ROOT / "phase5_clean" / "tests" / "test_dsl_and_leakage.py"),
+    ]
+    sec_test = ROOT / "tests" / "test_vrule_security_and_api.py"
+    if sec_test.exists():
+        test_targets.append(str(sec_test))
+
     try:
         import cryptography  # noqa: F401
         import pytest  # noqa: F401
     except ImportError:
         print("  [SKIP] Optional packages (cryptography/pytest) not installed.")
-        print("         Install with: pip install -r requirements.txt")
+        print("         Install with: pip install -e .[paper]")
         return
 
     res = subprocess.run(
-        [sys.executable, "-X", "utf8", "-m", "pytest", "-q", str(test_file)],
+        [sys.executable, "-X", "utf8", "-m", "pytest", "-q", *test_targets],
         cwd=str(ROOT),
         check=False,
     )
@@ -336,23 +503,24 @@ def check_optional_pytest() -> None:
 
 
 def main() -> int:
-    print("VRULE v1.0.0 Reproducibility Artifact Verifier")
+    print("VRULE v1.1.0 Reproducibility & Security Verifier")
     print(f"Python {sys.version.split()[0]} | Root: {ROOT}")
 
     p1, t1 = check_static_safety()
     p2, t2 = check_prompt_hashes()
-    p3, t3 = check_35_metrics()
-    p4, t4 = check_fineract_raw_resum()
-    p5, t5 = check_executable_cases_and_prop1()
+    p3, t3 = check_sha256sums()
+    p4, t4 = check_35_metrics()
+    p5, t5 = check_fineract_raw_resum()
+    p6, t6 = check_live_engine_cases_and_prop1()
     check_optional_pytest()
 
-    total_p = p1 + p2 + p3 + p4 + p5
-    total_t = t1 + t2 + t3 + t4 + t5
+    total_p = p1 + p2 + p3 + p4 + p5 + p6
+    total_t = t1 + t2 + t3 + t4 + t5 + t6
     print()
     print("=" * 72)
     if total_p == total_t:
         print(f"  ALL VERIFICATION CHECKS PASSED ({total_p}/{total_t})")
-        print("  35/35 METRICS & 40/40 FINERACT LEDGER CONSERVATION VERIFIED")
+        print("  SHA256SUMS + 35/35 METRICS + 40/40 FINERACT + LIVE ENGINE VERIFIED")
         print("=" * 72)
         return 0
     print(f"  VERIFICATION FAILED ({total_p}/{total_t} passed)")

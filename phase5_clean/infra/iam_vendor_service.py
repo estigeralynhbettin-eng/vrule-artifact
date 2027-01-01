@@ -8,7 +8,9 @@ directory records, isolated from both ERP and OA databases.
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
+import os
 import sqlite3
 import sys
 import threading
@@ -208,6 +210,8 @@ def make_handler(store: IAMVendorStore) -> type[BaseHTTPRequestHandler]:
 
         def _read_json(self) -> dict[str, Any]:
             length = int(self.headers.get("Content-Length", "0"))
+            if length < 0 or length > 1_048_576:
+                raise OverflowError(f"payload size {length} exceeds 1048576 bytes")
             raw = self.rfile.read(length) if length > 0 else b"{}"
             return json.loads(raw.decode("utf-8"))
 
@@ -246,9 +250,19 @@ def make_handler(store: IAMVendorStore) -> type[BaseHTTPRequestHandler]:
             path = parsed.path
             try:
                 body = self._read_json()
+            except OverflowError as exc:
+                self._send_json(413, {"error": f"payload_too_large: {exc}"})
+                return
             except Exception as exc:
                 self._send_json(400, {"error": f"invalid_json: {exc}"})
                 return
+
+            admin_tok = os.environ.get("VRULE_ADMIN_TOKEN", "")
+            if path.startswith("/admin/") and admin_tok:
+                hdr_tok = self.headers.get("X-VRULE-Admin-Token", "").strip()
+                if not hmac.compare_digest(hdr_tok.encode("utf-8"), admin_tok.encode("utf-8")):
+                    self._send_json(401, {"error": "admin_unauthorized"})
+                    return
 
             if path == "/vendors":
                 required = ("vendor_id", "bank_account_no", "fineract_savings_id")

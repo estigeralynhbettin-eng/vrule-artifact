@@ -1,0 +1,40 @@
+# One-command deployment for the hardened VRULE Pre-Signing Payment Gate.
+# Usage:
+#   export VRULE_ERP_CLIENT_SECRET="replace-with-32-char-random-secret"
+#   export VRULE_ADMIN_TOKEN="replace-with-32-char-admin-token"
+#   docker compose up --build -d
+services:
+  vrule-gate:
+    build: .
+    image: vrule-payment-gate:1.1.0
+    container_name: vrule-payment-gate
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:18100:18100"
+    environment:
+      VRULE_ERP_CLIENT_ID: ${VRULE_ERP_CLIENT_ID:-erp-prod-01}
+      VRULE_ERP_CLIENT_SECRET: ${VRULE_ERP_CLIENT_SECRET:?Set VRULE_ERP_CLIENT_SECRET (>=16 chars)}
+      VRULE_ADMIN_TOKEN: ${VRULE_ADMIN_TOKEN:?Set VRULE_ADMIN_TOKEN (>=16 chars)}
+      VRULE_OA_PUBLIC_KEY_B64: ${VRULE_OA_PUBLIC_KEY_B64:-}
+    volumes:
+      - vrule_state_data:/data
+    command:
+      - serve
+      - --host
+      - 0.0.0.0
+      - --port
+      - "18100"
+      - --state-db
+      - /data/vrule_gate_state.db
+      - --c-cap
+      - "${VRULE_C_CAP:-250000}"
+      - --bank-adapter
+      - "${VRULE_BANK_ADAPTER:-dry_run}"
+
+volumes:
+  vrule_state_data:

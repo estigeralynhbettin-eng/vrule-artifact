@@ -25,8 +25,10 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import hmac
 import json
 import math
+import os
 import re
 import sys
 import threading
@@ -54,7 +56,11 @@ if str(_PHASE5_SRC) not in sys.path:
 
 import dsl_engine  # noqa: E402
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+MAX_REQUEST_BODY_BYTES = 1_048_576
+
+
+def _ct_equal(a: str, b: str) -> bool:
+    return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
 
 
 def canonical_approval_bytes(record: dict[str, Any]) -> bytes:
@@ -590,12 +596,16 @@ class SidecarGateway:
         tiered_cb_caps: dict[str, float] | None = None,
         t_plus_1_cooling_sec: float = 0.0,
         xgb_model_path: Path | None = None,
+        admin_token: str = "",
+        verify_fineract_tls: bool = True,
     ) -> None:
         self.oa_url = oa_url.rstrip("/")
         self.iam_url = iam_url.rstrip("/")
         self.fineract_url = fineract_url.rstrip("/")
         self.erp_client_id = erp_client_id
         self.erp_client_secret = erp_client_secret
+        self.admin_token = admin_token
+        self.verify_fineract_tls = bool(verify_fineract_tls)
 
         self.c_cap = float(c_cap)
         self.hold_cost_threshold = float(hold_cost_threshold)
@@ -626,7 +636,9 @@ class SidecarGateway:
         self.oa_http = requests.Session()
         self.fineract_http = requests.Session()
         self.fineract_http.auth = (fineract_user, fineract_password)
-        self.fineract_http.verify = False
+        self.fineract_http.verify = self.verify_fineract_tls
+        if not self.verify_fineract_tls:
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         self.fineract_http.headers.update(
             {
                 "Fineract-Platform-TenantId": fineract_tenant,
@@ -859,8 +871,8 @@ class SidecarGateway:
     ) -> tuple[int, dict[str, Any]]:
         t_start = time.perf_counter()
 
-        # Verify ERP bank-direct transport credential
-        if client_id != self.erp_client_id or client_secret != self.erp_client_secret:
+        # Verify ERP bank-direct transport credential (constant-time)
+        if not (_ct_equal(client_id, self.erp_client_id) and _ct_equal(client_secret, self.erp_client_secret)):
             return 401, {"decision": "DENY", "reason": "invalid_erp_bank_direct_credential"}
 
         tx_id = str(payload.get("tx_id") or f"TX-{uuid.uuid4().hex[:10].upper()}")
@@ -1308,11 +1320,26 @@ def make_handler(gw: SidecarGateway) -> type[BaseHTTPRequestHandler]:
             self.send_response(code)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(raw)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(raw)
 
+        def _is_admin_authorized(self) -> bool:
+            if not gw.admin_token:
+                return True
+            tok = self.headers.get("X-VRULE-Admin-Token", "").strip()
+            if not tok:
+                auth_hdr = self.headers.get("Authorization", "").strip()
+                if auth_hdr.lower().startswith("bearer "):
+                    tok = auth_hdr[7:].strip()
+            return bool(tok) and _ct_equal(tok, gw.admin_token)
+
         def _read_json(self) -> dict[str, Any]:
             length = int(self.headers.get("Content-Length", "0"))
+            if length < 0 or length > MAX_REQUEST_BODY_BYTES:
+                raise OverflowError(f"payload size {length} exceeds {MAX_REQUEST_BODY_BYTES} bytes")
             raw = self.rfile.read(length) if length > 0 else b"{}"
             return json.loads(raw.decode("utf-8"))
 
@@ -1340,11 +1367,17 @@ def make_handler(gw: SidecarGateway) -> type[BaseHTTPRequestHandler]:
                     )
                 return
             if path == "/oob_queue":
+                if not self._is_admin_authorized():
+                    self._send_json(401, {"error": "admin_unauthorized"})
+                    return
                 with gw.lock:
                     items = list(gw.state.oob_queue)
                 self._send_json(200, {"count": len(items), "items": items})
                 return
             if path == "/admin/rules_audit":
+                if not self._is_admin_authorized():
+                    self._send_json(401, {"error": "admin_unauthorized"})
+                    return
                 with gw.lock:
                     self._send_json(
                         200,
@@ -1368,8 +1401,15 @@ def make_handler(gw: SidecarGateway) -> type[BaseHTTPRequestHandler]:
             path = urlparse(self.path).path
             try:
                 body = self._read_json()
+            except OverflowError as exc:
+                self._send_json(413, {"error": f"payload_too_large: {exc}"})
+                return
             except Exception as exc:
                 self._send_json(400, {"error": f"invalid_json: {exc}"})
+                return
+
+            if path.startswith("/admin/") and not self._is_admin_authorized():
+                self._send_json(401, {"error": "admin_unauthorized"})
                 return
 
             if path == "/api/v1/bank-direct/transfer":
@@ -1474,11 +1514,20 @@ def main() -> int:
     parser.add_argument("--oa-url", default="http://127.0.0.1:18101")
     parser.add_argument("--iam-url", default="http://127.0.0.1:18102")
     parser.add_argument("--fineract-url", default="https://127.0.0.1:8443")
-    parser.add_argument("--fineract-user", default="mifos")
-    parser.add_argument("--fineract-password", default="password")
-    parser.add_argument("--fineract-tenant", default="default")
-    parser.add_argument("--erp-client-id", default="erp-prod-01")
-    parser.add_argument("--erp-client-secret", default="erp-bank-direct-cred-v1")
+    parser.add_argument("--fineract-user", default=os.environ.get("FINERACT_USER", "mifos"))
+    parser.add_argument("--fineract-password", default=os.environ.get("FINERACT_PASSWORD", "password"))
+    parser.add_argument("--fineract-tenant", default=os.environ.get("FINERACT_TENANT", "default"))
+    parser.add_argument("--erp-client-id", default=os.environ.get("VRULE_ERP_CLIENT_ID", "erp-prod-01"))
+    parser.add_argument(
+        "--erp-client-secret",
+        default=os.environ.get("VRULE_ERP_CLIENT_SECRET", "erp-bank-direct-cred-v1"),
+    )
+    parser.add_argument("--admin-token", default=os.environ.get("VRULE_ADMIN_TOKEN", ""))
+    parser.add_argument(
+        "--insecure-sandbox-tls",
+        action="store_true",
+        help="Disable TLS verification ONLY for local self-signed Fineract sandboxes",
+    )
     parser.add_argument("--c-cap", type=float, default=50000.0)
     parser.add_argument("--window-seconds", type=int, default=3600)
     parser.add_argument("--hold-cost-threshold", type=float, default=8000.0)
@@ -1488,6 +1537,13 @@ def main() -> int:
     parser.add_argument("--t-plus-1-cooling-sec", type=float, default=0.0)
     parser.add_argument("--xgb-model", default="")
     args = parser.parse_args()
+
+    if args.host not in ("127.0.0.1", "localhost", "::1") and len(args.admin_token) < 16:
+        print(
+            "[sidecar_gateway] ERROR: Refusing to bind non-loopback host without --admin-token (>= 16 chars).",
+            file=sys.stderr,
+        )
+        return 2
 
     model_path = Path(args.xgb_model) if args.xgb_model else None
     gw = SidecarGateway(
@@ -1507,6 +1563,8 @@ def main() -> int:
         tiered_cb_enabled=args.tiered_cb_enabled,
         t_plus_1_cooling_sec=args.t_plus_1_cooling_sec,
         xgb_model_path=model_path,
+        admin_token=args.admin_token,
+        verify_fineract_tls=not args.insecure_sandbox_tls,
     )
     server = ThreadingHTTPServer((args.host, args.port), make_handler(gw))
     print(

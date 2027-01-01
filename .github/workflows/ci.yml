@@ -1,0 +1,82 @@
+name: CI & Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cross-platform:
+    name: Verify & Live Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify zero-dependency stdlib mode
+        run: python -X utf8 verify_all.py
+
+      - name: Install VRULE package & paper test extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[paper]"
+
+      - name: Run full verification (SHA256SUMS + 35/35 metrics + live engine + pytest)
+        run: python -X utf8 verify_all.py
+
+      - name: Run 1-command live HTTP Payment Gate demo
+        run: python -X utf8 -m vrule demo
+
+      - name: Run live arbitrary-seed engine demo (seed=999)
+        run: python -X utf8 run_live_demo.py --seed 999
+
+      - name: Audit default typed AST ruleset
+        run: python -X utf8 -m vrule audit-rules vrule/rules/default_day0_rules.json
+
+  security-and-supply-chain:
+    name: Security Scan & SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal production runtime + security scanners
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install bandit pip-audit cyclonedx-bom
+
+      - name: Static security scan (Bandit medium/high fail-closed)
+        run: bandit -r vrule phase5_clean/src/dsl_engine.py -ll -q
+
+      - name: Dependency CVE audit (pip-audit on minimal runtime)
+        run: pip-audit --strict --skip-editable
+
+      - name: Generate CycloneDX SBOM
+        run: cyclonedx-py environment --of JSON -o vrule-sbom.cdx.json
+
+      - name: Upload CycloneDX SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vrule-cyclonedx-sbom
+          path: vrule-sbom.cdx.json
+          retention-days: 30

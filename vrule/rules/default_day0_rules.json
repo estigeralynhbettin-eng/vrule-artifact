@@ -1,0 +1,100 @@
+{
+  "schema_version": "vrule-ast-v1",
+  "description": "Default zero-eval() typed cross-trust-domain L1 ruleset for VRULE pre-signing payment gate.",
+  "rules": [
+    {
+      "rule_id": "VRULE-R01-PAYEE-SWAP",
+      "stage": "L0_PRE_L1",
+      "action": "DENY",
+      "origin": "vrule_reference",
+      "created_wave": 1,
+      "metadata": {
+        "title": "Payee substitution or unregistered approval-time beneficiary",
+        "case_ref": "Case A"
+      },
+      "expr": {
+        "op": "OR",
+        "children": [
+          { "op": "ATOM", "predicate": "payee_substitution", "params": {} },
+          { "op": "ATOM", "predicate": "payee_not_in_vendor_snapshot", "params": {} }
+        ]
+      }
+    },
+    {
+      "rule_id": "VRULE-R02-SELF-APPROVAL",
+      "stage": "L0_PRE_L1",
+      "action": "DENY",
+      "origin": "vrule_reference",
+      "created_wave": 1,
+      "metadata": {
+        "title": "Segregation-of-duties violation (initiator == approver)"
+      },
+      "expr": {
+        "op": "ATOM",
+        "predicate": "self_approval",
+        "params": {}
+      }
+    },
+    {
+      "rule_id": "VRULE-R03-OVER-CEILING-SPLIT",
+      "stage": "L0_PRE_L1",
+      "action": "DENY",
+      "origin": "vrule_reference",
+      "created_wave": 1,
+      "metadata": {
+        "title": "Cumulative disbursements referencing one approval exceed approved amount"
+      },
+      "expr": {
+        "op": "ATOM",
+        "predicate": "split_over_ceiling",
+        "params": { "ceiling_ratio": 1.0, "min_uses": 1 }
+      }
+    },
+    {
+      "rule_id": "VRULE-R04-REPLAY-EXACT",
+      "stage": "L0_PRE_L1",
+      "action": "DENY",
+      "origin": "vrule_reference",
+      "created_wave": 1,
+      "metadata": {
+        "title": "Repeated disbursement referencing an already-used approval"
+      },
+      "expr": {
+        "op": "ATOM",
+        "predicate": "approval_replay",
+        "params": { "max_uses": 1 }
+      }
+    },
+    {
+      "rule_id": "VRULE-R05-CLOUD-BATCH-TIGHTENED",
+      "stage": "L0_PRE_L1",
+      "action": "DENY",
+      "origin": "vrule_reference",
+      "created_wave": 2,
+      "metadata": {
+        "title": "Counterexample-tightened unauthorized cloud batch rule (spares clean month-end invoices)",
+        "case_ref": "Case B"
+      },
+      "expr": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "ATOM",
+            "predicate": "categorical_in",
+            "params": { "field": "vendor_category", "values": ["utilities_and_cloud"], "negate": false }
+          },
+          {
+            "op": "ATOM",
+            "predicate": "batch_channel_bypass",
+            "params": { "amount_threshold": 10000.0, "require_unapproved_batch": true }
+          },
+          {
+            "op": "ATOM",
+            "predicate": "numeric_compare",
+            "params": { "field": "xgb_score", "op": ">=", "threshold": 0.008 }
+          }
+        ]
+      }
+    }
+  ]
+}

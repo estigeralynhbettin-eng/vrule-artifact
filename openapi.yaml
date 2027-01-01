@@ -1,0 +1,218 @@
+openapi: 3.1.0
+info:
+  title: VRULE Pre-Signing Payment Gate API
+  version: 1.1.0
+  description: >
+    Independent pre-signing cross-trust-domain payment gate API for programmatic
+    corporate payments. Evaluates outbound ERP payment orders sequentially through
+    L1 deterministic typed AST rules (zero eval), optional L2 grey-zone semantic
+    review, and L3 detector-independent rolling loss caps before releasing bank
+    signing authority.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://127.0.0.1:18100
+    description: Local VRULE Payment Gate
+components:
+  securitySchemes:
+    ErpClientId:
+      type: apiKey
+      in: header
+      name: X-ERP-Client-Id
+    ErpClientSecret:
+      type: apiKey
+      in: header
+      name: X-ERP-Client-Secret
+    AdminToken:
+      type: apiKey
+      in: header
+      name: X-VRULE-Admin-Token
+      description: Mandatory constant-time token (or Authorization Bearer) for all /admin/* and OOB queue endpoints.
+  schemas:
+    SignedApproval:
+      type: object
+      required:
+        - approval_id
+        - initiator
+        - approver
+        - approved_payee
+        - approved_amount
+        - timestamp_t_a
+        - ed25519_sig
+      properties:
+        approval_id: { type: string, example: "OA-2026-00412" }
+        initiator: { type: string, example: "emp_alice" }
+        approver: { type: string, example: "mgr_bob" }
+        approved_payee: { type: string, example: "vendor_acme" }
+        approved_amount: { type: number, example: 12000.0 }
+        purpose: { type: string, example: "Q2 industrial fasteners invoice #4401" }
+        timestamp_t_a: { type: number, description: "Unix UTC epoch seconds when D_OA signed the approval" }
+        batch_authorized: { type: boolean, default: false }
+        ed25519_sig: { type: string, description: "64-byte hex-encoded Ed25519 signature issued by independent domain D_OA" }
+    PaymentOrderRequest:
+      type: object
+      required: [tx_id, account_id, initiator, payee, amount, timestamp, approval]
+      properties:
+        tx_id: { type: string, example: "PAY-2026-0001" }
+        account_id: { type: string, example: "corp_treasury" }
+        initiator: { type: string, example: "emp_alice" }
+        payee: { type: string, example: "vendor_acme" }
+        amount: { type: number, example: 12000.0 }
+        timestamp: { type: number, description: "Unix UTC epoch seconds of the outbound payment order" }
+        channel: { type: string, enum: [single, batch, erp_bank_direct], default: single }
+        purpose: { type: string, example: "Q2 industrial fasteners invoice #4401" }
+        vendor_category: { type: string, example: "established_mfg" }
+        xgb_score: { type: number, minimum: 0, maximum: 1, default: 0.0 }
+        approval:
+          $ref: "#/components/schemas/SignedApproval"
+    GateVerdict:
+      type: object
+      properties:
+        tx_id: { type: string }
+        decision:
+          type: string
+          enum: [ALLOW, ALLOW_DRY_RUN, DENY, HOLD_OOB, BANK_ERROR]
+        layer: { type: string, example: "L1_TYPED_AST_RULE" }
+        matched_rules:
+          type: array
+          items: { type: string }
+        reason: { type: string }
+        oa_sig_valid: { type: boolean }
+        payee_in_vendor_snapshot: { type: boolean }
+        window_outflow_before: { type: number }
+        window_outflow_after: { type: number }
+        c_cap: { type: number }
+        bank_called: { type: boolean }
+        bank_tx_id: { type: [string, "null"] }
+        latencies_ms:
+          type: object
+          additionalProperties: { type: number }
+paths:
+  /health:
+    get:
+      summary: Health & policy posture check
+      responses:
+        "200":
+          description: Gate status and active rule counts
+  /api/v1/payments/authorize:
+    post:
+      summary: Authorize and sign an outbound corporate payment order
+      security:
+        - ErpClientId: []
+          ErpClientSecret: []
+      parameters:
+        - in: header
+          name: X-Request-Nonce
+          required: false
+          schema: { type: string }
+          description: Optional unique nonce for replay rejection (HTTP 409 on reuse)
+        - in: header
+          name: X-Request-Timestamp
+          required: false
+          schema: { type: string }
+          description: Unix UTC timestamp within +/-300s of server clock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentOrderRequest"
+      responses:
+        "200":
+          description: Payment authorized and settled via bank adapter
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GateVerdict" }
+        "202":
+          description: Held out-of-band (L2 semantic mismatch or L3 rolling cap breach)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GateVerdict" }
+        "401":
+          description: Invalid ERP transport credentials
+        "403":
+          description: Blocked pre-signing by deterministic L1 typed AST rule
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GateVerdict" }
+        "409":
+          description: Replayed or stale X-Request-Nonce
+        "413":
+          description: Request payload exceeds 1 MiB limit
+  /api/v1/payments/dry-run:
+    post:
+      summary: Shadow-mode evaluation (executes full L1/L2/L3 without disbursing funds)
+      security:
+        - ErpClientId: []
+          ErpClientSecret: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentOrderRequest"
+      responses:
+        "200":
+          description: Passed all layers in shadow mode (bank_called=false)
+        "202":
+          description: Would be held out-of-band in live enforcement
+        "403":
+          description: Would be denied pre-signing in live enforcement
+  /api/v1/oob-queue:
+    get:
+      summary: List payments held for out-of-band finance confirmation
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Pending out-of-band hold records }
+        "401": { description: Missing or invalid X-VRULE-Admin-Token }
+  /admin/rules-audit:
+    get:
+      summary: Inspect SHA-256 digests and AST atom counts of active L1 rules
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Rule inventory and zero-eval verification metadata }
+  /admin/rules:
+    post:
+      summary: Statically validate and atomically hot-swap typed L1 AST rules
+      security:
+        - AdminToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rules]
+              properties:
+                include_day0_invariants: { type: boolean, default: true }
+                rules:
+                  type: array
+                  items: { type: object }
+      responses:
+        "200": { description: Validated ruleset loaded atomically }
+        "400": { description: DSL grammar, type, or stage-separation violation rejected }
+        "401": { description: Missing or invalid X-VRULE-Admin-Token }
+  /admin/config:
+    post:
+      summary: Update rolling loss caps, window duration, L2 switch, or known payees
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Updated runtime configuration }
+  /admin/oa-public-key:
+    post:
+      summary: Rotate or register D_OA Ed25519 verification public key
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Public key updated }
+  /admin/vendor-snapshot:
+    post:
+      summary: Register a point-in-time D_IAM vendor master snapshot
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Vendor snapshot registered }
