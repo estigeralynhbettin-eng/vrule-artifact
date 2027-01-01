@@ -80,7 +80,7 @@ jobs:
         run: cyclonedx-py environment .runtime-venv/bin/python --of JSON -o vrule-sbom.cdx.json
 
       - name: Upload CycloneDX SBOM artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vrule-cyclonedx-sbom
           path: vrule-sbom.cdx.json
