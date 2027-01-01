@@ -59,20 +59,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install minimal production runtime + security scanners
+      - name: Build isolated minimal production venv & install security scanners
         run: |
+          python -m venv .runtime-venv
+          .runtime-venv/bin/python -m pip install --upgrade pip
+          .runtime-venv/bin/python -m pip install .
           python -m pip install --upgrade pip
-          python -m pip install -e .
           python -m pip install bandit pip-audit cyclonedx-bom
 
       - name: Static security scan (Bandit medium/high fail-closed)
         run: bandit -r vrule phase5_clean/src/dsl_engine.py -ll -q
 
-      - name: Dependency CVE audit (pip-audit on minimal runtime)
-        run: pip-audit --strict --skip-editable
+      - name: Dependency CVE audit (pip-audit on isolated production runtime)
+        run: |
+          .runtime-venv/bin/python -m pip freeze --exclude-editable | grep -v '^vrule==' > runtime-deps.txt
+          cat runtime-deps.txt
+          pip-audit -r runtime-deps.txt --strict
 
-      - name: Generate CycloneDX SBOM
-        run: cyclonedx-py environment --of JSON -o vrule-sbom.cdx.json
+      - name: Generate clean CycloneDX SBOM for production runtime
+        run: cyclonedx-py environment .runtime-venv/bin/python --of JSON -o vrule-sbom.cdx.json
 
       - name: Upload CycloneDX SBOM artifact
         uses: actions/upload-artifact@v4
