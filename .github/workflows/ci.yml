@@ -72,7 +72,7 @@ jobs:
 
       - name: Dependency CVE audit (pip-audit on isolated production runtime)
         run: |
-          .runtime-venv/bin/python -m pip freeze --exclude-editable | grep -v '^vrule==' > runtime-deps.txt
+          .runtime-venv/bin/python -m pip freeze --exclude-editable | grep -Ev '^vrule([[:space:]]*@|==)' > runtime-deps.txt
           cat runtime-deps.txt
           pip-audit -r runtime-deps.txt --strict
 
