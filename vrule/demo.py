@@ -17,6 +17,7 @@ import json
 import tempfile
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,9 @@ def _post_json(
     payload: dict[str, Any],
     headers: dict[str, str],
 ) -> tuple[int, dict[str, Any]]:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost"):
+        raise ValueError(f"Demo helper only permits loopback http URLs (got {url!r})")
     raw = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -41,7 +45,7 @@ def _post_json(
         headers={"Content-Type": "application/json", **headers},
     )
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:  # nosec B310
             return resp.status, json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")

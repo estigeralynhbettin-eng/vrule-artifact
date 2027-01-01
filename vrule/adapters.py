@@ -13,6 +13,7 @@ import json
 import ssl
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -128,6 +129,9 @@ class FineractBankAdapter:
         import base64
 
         url = f"{self.base_url}/fineract-provider/api/v1/accounttransfers"
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme not in ("https", "http"):
+            raise ValueError(f"Unsupported Fineract URL scheme: {parsed.scheme!r}")
         payload = {
             "fromOfficeId": int(payment.get("from_office_id", 1)),
             "fromClientId": int(payment.get("from_client_id", 1)),
@@ -161,7 +165,7 @@ class FineractBankAdapter:
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_sec, context=ctx) as resp:
+            with urllib.request.urlopen(req, timeout=self.timeout_sec, context=ctx) as resp:  # nosec B310
                 body = json.loads(resp.read().decode("utf-8") or "{}")
                 return BankExecutionResult(
                     ok=200 <= resp.status < 300,
@@ -202,6 +206,9 @@ class WebhookBankAdapter:
         self.timeout_sec = float(timeout_sec)
 
     def execute_transfer(self, payment: dict[str, Any]) -> BankExecutionResult:
+        parsed = urllib.parse.urlparse(self.endpoint_url)
+        if parsed.scheme not in ("https", "http"):
+            raise ValueError(f"Unsupported webhook URL scheme: {parsed.scheme!r}")
         raw = json.dumps(payment, sort_keys=True, separators=(",", ":")).encode("utf-8")
         sig = hmac.new(self.signing_secret, raw, hashlib.sha256).hexdigest()
         req = urllib.request.Request(
@@ -218,7 +225,7 @@ class WebhookBankAdapter:
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_sec, context=ctx) as resp:
+            with urllib.request.urlopen(req, timeout=self.timeout_sec, context=ctx) as resp:  # nosec B310
                 body = json.loads(resp.read().decode("utf-8") or "{}")
                 return BankExecutionResult(
                     ok=200 <= resp.status < 300,

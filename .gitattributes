@@ -1,0 +1,21 @@
+# Enforce canonical LF line endings across Linux, macOS, and Windows so
+# SHA256SUMS.txt matches byte-for-byte on every OS.
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.toml text eol=lf
+*.cff text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.pdf binary
+*.dump binary
